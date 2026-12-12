@@ -36,3 +36,9 @@ created: 2026-12-12
 - 新增：[[src-tdd-vs-sdd]]、[[tdd]]、[[sdd]]、[[bdd]]（待補頁面）
 - 更新：[[llm-wiki]]、[[overview]]、[[index]]
 - 備註：來源是 Perplexity 的 AI 回答，屬二手彙整，已在摘要頁標註可信度。使用者要求直接做，略過討論步驟。
+
+## [2026-12-12] schema | 新增 lint 自動檢查腳本
+
+- 新增：`scripts/lint.py`
+- 更新：`CLAUDE.md` 第 3 節（目錄結構）、7.1 節（ingest 新增「自動檢查」步驟，後續步驟重新編號）、7.3 節（lint 先跑腳本）；`README.md`
+- 備註：仿照 TDD，把 schema 裡可機械判斷的規則寫成自動檢查；已在測試副本故意製造錯誤，確認都會被抓到。第一次執行找到 5 個既有問題：[[index-and-log]]、[[llm-wiki]]、[[memex]]、[[rag]]、[[wiki-operations]] 缺少「## 來源」段落，尚未修正，待使用者同意。
