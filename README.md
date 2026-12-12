@@ -1,0 +1,15 @@
+# ai_learning：我的第二大腦
+
+由 LLM 撰寫和維護的個人知識庫，採用「LLM Wiki」模式。
+
+- **規則**：見 [`CLAUDE.md`](CLAUDE.md)
+- **從哪裡開始讀**：[`wiki/index.md`](wiki/index.md)、[`wiki/overview.md`](wiki/overview.md)
+- **最近做了什麼**：[`wiki/log.md`](wiki/log.md)
+
+## 怎麼用
+
+1. 把新來源放進 `raw/`（或直接貼給 LLM），說「ingest」。
+2. 對 wiki 提問，好的答案可存進 `wiki/analyses/`。
+3. 定期說「lint」做健康檢查。
+
+建議用 [Obsidian](https://obsidian.md) 把整個資料夾當作 vault 開啟瀏覽。

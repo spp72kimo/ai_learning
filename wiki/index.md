@@ -1,0 +1,39 @@
+---
+title: 索引
+type: overview
+created: 2026-12-12
+updated: 2026-12-12
+---
+
+# 索引
+
+> 最後更新：2026-12-12 ｜ 頁面總數：13（不含 index、log）
+
+## 概述
+
+- [[overview|知識庫綜述]]：目前知識庫的核心論點與開放問題
+
+## 來源
+
+- [[src-llm-wiki-idea|LLM Wiki 構想文件]]：用 LLM 持續維護 markdown wiki，取代每次重新檢索的 RAG（加入：2026-12-12）
+
+## 實體
+
+- [[dataview|Dataview]]：對 frontmatter 下查詢的 Obsidian 外掛
+- [[marp|Marp]]：用 markdown 寫投影片的格式
+- [[obsidian|Obsidian]]：瀏覽 wiki 的 markdown 筆記軟體，graph view 看結構
+- [[obsidian-web-clipper|Obsidian Web Clipper]]：把網頁存成 markdown 的瀏覽器擴充功能
+- [[qmd|qmd]]：本地 markdown 混合搜尋引擎，wiki 變大時再用
+- [[vannevar-bush|Vannevar Bush]]：1945 年提出 Memex 的人
+
+## 概念
+
+- [[index-and-log|index.md 與 log.md]]：內容目錄與時間軸紀錄兩個導航檔
+- [[llm-wiki|LLM Wiki]]：由 LLM 維護、知識會累積的個人 wiki 模式；三層架構
+- [[memex|Memex]]：1945 年的私人關聯式知識庫構想，LLM Wiki 的前身
+- [[rag|檢索增強生成（RAG）]]：查詢時才檢索片段的做法，缺點是沒有累積
+- [[wiki-operations|Wiki 的三種操作]]：Ingest、Query、Lint 的流程
+
+## 分析
+
+（尚無）
