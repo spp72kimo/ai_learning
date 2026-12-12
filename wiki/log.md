@@ -24,3 +24,8 @@ created: 2026-12-12
 
 - 更新：`CLAUDE.md` 第 2、3、4、7.1、11 節
 - 備註：使用者的 Obsidian Web Clipper 存檔位置是 `Clippings/`。改為把 `Clippings/` 當作收件匣，ingest 時用 `git mv` 原封不動移進 `raw/` 並依規範改名。
+
+## [2026-12-12] schema | 對話回覆一律使用繁體中文
+
+- 更新：`CLAUDE.md` 第 10 節
+- 備註：使用者要求以後的對話回覆都用繁體中文，並同意寫進 schema。
