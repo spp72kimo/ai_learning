@@ -54,3 +54,10 @@ created: 2026-12-12
 - 新增：[[src-superpowers-readme]]、[[superpowers]]、[[agent-skills]]
 - 更新：[[tdd]]、[[sdd]]、[[overview]]、[[index]]
 - 備註：使用者先問了專案內容，再要求存檔並 ingest，因此略過討論步驟。README 是作者自述，效果宣稱未附數據，已在摘要頁標註。
+
+## [2026-12-12] ingest | Superpowers 首發文章、兩個技能原文與第三方評測（批次）
+
+- 原始檔：`raw/2026-12-12-superpowers-announcement.md`、`raw/2026-12-12-superpowers-tdd-skill.md`、`raw/2026-12-12-superpowers-brainstorming-skill.md`、`raw/2026-12-12-superpowers-rave-review.md`（兩篇部落格文章從 HTML 轉成 markdown 並加上來源 frontmatter；兩個 SKILL.md 是 GitHub main 分支原文）
+- 新增：[[src-superpowers-announcement]]、[[src-superpowers-tdd-skill]]、[[src-superpowers-brainstorming-skill]]、[[src-superpowers-rave-review]]
+- 更新：[[superpowers]]（新增評價與說法差異）、[[agent-skills]]、[[tdd]]、[[sdd]]、[[overview]]、[[index]]
+- 備註：使用者要求批次處理。Hacker News 討論串沒有存進 raw，只整理在 [[src-superpowers-rave-review]] 並標明可信度較低。[[superpowers]] 記錄兩處說法差異：README 的自主程度與第三方描述不同；首發文章歡迎新技能 PR，現在的 README 則不接受。

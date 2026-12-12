@@ -2,7 +2,7 @@
 title: 規格驅動開發（SDD）
 type: concept
 tags: [軟體開發, 規格, AI 輔助開發]
-sources: ["[[src-tdd-vs-sdd]]", "[[src-superpowers-readme]]"]
+sources: ["[[src-tdd-vs-sdd]]", "[[src-superpowers-readme]]", "[[src-superpowers-brainstorming-skill]]"]
 created: 2026-12-12
 updated: 2026-12-12
 ---
@@ -24,6 +24,8 @@ updated: 2026-12-12
 - **和傳統文件的差別**：規格要精確到「可驗證」甚至「可執行」，而不是寫完就束之高閣（[[src-tdd-vs-sdd]]）。
 - **AI 時代的角色**：藍圖，讓 AI 明確知道系統目的與規則（[[src-tdd-vs-sdd]]）。
 - **工具實例**：[[superpowers|Superpowers]] 讓代理先問出需求、整理成規格分段給使用者確認，再寫出每個任務都有檔案路徑和驗證步驟的計畫，之後才動手（[[src-superpowers-readme]]）。README 沒有用「SDD」這個詞，但流程符合 SDD 的做法。（推論）
+- **規格寫什麼**：Superpowers 的 brainstorming 技能規定完整設計文件要涵蓋意圖與原因、目標、非目標、反目標（技術上能動但算失敗的情況）、限制、做法比較，寫到一個能幹的建造者不用回頭問就能規劃的程度；寫完再派子代理扮演建造者檢查（[[src-superpowers-brainstorming-skill]]）。
+- **核准閘門**：設計被核准之前不能寫程式、建專案或裝套件（[[src-superpowers-brainstorming-skill]]）。
 
 ## 與其他概念的關係
 
@@ -34,9 +36,10 @@ updated: 2026-12-12
 
 ## 矛盾與未解問題
 
-目前沒有矛盾。未解問題：規格要寫到多細才算「可驗證」？和傳統需求規格書差在哪？唯一來源是 AI 彙整的二手資料，尚缺 SDD 工具（如 GitHub Spec Kit）的一手說明。
+目前沒有矛盾。未解問題：規格要寫到多細才算「可驗證」？Superpowers 給的一個答案是「建造者拿到就能規劃、不必回頭問」（[[src-superpowers-brainstorming-skill]]），但這是可執行性，不完全等於可驗證。（推論）和傳統需求規格書差在哪？唯一來源是 AI 彙整的二手資料，尚缺 SDD 工具（如 GitHub Spec Kit）的一手說明。
 
 ## 來源
 
 - [[src-tdd-vs-sdd]]
 - [[src-superpowers-readme]]
+- [[src-superpowers-brainstorming-skill]]

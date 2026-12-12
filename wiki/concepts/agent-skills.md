@@ -2,7 +2,7 @@
 title: 代理技能（Agent Skills）
 type: concept
 tags: [AI 代理, 技能, AI 輔助開發]
-sources: ["[[src-superpowers-readme]]"]
+sources: ["[[src-superpowers-readme]]", "[[src-superpowers-announcement]]", "[[src-superpowers-tdd-skill]]", "[[src-superpowers-brainstorming-skill]]"]
 created: 2026-12-12
 updated: 2026-12-12
 ---
@@ -18,19 +18,26 @@ updated: 2026-12-12
 - **自動觸發**：使用者不用特別呼叫，代理看到情境符合（例如「要開始做新東西」）就會啟用對應技能（[[src-superpowers-readme]]）。
 - **強制而非建議**：Superpowers 讓代理在任何任務前先檢查相關技能，並把技能視為必須遵守的流程（[[src-superpowers-readme]]）。
 - **可以串成流程**：多個技能前後銜接，例如 brainstorming 產出設計，writing-plans 接著把設計拆成任務（[[src-superpowers-readme]]）。
-- **技能也要測試**：Superpowers 有專門的 writing-skills 技能說明怎麼寫和測試技能，並用評估工具檢查技能行為（[[src-superpowers-readme]]）。
+- **技能也要測試**：Superpowers 有專門的 writing-skills 技能說明怎麼寫和測試技能，並用評估工具檢查技能行為（[[src-superpowers-readme]]）。作者的做法是派子代理在有壓力的真實情境下測試（例如「正式環境每分鐘損失 5,000 美元，要先查技能嗎？」），代理沒照做就加強寫法；Claude 把這稱為「技能的 TDD」。用問答題考子代理則測不出真實行為（[[src-superpowers-announcement]]）。
+- **代理能自己寫技能**：Superpowers 最早的技能之一就是「如何建立技能」；也可以把一本書交給代理，請它萃取出原本不知道的可重用技能（[[src-superpowers-announcement]]）。
+- **用說服原則寫技能**：作者刻意運用 Cialdini 的說服原則（權威、承諾、稀少性等），讓代理更守規矩（[[src-superpowers-announcement]]）。test-driven-development 技能的全大寫鐵律、「No exceptions」、預先反駁藉口的表格就是例子（[[src-superpowers-tdd-skill]]）。
+- **觸發描述決定何時啟用**：技能開頭的 description 寫明使用時機，例如 brainstorming 是「You MUST use this before any creative work」，TDD 是「Use when implementing any feature or bugfix」（[[src-superpowers-brainstorming-skill]]、[[src-superpowers-tdd-skill]]）。
+- **有彈性的規則**：brainstorming 技能讓需求已經清楚的小事直接做，只有缺資訊時才進入對話（[[src-superpowers-brainstorming-skill]]）。
 - **啟動指令的弱點**：在 Hermes Agent 這類沒有壓縮後掛鉤（hook）的工具裡，長對話被壓縮後會失去啟動指令，技能可能不再觸發，要開新對話（[[src-superpowers-readme]]）。
 
 ## 與其他概念的關係
 
 - [[sdd|SDD]]：技能等於把「做事的規格」交給代理，和 SDD「先給 AI 明確規則」的想法相同。（推論）
 - [[tdd|TDD]]：Superpowers 的 test-driven-development 技能把 TDD 從建議變成代理必須遵守的規則（[[src-superpowers-readme]]）。
-- [[llm-wiki|LLM Wiki]]：本知識庫的 `CLAUDE.md` 是一份常駐規則，技能則是依情境載入的規則，兩者都是用文件約束 LLM 的行為。（推論）
+- [[llm-wiki|LLM Wiki]]：本知識庫的 `CLAUDE.md` 是一份常駐規則，技能則是依情境載入的規則，兩者都是用文件約束 LLM 的行為。（推論）「讀一本書、萃取新知、寫成文件」也和 LLM Wiki 的 ingest 是同一個動作，只是產出給代理執行而不是給人閱讀。（推論）
 
 ## 矛盾與未解問題
 
-目前沒有矛盾。目前唯一來源是 Superpowers 的 README，它只描述自己的用法；其他代理工具（例如 Claude Code 本身）怎麼定義和載入技能，尚待其他來源補充。
+目前沒有矛盾。未解問題：用說服手法讓代理守規矩，會不會讓它在不該堅持時過度堅持？目前來源都來自 Superpowers 本身；其他代理工具（例如 Claude Code 本身）怎麼定義和載入技能，尚待其他來源補充。
 
 ## 來源
 
 - [[src-superpowers-readme]]
+- [[src-superpowers-announcement]]
+- [[src-superpowers-tdd-skill]]
+- [[src-superpowers-brainstorming-skill]]

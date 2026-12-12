@@ -7,7 +7,7 @@ updated: 2026-12-12
 
 # 索引
 
-> 最後更新：2026-12-12 ｜ 頁面總數：20（不含 index、log）
+> 最後更新：2026-12-12 ｜ 頁面總數：24（不含 index、log）
 
 ## 概述
 
@@ -16,7 +16,11 @@ updated: 2026-12-12
 ## 來源
 
 - [[src-llm-wiki-idea|LLM Wiki 構想文件]]：用 LLM 持續維護 markdown wiki，取代每次重新檢索的 RAG（加入：2026-12-12）
+- [[src-superpowers-announcement|Superpowers 首發文章]]：作者說明技能才是重點，技能可自我生成、用壓力情境測試、運用說服原則（加入：2026-12-12）
+- [[src-superpowers-brainstorming-skill|Superpowers 的 brainstorming 技能]]：動手前釐清需求的規則，小事直接做、設計核准前不准建造（加入：2026-12-12）
+- [[src-superpowers-rave-review|Superpowers 好評評測（Evan Schwartz）]]：第三方使用心得，附 HN 反面意見，無數據（加入：2026-12-12）
 - [[src-superpowers-readme|Superpowers README]]：AI 程式代理的技能框架，用強制流程做規格、計畫、TDD 與審查（加入：2026-12-12）
+- [[src-superpowers-tdd-skill|Superpowers 的 test-driven-development 技能]]：沒有先失敗的測試就不准寫程式碼，預先反駁藉口（加入：2026-12-12）
 - [[src-tdd-vs-sdd|甚麼是 TDD 和 SDD？]]：Perplexity 的 AI 回答，比較測試驅動與規格驅動開發，兩者可疊加（加入：2026-12-12）
 
 ## 實體
@@ -26,12 +30,12 @@ updated: 2026-12-12
 - [[obsidian|Obsidian]]：瀏覽 wiki 的 markdown 筆記軟體，graph view 看結構
 - [[obsidian-web-clipper|Obsidian Web Clipper]]：把網頁存成 markdown 的瀏覽器擴充功能
 - [[qmd|qmd]]：本地 markdown 混合搜尋引擎，wiki 變大時再用
-- [[superpowers|Superpowers]]：給 AI 程式代理用的開源技能框架與開發方法論
+- [[superpowers|Superpowers]]：給 AI 程式代理用的開源技能框架與開發方法論；評價正反都有，無數據
 - [[vannevar-bush|Vannevar Bush]]：1945 年提出 Memex 的人
 
 ## 概念
 
-- [[agent-skills|代理技能（Agent Skills）]]：自動觸發、可組合的代理工作規則
+- [[agent-skills|代理技能（Agent Skills）]]：自動觸發、可組合的代理工作規則；可自我生成、用壓力情境測試
 - [[bdd|行為驅動開發（BDD）]]：用具體情境形成跨角色共識的開發方法（待補頁面）
 - [[index-and-log|index.md 與 log.md]]：內容目錄與時間軸紀錄兩個導航檔
 - [[llm-wiki|LLM Wiki]]：由 LLM 維護、知識會累積的個人 wiki 模式；三層架構，schema 層類似 SDD 規格
