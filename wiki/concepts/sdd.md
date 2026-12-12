@@ -2,7 +2,7 @@
 title: 規格驅動開發（SDD）
 type: concept
 tags: [軟體開發, 規格, AI 輔助開發]
-sources: ["[[src-tdd-vs-sdd]]"]
+sources: ["[[src-tdd-vs-sdd]]", "[[src-superpowers-readme]]"]
 created: 2026-12-12
 updated: 2026-12-12
 ---
@@ -23,10 +23,12 @@ updated: 2026-12-12
 - **為何在 AI 時代受重視**：隨 Claude Code、Cursor 等 AI 輔助開發工具興起。沒有明確規格時 AI 容易自行腦補細節，功能堆疊後規則互相衝突；SDD 先框定「做什麼、不做什麼」，避免專案失控（[[src-tdd-vs-sdd]]）。
 - **和傳統文件的差別**：規格要精確到「可驗證」甚至「可執行」，而不是寫完就束之高閣（[[src-tdd-vs-sdd]]）。
 - **AI 時代的角色**：藍圖，讓 AI 明確知道系統目的與規則（[[src-tdd-vs-sdd]]）。
+- **工具實例**：[[superpowers|Superpowers]] 讓代理先問出需求、整理成規格分段給使用者確認，再寫出每個任務都有檔案路徑和驗證步驟的計畫，之後才動手（[[src-superpowers-readme]]）。README 沒有用「SDD」這個詞，但流程符合 SDD 的做法。（推論）
 
 ## 與其他概念的關係
 
 - [[tdd|TDD]]：SDD 負責「精確表達需求」，TDD 負責「持續檢驗實作」；測試是驗收標準的具體化產物（[[src-tdd-vs-sdd]]）。
+- [[agent-skills|代理技能]]：把做事規則交給代理的一種形式。（推論）
 - [[bdd|BDD]]：常與 SDD 並列比較（[[src-tdd-vs-sdd]]）。
 - [[llm-wiki|LLM Wiki]]：LLM Wiki 的 schema 層（如本知識庫的 `CLAUDE.md`）就是一份 SDD 式規格，給 LLM 明確規則與禁止事項，避免它腦補。（推論）
 
@@ -37,3 +39,4 @@ updated: 2026-12-12
 ## 來源
 
 - [[src-tdd-vs-sdd]]
+- [[src-superpowers-readme]]

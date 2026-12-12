@@ -47,3 +47,10 @@ created: 2026-12-12
 
 - 更新：[[index-and-log]]、[[llm-wiki]]、[[memex]]、[[rag]]、[[wiki-operations]]
 - 備註：`scripts/lint.py` 第一次執行時發現這 5 頁缺少 `CLAUDE.md` 規定的「## 來源」段落。依各頁 frontmatter 的 `sources` 補上，內容沒有其他改動。補完後 lint 全部通過。
+
+## [2026-12-12] ingest | Superpowers README
+
+- 原始檔：`raw/2026-12-12-superpowers-readme.md`（從 GitHub `obra/superpowers` main 分支下載的 README 原文）
+- 新增：[[src-superpowers-readme]]、[[superpowers]]、[[agent-skills]]
+- 更新：[[tdd]]、[[sdd]]、[[overview]]、[[index]]
+- 備註：使用者先問了專案內容，再要求存檔並 ingest，因此略過討論步驟。README 是作者自述，效果宣稱未附數據，已在摘要頁標註。

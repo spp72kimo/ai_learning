@@ -2,7 +2,7 @@
 title: 知識庫綜述
 type: overview
 tags: [綜述]
-sources: ["[[src-llm-wiki-idea]]", "[[src-tdd-vs-sdd]]"]
+sources: ["[[src-llm-wiki-idea]]", "[[src-tdd-vs-sdd]]", "[[src-superpowers-readme]]"]
 created: 2026-12-12
 updated: 2026-12-12
 ---
@@ -13,10 +13,10 @@ updated: 2026-12-12
 
 ## 目前收錄範圍
 
-目前有 2 個來源，涵蓋兩個主題：
+目前有 3 個來源，涵蓋兩個主題：
 
 - **用 LLM 建立個人知識庫的方法**本身（[[src-llm-wiki-idea]]）。
-- **AI 輔助開發的方法論**：[[tdd|TDD]] 與 [[sdd|SDD]]（[[src-tdd-vs-sdd]]）。
+- **AI 輔助開發的方法論**：[[tdd|TDD]] 與 [[sdd|SDD]]（[[src-tdd-vs-sdd]]），以及把它們做成代理技能的工具 [[superpowers|Superpowers]]（[[src-superpowers-readme]]）。
 
 ## 核心論點
 
@@ -24,9 +24,11 @@ updated: 2026-12-12
 2. **維護成本是知識庫成敗的關鍵**：人類的 wiki 通常因為維護負擔而荒廢；LLM 讓維護成本趨近於零（[[src-llm-wiki-idea]]）。
 3. **這個想法並不新，新的是執行者**：[[memex|Memex]]（1945）早就描繪了私人、有關聯路徑的知識庫，缺的是維護者（[[src-llm-wiki-idea]]）。
 4. **和 AI 協作時，先寫規則再動手**：[[sdd|SDD]] 主張先寫可驗證的規格，避免 AI 自行腦補；[[tdd|TDD]] 再用測試當護欄（[[src-tdd-vs-sdd]]）。LLM Wiki 的 `CLAUDE.md` 和 lint 正好對應這兩者，兩個主題在這裡交會（推論）。
+5. **方法論可以寫成代理必須遵守的技能**：[[superpowers|Superpowers]] 把釐清需求、寫計畫、TDD、審查做成自動觸發的[[agent-skills|技能]]，代理在任何任務前都要先檢查並遵守（[[src-superpowers-readme]]）。這讓「先寫規則再動手」從人的習慣變成工具強制的流程（推論）。
 
 ## 開放問題
 
 - LLM 撰寫的內容如何保證忠於來源？（見 [[src-llm-wiki-idea]] 的「疑問與後續」）
 - 規模成長後，何時需要從 index 升級到搜尋工具（如 [[qmd]]）？
 - SDD 的規格要寫到多細才算「可驗證」？目前關於 TDD／SDD 的唯一來源是 AI 彙整的二手資料，需要一手來源佐證。
+- Superpowers 宣稱代理可以自主工作幾小時不偏離計畫，但 README 沒有附數據，需要實際使用心得或評測。
