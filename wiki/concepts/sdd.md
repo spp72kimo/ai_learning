@@ -1,0 +1,39 @@
+---
+title: 規格驅動開發（SDD）
+type: concept
+tags: [軟體開發, 規格, AI 輔助開發]
+sources: ["[[src-tdd-vs-sdd]]"]
+created: 2026-12-12
+updated: 2026-12-12
+---
+
+# 規格驅動開發（Spec-Driven Development, SDD）
+
+也寫作 Specification-Driven Development。
+
+## 定義
+
+在開發前先撰寫清晰、結構化且**可驗證**的技術規格，把它當作整個專案（以及與 AI 協作）的契約與單一事實來源（Single Source of Truth）（[[src-tdd-vs-sdd]]）。
+
+## 重點
+
+- **規格內容**：API 介面、資料模型、輸入輸出限制、錯誤處理、驗收標準（[[src-tdd-vs-sdd]]）。
+- **主要產出**：規格文件，例如 OpenAPI、資料模型、驗收條件（[[src-tdd-vs-sdd]]）。
+- **關注層級**：系統全局、API 契約、資料結構與業務邊界（[[src-tdd-vs-sdd]]）。
+- **為何在 AI 時代受重視**：隨 Claude Code、Cursor 等 AI 輔助開發工具興起。沒有明確規格時 AI 容易自行腦補細節，功能堆疊後規則互相衝突；SDD 先框定「做什麼、不做什麼」，避免專案失控（[[src-tdd-vs-sdd]]）。
+- **和傳統文件的差別**：規格要精確到「可驗證」甚至「可執行」，而不是寫完就束之高閣（[[src-tdd-vs-sdd]]）。
+- **AI 時代的角色**：藍圖，讓 AI 明確知道系統目的與規則（[[src-tdd-vs-sdd]]）。
+
+## 與其他概念的關係
+
+- [[tdd|TDD]]：SDD 負責「精確表達需求」，TDD 負責「持續檢驗實作」；測試是驗收標準的具體化產物（[[src-tdd-vs-sdd]]）。
+- [[bdd|BDD]]：常與 SDD 並列比較（[[src-tdd-vs-sdd]]）。
+- [[llm-wiki|LLM Wiki]]：LLM Wiki 的 schema 層（如本知識庫的 `CLAUDE.md`）就是一份 SDD 式規格，給 LLM 明確規則與禁止事項，避免它腦補。（推論）
+
+## 矛盾與未解問題
+
+目前沒有矛盾。未解問題：規格要寫到多細才算「可驗證」？和傳統需求規格書差在哪？唯一來源是 AI 彙整的二手資料，尚缺 SDD 工具（如 GitHub Spec Kit）的一手說明。
+
+## 來源
+
+- [[src-tdd-vs-sdd]]

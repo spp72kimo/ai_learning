@@ -2,7 +2,7 @@
 title: LLM Wiki
 type: concept
 tags: [知識管理, LLM, 個人知識庫]
-sources: ["[[src-llm-wiki-idea]]"]
+sources: ["[[src-llm-wiki-idea]]", "[[src-tdd-vs-sdd]]"]
 created: 2026-12-12
 updated: 2026-12-12
 ---
@@ -29,6 +29,7 @@ updated: 2026-12-12
 - 對照組：[[rag|RAG]]（每次重新檢索、沒有累積）。
 - 思想前身：[[memex|Memex]]。
 - 本知識庫（`ai_learning`）本身就是一個 LLM Wiki 的實作，規則寫在 repo 根目錄的 `CLAUDE.md`。
+- [[sdd|規格驅動開發（SDD）]]：schema 層的角色和 SDD 的規格很像，都是給 AI 的單一事實來源與契約，先框定規則與禁止事項，避免 AI 腦補；lint 則類似 [[tdd|TDD]] 的事後檢驗（[[src-tdd-vs-sdd]]，推論）。
 
 ## 矛盾與未解問題
 

@@ -7,7 +7,7 @@ updated: 2026-12-12
 
 # 索引
 
-> 最後更新：2026-12-12 ｜ 頁面總數：13（不含 index、log）
+> 最後更新：2026-12-12 ｜ 頁面總數：17（不含 index、log）
 
 ## 概述
 
@@ -16,6 +16,7 @@ updated: 2026-12-12
 ## 來源
 
 - [[src-llm-wiki-idea|LLM Wiki 構想文件]]：用 LLM 持續維護 markdown wiki，取代每次重新檢索的 RAG（加入：2026-12-12）
+- [[src-tdd-vs-sdd|甚麼是 TDD 和 SDD？]]：Perplexity 的 AI 回答，比較測試驅動與規格驅動開發，兩者可疊加（加入：2026-12-12）
 
 ## 實體
 
@@ -28,10 +29,13 @@ updated: 2026-12-12
 
 ## 概念
 
+- [[bdd|行為驅動開發（BDD）]]：用具體情境形成跨角色共識的開發方法（待補頁面）
 - [[index-and-log|index.md 與 log.md]]：內容目錄與時間軸紀錄兩個導航檔
-- [[llm-wiki|LLM Wiki]]：由 LLM 維護、知識會累積的個人 wiki 模式；三層架構
+- [[llm-wiki|LLM Wiki]]：由 LLM 維護、知識會累積的個人 wiki 模式；三層架構，schema 層類似 SDD 規格
 - [[memex|Memex]]：1945 年的私人關聯式知識庫構想，LLM Wiki 的前身
 - [[rag|檢索增強生成（RAG）]]：查詢時才檢索片段的做法，缺點是沒有累積
+- [[sdd|規格驅動開發（SDD）]]：先寫可驗證的規格當契約，AI 時代的藍圖
+- [[tdd|測試驅動開發（TDD）]]：紅燈→綠燈→重構，先寫測試再寫程式，AI 時代的護欄
 - [[wiki-operations|Wiki 的三種操作]]：Ingest、Query、Lint 的流程
 
 ## 分析

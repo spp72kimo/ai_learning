@@ -29,3 +29,10 @@ created: 2026-12-12
 
 - 更新：`CLAUDE.md` 第 10 節
 - 備註：使用者要求以後的對話回覆都用繁體中文，並同意寫進 schema。
+
+## [2026-12-12] ingest | 甚麼是 TDD 和 SDD？
+
+- 原始檔：`raw/2026-12-12-tdd-vs-sdd.md`（從 `Clippings/甚麼是TDD 和 SDD.md` 原封不動移入；該檔原本未納入 git，因此用一般 mv 而非 git mv）
+- 新增：[[src-tdd-vs-sdd]]、[[tdd]]、[[sdd]]、[[bdd]]（待補頁面）
+- 更新：[[llm-wiki]]、[[overview]]、[[index]]
+- 備註：來源是 Perplexity 的 AI 回答，屬二手彙整，已在摘要頁標註可信度。使用者要求直接做，略過討論步驟。
