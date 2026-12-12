@@ -39,6 +39,7 @@ Claude Code 安裝方式：`/plugin install superpowers@claude-plugins-official`
 ## 相關頁面
 
 - [[agent-skills]]、[[tdd]]、[[sdd]]
+- 綜合分析：[[2026-12-12-superpowers-evaluation]]
 - 來源：[[src-superpowers-readme]]、[[src-superpowers-announcement]]、[[src-superpowers-tdd-skill]]、[[src-superpowers-brainstorming-skill]]、[[src-superpowers-rave-review]]
 
 ## 來源

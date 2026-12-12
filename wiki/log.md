@@ -61,3 +61,9 @@ created: 2026-12-12
 - 新增：[[src-superpowers-announcement]]、[[src-superpowers-tdd-skill]]、[[src-superpowers-brainstorming-skill]]、[[src-superpowers-rave-review]]
 - 更新：[[superpowers]]（新增評價與說法差異）、[[agent-skills]]、[[tdd]]、[[sdd]]、[[overview]]、[[index]]
 - 備註：使用者要求批次處理。Hacker News 討論串沒有存進 raw，只整理在 [[src-superpowers-rave-review]] 並標明可信度較低。[[superpowers]] 記錄兩處說法差異：README 的自主程度與第三方描述不同；首發文章歡迎新技能 PR，現在的 README 則不接受。
+
+## [2026-12-12] query | Superpowers 評估
+
+- 新增：[[2026-12-12-superpowers-evaluation]]
+- 更新：[[superpowers]]（相關頁面加上分析連結）、[[index]]
+- 備註：使用者追問 Superpowers 的設計動機、技能原文與第三方評價，要求把結論整理成分析頁。結論之一是本知識庫可借鏡「用壓力情境測試規則」，尚未提出 schema 修改。
