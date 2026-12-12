@@ -8,7 +8,7 @@
 
 ## 怎麼用
 
-1. 把新來源放進 `raw/`（或直接貼給 LLM），說「ingest」。
+1. 用 Obsidian Web Clipper 存文章（會進 `Clippings/`），或直接貼給 LLM，然後說「ingest」。
 2. 對 wiki 提問，好的答案可存進 `wiki/analyses/`。
 3. 定期說「lint」做健康檢查。
 

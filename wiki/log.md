@@ -19,3 +19,8 @@ created: 2026-12-12
 - 新增：[[src-llm-wiki-idea]]、[[overview]]、[[llm-wiki]]、[[rag]]、[[memex]]、[[wiki-operations]]、[[index-and-log]]、[[obsidian]]、[[obsidian-web-clipper]]、[[dataview]]、[[marp]]、[[qmd]]、[[vannevar-bush]]
 - 更新：[[index]]
 - 備註：第一個示範 ingest；使用者要求直接示範，因此略過「先討論重點」步驟。
+
+## [2026-12-12] schema | 新增 Clippings/ 收件匣
+
+- 更新：`CLAUDE.md` 第 2、3、4、7.1、11 節
+- 備註：使用者的 Obsidian Web Clipper 存檔位置是 `Clippings/`。改為把 `Clippings/` 當作收件匣，ingest 時用 `git mv` 原封不動移進 `raw/` 並依規範改名。
