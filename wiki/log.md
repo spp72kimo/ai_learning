@@ -42,3 +42,8 @@ created: 2026-12-12
 - 新增：`scripts/lint.py`
 - 更新：`CLAUDE.md` 第 3 節（目錄結構）、7.1 節（ingest 新增「自動檢查」步驟，後續步驟重新編號）、7.3 節（lint 先跑腳本）；`README.md`
 - 備註：仿照 TDD，把 schema 裡可機械判斷的規則寫成自動檢查；已在測試副本故意製造錯誤，確認都會被抓到。第一次執行找到 5 個既有問題：[[index-and-log]]、[[llm-wiki]]、[[memex]]、[[rag]]、[[wiki-operations]] 缺少「## 來源」段落，尚未修正，待使用者同意。
+
+## [2026-12-12] lint | 補上概念頁缺少的「來源」段落
+
+- 更新：[[index-and-log]]、[[llm-wiki]]、[[memex]]、[[rag]]、[[wiki-operations]]
+- 備註：`scripts/lint.py` 第一次執行時發現這 5 頁缺少 `CLAUDE.md` 規定的「## 來源」段落。依各頁 frontmatter 的 `sources` 補上，內容沒有其他改動。補完後 lint 全部通過。

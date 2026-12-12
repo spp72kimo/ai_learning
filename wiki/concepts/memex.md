@@ -25,3 +25,7 @@ updated: 2026-12-12
 ## 矛盾與未解問題
 
 目前只有二手描述。建議找 Bush 的原文〈As We May Think〉（1945）直接 ingest。
+
+## 來源
+
+- [[src-llm-wiki-idea]]
