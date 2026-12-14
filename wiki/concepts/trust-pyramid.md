@@ -25,7 +25,7 @@ updated: 2026-12-14
 - **修正的順序和直覺相反**：很多人遇到 agent 犯錯，就在 prompt 或 rules 檔多寫一行「不要這樣做」。她把順序倒過來，先問兩件事：能不能變成確定性檢查，在寫下當下就擋住？能不能改設計，讓錯誤寫法根本寫不出來？兩個答案都是否，才寫進 rules 檔（[[src-agent-mistakes-into-checks]]）。這兩個問題是 AI Engineer 閱讀版的歸納；她的原話是「每次修正 agent，就變成確定性檢查，或透過更好的 API 設計、架構把問題整類消除」，理由是寫進程式碼才可重現、才值得信任（[[src-all-code-is-slop-talk]]）。
 - **程式碼庫是 agent 最大的輸入**：留在程式碼裡的權宜寫法會被下一個 agent 當成既定模式照抄。所以擋住新錯誤之後，還要回頭清掉既有的錯誤範例。她用花園比喻：權宜寫法和已棄用的程式碼像雜草，不清就會蔓延（[[src-all-code-is-slop-talk]]）。
 - **lint 的錯誤訊息是寫給 agent 看的**：她的團隊禁掉 99% 的註解，改成 lint 規則，附上「好而且非常有幫助的錯誤訊息」，叫 agent 修根本原因，不要繞過去（[[src-all-code-is-slop-talk]]）。
-- **為什麼要禁註解**：在 Cursor，agent 愛用 `setTimeout`、`requestAnimationFrame`、`requestIdleCallback` 當快速修補，實際上是在補 VS Code 命令式風格和 React 宣告式風格的架構衝突；大量計時器造成垃圾回收和卡頓。agent 還寫註解解釋為何合理，結果計時器擴散到各處（[[src-all-code-is-slop-talk]]）。她給的理由有三：註解容易過時、人類不讀、給 agent 一條不做對的事的逃生口；最糟的是註解**無法強制執行**（[[src-all-code-is-slop-talk]]）。Perplexity 的三手回答把錯誤訊息寫成「請檢查狀態依賴、改用事件回呼或生命週期 hook」這類修復指南（[[src-poteto-comments-to-lint]]），但這個範例不在逐字稿裡，不是講者原話。
+- **為什麼要禁註解**：在 [[cursor|Cursor]]，agent 愛用 `setTimeout`、`requestAnimationFrame`、`requestIdleCallback` 當快速修補，實際上是在補 VS Code 命令式風格和 React 宣告式風格的架構衝突；大量計時器造成垃圾回收和卡頓。agent 還寫註解解釋為何合理，結果計時器擴散到各處（[[src-all-code-is-slop-talk]]）。她給的理由有三：註解容易過時、人類不讀、給 agent 一條不做對的事的逃生口；最糟的是註解**無法強制執行**（[[src-all-code-is-slop-talk]]）。Perplexity 的三手回答把錯誤訊息寫成「請檢查狀態依賴、改用事件回呼或生命週期 hook」這類修復指南（[[src-poteto-comments-to-lint]]），但這個範例不在逐字稿裡，不是講者原話。
 - **agent 會對小修正反應過度**：agent 會把文件、註解、rules、skills 當成替自己辯護的地方，也會把一個小修正當成永遠不能打破的硬規則。這是文字規則層的另一個風險（[[src-all-code-is-slop-talk]]）。
 - **驗證層的具體工具**：執行期驗證讓 agent 用 Chrome DevTools Protocol 自己跑程式；功能地圖（feature map）從使用者角度列出所有功能，讓 agent 不必猜「左邊側欄那個東西」是什麼；自訂 CLI 可重複使用、省 token。形式化驗證方面，用 TLA+ 檢查跨裝置通知、Lean 證明虛擬化函式庫，Bombadil 做 UI 性質測試。她說這些都不新，只是以前太貴，agent 把成本降下來了（[[src-all-code-is-slop-talk]]）。
 - **文字規則沒有消失**：需要判斷、無法編碼成檢查的事情，仍然放在文字規則層。爆紅貼文「每個錯誤都變成 lint，而不是 prompt」省略了這一點（[[src-agent-mistakes-into-checks]]）。
@@ -41,7 +41,7 @@ updated: 2026-12-14
 | 確定性檢查 | `scripts/lint.py` 加 `scripts/hooks/pre-commit`，有 ERROR 就擋下 commit |
 | 驗證 | 目前沒有對應：沒有機制檢查主張是否真的出自來源 |
 | 文字規則 | `CLAUDE.md`，以及 Superpowers 等技能 |
-| 人工審查 | 使用者讀 ingest 回報、同意 lint 修正 |
+| 人工審查（這一層出自二手整理，逐字稿未見） | 使用者讀 ingest 回報、同意 lint 修正 |
 
 本知識庫在引用檢查上已經照這個順序做了：先用腳本 WARN 篩出整段沒引用的地方，主張是否忠於來源再交給 LLM 判斷（推論，見 [[2026-12-14-lint-in-this-wiki]]）。
 

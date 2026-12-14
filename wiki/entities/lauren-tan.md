@@ -11,7 +11,7 @@ updated: 2026-12-14
 
 ## 簡介
 
-網路代號 poteto（[[src-poteto-comments-to-lint]] 的原始標題稱她為「X 上面的 Poteto」）。SpaceXSI 的首席工程師（Principal Engineer），也是 Grok Bot 團隊的核心成員。SpaceXSI 是 SpaceX 的 AI 部門，前身是 xAI；Grok Bot 是他們的 AI 隊友產品，桌面版是 Electron 應用程式（[[src-agent-mistakes-into-checks]]）。她曾是 Meta React 核心團隊成員，參與 React Compiler，2026 年初加入 Cursor（[[src-agent-mistakes-into-checks]]）。
+網路代號 poteto（[[src-poteto-comments-to-lint]] 的原始標題稱她為「X 上面的 Poteto」）。SpaceXSI 的首席工程師（Principal Engineer），也是 Grok Bot 團隊的核心成員。SpaceXSI 是 SpaceX 的 AI 部門，前身是 xAI；Grok Bot 是他們的 AI 隊友產品，桌面版是 Electron 應用程式（[[src-agent-mistakes-into-checks]]）。她曾是 Meta React 核心團隊成員，參與 React Compiler，2026 年初加入 [[cursor|Cursor]]（[[src-agent-mistakes-into-checks]]）。
 
 **時間線不清楚**：原文同時寫她「2026 年初加入 Cursor」和「現在是 SpaceXSI 首席工程師」，沒交代兩者的先後關係（[[src-agent-mistakes-into-checks]]）。演講逐字稿也沒有說清楚：她自我介紹是在 SpaceXSI 做 Grok Bot，計時器和 Electron 的反例都說是「在 Cursor」看到的；Grok Bot 的 routines 又能啟動 Cursor 雲端 agent，發布後的模糊測試也是開一個 Cursor 專案（[[src-all-code-is-slop-talk]]）。兩家公司的關係仍待其他來源確認。
 
