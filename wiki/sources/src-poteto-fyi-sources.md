@@ -74,7 +74,7 @@ updated: 2026-12-14
 - [ ] 2026-10-13 禁掉註解，用 /no-comments 除草 [X](https://x.com/poteto/status/2110149626133438732)。關聯：[[lint]]、[[src-poteto-comments-to-lint]]
 - [ ] 2026-10-14 讓 agent 說出它用了哪條原則 [X](https://x.com/poteto/status/2110496830429839869)
 - [ ] 2026-10-15 pstack 十秒上手 [X](https://x.com/poteto/status/2110757066709356851)
-- [x] 2026-10-16 信任 agent 的反金字塔 [X](https://x.com/poteto/status/2111133080526495985)。已 ingest 為 [[src-trust-inverse-pyramid-post]]；附圖尚未下載
+- [x] 2026-10-16 信任 agent 的反金字塔 [X](https://x.com/poteto/status/2111133080526495985)。已 ingest 為 [[src-trust-inverse-pyramid-post]]，附圖已存進 `raw/assets/`
 - [ ] 2026-10-26 yminsky 的程式碼庫改造建議 [X](https://x.com/poteto/status/2114626630429913383)
 - [ ] 2026-10-27 tibot：唯讀的提及監控 bot [X](https://x.com/poteto/status/2115205951649423585)
 - [ ] 2026-10-29 /statechart 穩定版 [X](https://x.com/poteto/status/2115880102601101414)

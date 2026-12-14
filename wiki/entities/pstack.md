@@ -27,7 +27,7 @@ pstack 是信任金字塔的實作範例，也是和 Superpowers 對照的第二
 
 ## 相關頁面
 
-- [[lauren-tan]]、[[trust-pyramid]]、[[superpowers]]、[[agent-skills]]、[[cursor]]、[[claude-code]]、[[lint]]
+- [[lauren-tan]]、[[trust-pyramid]]、[[superpowers]]、[[agent-skills]]、[[cursor]]、[[claude-code]]、[[lint]]、[[formal-verification]]
 - 來源摘要：[[src-pstack-readme-guide]]、[[src-pstack-skills-selected]]
 
 ## 來源

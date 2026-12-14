@@ -2,7 +2,7 @@
 title: 本知識庫如何應用 lint
 type: analysis
 tags: [lint, 知識管理, 工作流程]
-sources: ["[[src-what-is-lint]]", "[[src-llm-wiki-idea]]", "[[src-agent-mistakes-into-checks]]"]
+sources: ["[[src-what-is-lint]]", "[[src-llm-wiki-idea]]", "[[src-agent-mistakes-into-checks]]", "[[src-pstack-skills-selected]]"]
 created: 2026-12-14
 updated: 2026-12-14
 ---
@@ -45,7 +45,7 @@ updated: 2026-12-14
 
 1. **沒有自動觸發**：repo 裡沒有 git pre-commit hook，也沒有 CI。lint 只在 ingest 第 9 步和使用者說「lint」時執行，而且要靠 LLM 記得去跑。程式專案通常把 lint 整合進建置流程（[[src-what-is-lint]]）。
 2. **不檢查內容是否忠於來源**：腳本抓得到「連結斷了」，抓不到「這句主張沒標來源」或「來源裡根本沒有這句話」。這是 [[src-llm-wiki-idea]] 留下的開放問題。
-3. **完整的第二層還沒跑過**：截至 2026-12-14，log 裡沒有任何一筆 `lint` 類型的紀錄。
+3. **完整的第二層還沒跑過**：提問當時，log 裡沒有任何一筆 `lint` 類型的紀錄。**已於 2026-12-14 跑過**，之後 log 已有多筆 `lint` 紀錄。
 
 ### 可能的改進（推論）
 
@@ -58,8 +58,11 @@ updated: 2026-12-14
 
 [[lauren-tan|Lauren Tan]] 的[[trust-pyramid|信任金字塔]]主張：agent 重複犯錯時，修正優先放進設計與確定性檢查，最後才寫成文字規則（[[src-agent-mistakes-into-checks]]）。照這個角度，本知識庫的 `CLAUDE.md` 是文字規則層，`lint.py` 是確定性檢查層，上面兩項改進都是把規則從文字層往上搬（推論）。文章作者把 74 則修正筆記分成「可刪、可改寫成檢查、只能留文字」三類（[[src-agent-mistakes-into-checks]]）。下一步可以用同樣方法清點 `CLAUDE.md` 的規則（推論）。作者也發現有些檢查在驗證錯的版本，所以 `lint.py` 本身也值得定期回頭檢查（推論）。
 
+[[pstack]] 提供了兩個可以直接套用的清點方法（[[src-pstack-skills-selected]]）：`/correct` 在 agent 指示檔裡維護一張規則表，每條規則配上強制它的東西，沒有強制機制的規則一眼就看得出來；`/no-prose` 把每條規則分成「重述程式碼」「可機械強制」「需要判斷」三類，可強制的改寫成檢查後，就把原本的文字刪掉。套在本知識庫，就是逐條標出 `CLAUDE.md` 的規則由 `lint.py`、pre-commit hook 還是只靠文字執行（推論）。
+
 ## 來源
 
 - [[src-what-is-lint]]
 - [[src-llm-wiki-idea]]
 - [[src-agent-mistakes-into-checks]]
+- [[src-pstack-skills-selected]]

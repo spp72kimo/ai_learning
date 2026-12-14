@@ -11,11 +11,11 @@ updated: 2026-12-14
 
 ## 定義
 
-把一套工作方法寫成 AI 代理可以載入的指示，讓代理在符合條件的情境自動套用。[[superpowers|Superpowers]] 把它描述為「composable skills」：一組可組合的技能，加上一段確保代理會使用它們的啟動指令（[[src-superpowers-readme]]）。
+把一套工作方法寫成 AI 代理可以載入的指示。觸發方式有兩種：[[superpowers|Superpowers]] 的技能在符合條件的情境自動觸發，它把技能描述為「composable skills」，也就是一組可組合的技能，加上一段確保代理會使用它們的啟動指令（[[src-superpowers-readme]]）。[[pstack]] 的技能則設成只能由使用者輸入斜線指令呼叫（[[src-pstack-skills-selected]]）。
 
 ## 重點
 
-- **自動觸發**：使用者不用特別呼叫，代理看到情境符合（例如「要開始做新東西」）就會啟用對應技能（[[src-superpowers-readme]]）。
+- **自動觸發**：在 Superpowers 裡，使用者不用特別呼叫，代理看到情境符合（例如「要開始做新東西」）就會啟用對應技能（[[src-superpowers-readme]]）。
 - **強制而非建議**：Superpowers 讓代理在任何任務前先檢查相關技能，並把技能視為必須遵守的流程（[[src-superpowers-readme]]）。
 - **可以串成流程**：多個技能前後銜接，例如 brainstorming 產出設計，writing-plans 接著把設計拆成任務（[[src-superpowers-readme]]）。
 - **技能也要測試**：Superpowers 有專門的 writing-skills 技能說明怎麼寫和測試技能，並用評估工具檢查技能行為（[[src-superpowers-readme]]）。作者的做法是派子代理在有壓力的真實情境下測試（例如「正式環境每分鐘損失 5,000 美元，要先查技能嗎？」），代理沒照做就加強寫法；Claude 把這稱為「技能的 TDD」。用問答題考子代理則測不出真實行為（[[src-superpowers-announcement]]）。

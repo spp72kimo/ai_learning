@@ -80,6 +80,6 @@ agent 重複犯錯時，與其在 AGENTS.md 多寫一行警告，不如把修正
 
 - **時間線**：逐字稿沒交代她在 Cursor 和 SpaceXSI 的先後。計時器和 Electron 的例子都說「在 Cursor」觀察到；Grok Bot 的 routines 又能啟動 Cursor 雲端 agent，自動合併流程也是開 Cursor 專案。兩家公司的關係需要其他來源確認。
 - **Cindy 是誰**：要確認是不是 Cindy Sridharan，可以去找那則推文。
-- **pstack**：她的外掛，github.com/cursor/plugins 裡有 pstack。poteto.fyi 列出的〈The Complete Guide to pstack〉可以當下一個來源。
-- **Bombadil、TLA+、Lean**：這些工具在本知識庫都還沒有頁面。
+- **pstack**：她的外掛，github.com/cursor/plugins 裡有 pstack。poteto.fyi 列出的〈The Complete Guide to pstack〉可以當下一個來源。（已回答：2026-12-14 讀了 pstack repo 的 README、Guide 與 11 個技能，見 [[src-pstack-readme-guide]]、[[src-pstack-skills-selected]]。X 長文〈The Complete Guide to pstack〉還沒讀。）
+- **Bombadil、TLA+、Lean**：這些工具在本知識庫都還沒有頁面。（2026-12-14 新增 [[formal-verification]] 概念頁，三者都收在裡面。）
 - **對本知識庫的啟發**：她說 agent 會對小修正反應過度、把它當硬規則。`CLAUDE.md` 裡有沒有這種被過度放大的規則（推論）？

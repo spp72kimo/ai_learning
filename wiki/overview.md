@@ -35,7 +35,7 @@ updated: 2026-12-14
 
 - LLM 撰寫的內容如何保證忠於來源？（見 [[src-llm-wiki-idea]] 的「疑問與後續」）
 - 規模成長後，何時需要從 index 升級到搜尋工具（如 [[qmd]]）？
-- SDD 的規格要寫到多細才算「可驗證」？目前關於 TDD／SDD 的唯一來源是 AI 彙整的二手資料，需要一手來源佐證。
+- SDD 的規格要寫到多細才算「可驗證」？SDD 本身仍只有 AI 彙整的二手資料（[[src-tdd-vs-sdd]]），缺 SDD 工具的一手說明；TDD 已有 Superpowers 技能原文（[[src-superpowers-tdd-skill]]）。另一方面，[[pstack]] 的作者主張「最好的規格就是程式碼」，刻意不做規劃（[[src-pstack-readme-guide]]）。
 - Superpowers 有沒有效？第三方評價正反都有，但都是個人心得，沒有任何系統性評測（[[src-superpowers-rave-review]]）。README「自主工作幾小時」的說法也沒有人證實。
-- 強調文字規則的 [[superpowers|Superpowers]] 和主張文字規則是最後手段的信任金字塔，該怎麼搭配？`CLAUDE.md` 裡還有哪些規則可以搬進 `lint.py`？（[[src-agent-mistakes-into-checks]]）
+- 強調文字規則的 [[superpowers|Superpowers]] 和主張文字規則是最後手段的信任金字塔，該怎麼搭配？`CLAUDE.md` 裡還有哪些規則可以搬進 `lint.py`？（[[src-agent-mistakes-into-checks]]）pstack 提供了兩個具體做法：`/correct` 為每條規則配上強制它的東西，列成規則表；`/no-prose` 把規則分成重述、可強制、需要判斷三類（[[src-pstack-skills-selected]]）。
 - MoE 的專家到底怎麼分工？二手資料說專家會專精於領域（[[src-what-is-moe]]），但 Mixtral 論文的路由分析找不到依主題分工的證據，只看到語法層面的規律（[[src-mixtral-of-experts]]）。路由器怎麼訓練、負載平衡怎麼處理，也還沒有來源說明。

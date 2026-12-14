@@ -74,6 +74,7 @@ updated: 2026-12-14
 - [[agent-skills|代理技能]]：屬於最窄的文字規則層。[[superpowers|Superpowers]] 選擇把技能寫得更強硬，金字塔則主張盡量把規則移出這一層（推論）。
 - [[tdd|TDD]]：測試屬於第二層的確定性檢查。TDD 先寫測試再寫程式，和「先建檢查再放手」的方向相同（推論）。
 - [[sdd|SDD]]：SDD 的規格是文字，若規格可驗證，就能往上移到檢查層（推論）。
+- [[formal-verification|形式化驗證]]：演講版放在驗證層，貼文版把 TLA+ 放在靜態分析層（[[src-all-code-is-slop-talk]]、[[src-trust-inverse-pyramid-post]]）。
 - [[pstack]]：她把金字塔做成技能外掛，`/correct`、`/no-prose`、`/create-verification-skill` 分別對應修正錯誤、刪減文字規則、驗證（[[src-pstack-skills-selected]]）。
 - [[pull-request|Pull Request]]：金字塔越上層做得好，PR 剩下要人審查的部分就越少；她團隊的審查已縮小成看 agent 交出的驗證產物（[[src-agent-mistakes-into-checks]]）。
 
