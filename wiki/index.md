@@ -7,7 +7,7 @@ updated: 2026-12-14
 
 # 索引
 
-> 最後更新：2026-12-14 ｜ 頁面總數：45（不含 index、log）
+> 最後更新：2026-12-14 ｜ 頁面總數：47（不含 index、log）
 
 ## 概述
 
@@ -16,6 +16,7 @@ updated: 2026-12-14
 ## 來源
 
 - [[src-agent-mistakes-into-checks|一個月 3,000 個 PR 的前提：Lauren Tan 把 agent 的錯誤變成檢查]]：部落格整理 Lauren Tan 的演講；信任金字塔，先改設計與檢查、最後才寫文字規則；查證三個爆紅數字的前提（加入：2026-12-14）
+- [[src-claude-code-parallel-agents|Claude Code 官方文件：平行執行代理（Run agents in parallel）]]：一手文件；子代理、agent view、代理團隊、dynamic workflows、projects 五種方式，依誰協調、要否溝通、是否改同檔案來選（加入：2026-12-14）
 - [[src-claude-code-worktrees|Claude Code 官方文件：用 worktree 平行執行工作階段]]：一手文件；`--worktree` 建在 `.claude/worktrees/`，互動式結束時乾淨就自動刪、有變更會詢問，`-p` 不清；`.worktreeinclude` 複製 .env（加入：2026-12-14）
 - [[src-llm-wiki-idea|LLM Wiki 構想文件]]：用 LLM 持續維護 markdown wiki，取代每次重新檢索的 RAG（加入：2026-12-12）
 - [[src-mixtral-of-experts|Mixtral of Experts（Mixtral 論文）]]：Mistral AI 一手論文；8 選 2、47B／13B、追平 Llama 2 70B，路由分析發現專家不依主題分工（加入：2026-12-14）
@@ -34,7 +35,7 @@ updated: 2026-12-14
 
 ## 實體
 
-- [[claude-code|Claude Code]]：Anthropic 的 AI 程式代理工具；內建 `--worktree` 平行工作模式，也是 Superpowers 與本知識庫的宿主
+- [[claude-code|Claude Code]]：Anthropic 的 AI 程式代理工具；內建 `--worktree` 與五種平行代理方式，也是 Superpowers 與本知識庫的宿主
 - [[dataview|Dataview]]：對 frontmatter 下查詢的 Obsidian 外掛
 - [[deepseek|DeepSeek]]：採用 MoE 架構的大型語言模型系列，總參數 6710 億、激活 370 億（引用摘要）
 - [[lauren-tan|Lauren Tan]]：SpaceXSI 首席工程師、Grok Bot 團隊成員，提出信任金字塔；自述一個月約 3,000 個 PR
@@ -57,6 +58,7 @@ updated: 2026-12-14
 - [[memex|Memex]]：1945 年的私人關聯式知識庫構想，LLM Wiki 的前身
 - [[mixture-of-experts|混合專家模型（MoE）]]：門控網路替每個 token 只挑少數專家計算的激活稀疏架構；算力省、記憶體沒省；專家是否依領域分工有矛盾
 - [[pull-request|Pull Request（PR，拉取請求）]]：託管平台申請合併分支變更的審查機制，搭配 CI 自動把關；GitLab 稱 MR；agent 大量開 PR 時審查縮小成看驗證產物
+- [[parallel-agents|平行代理（同時跑多個 AI 代理）]]：Claude Code 的五種平行方式與三個選擇問題；worktree 做檔案隔離，代價是 token 倍增
 - [[rag|檢索增強生成（RAG）]]：查詢時才檢索片段的做法，缺點是沒有累積
 - [[sdd|規格驅動開發（SDD）]]：先寫可驗證的規格當契約，AI 時代的藍圖；Superpowers 是工具實例
 - [[sparsity|稀疏性（Sparsity）]]：大多數數值為 0 或不參與計算；權重稀疏省記憶體，激活稀疏（MoE）只省算力

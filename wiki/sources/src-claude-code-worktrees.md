@@ -52,4 +52,4 @@ updated: 2026-12-14
 
 - 本知識庫 `.gitignore` 目前沒有 `.claude/worktrees/`。如果之後在這裡用 `--worktree`，要不要加上？（建議加，依文件的 TIP。）
 - 本知識庫的 `pre-commit` hook 在 worktree 裡會不會生效？文件只說 `.git` 目錄共用，沒有直接談 git hooks。（推論：`core.hooksPath` 存在共用的 `.git/config`，而 `scripts/hooks` 是相對路徑、會在每個 worktree 裡被 checkout，應該會生效，但仍未實測。）
-- 文件提到的子代理（Subagents）、跨工作階段訊息（cross-session messaging）、代理團隊（Agent teams）是平行執行 Claude 的其他方式，可以 ingest 對照頁 *Run agents in parallel*。
+- 文件提到的子代理（Subagents）、跨工作階段訊息（cross-session messaging）、代理團隊（Agent teams）是平行執行 Claude 的其他方式，可以 ingest 對照頁 *Run agents in parallel*。（2026-12-14 已 ingest，見 [[src-claude-code-parallel-agents]]。）

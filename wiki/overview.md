@@ -2,7 +2,7 @@
 title: 知識庫綜述
 type: overview
 tags: [綜述]
-sources: ["[[src-llm-wiki-idea]]", "[[src-tdd-vs-sdd]]", "[[src-superpowers-readme]]", "[[src-superpowers-announcement]]", "[[src-superpowers-tdd-skill]]", "[[src-superpowers-brainstorming-skill]]", "[[src-superpowers-rave-review]]", "[[src-what-is-moe]]", "[[src-what-is-lint]]", "[[src-nemo-mixtral]]", "[[src-mixtral-of-experts]]", "[[src-what-is-sparsity]]", "[[src-what-is-pull-request]]", "[[src-agent-mistakes-into-checks]]", "[[src-what-is-git-worktree]]", "[[src-claude-code-worktrees]]"]
+sources: ["[[src-llm-wiki-idea]]", "[[src-tdd-vs-sdd]]", "[[src-superpowers-readme]]", "[[src-superpowers-announcement]]", "[[src-superpowers-tdd-skill]]", "[[src-superpowers-brainstorming-skill]]", "[[src-superpowers-rave-review]]", "[[src-what-is-moe]]", "[[src-what-is-lint]]", "[[src-nemo-mixtral]]", "[[src-mixtral-of-experts]]", "[[src-what-is-sparsity]]", "[[src-what-is-pull-request]]", "[[src-agent-mistakes-into-checks]]", "[[src-what-is-git-worktree]]", "[[src-claude-code-worktrees]]", "[[src-claude-code-parallel-agents]]"]
 created: 2026-12-12
 updated: 2026-12-14
 ---
@@ -13,10 +13,10 @@ updated: 2026-12-14
 
 ## 目前收錄範圍
 
-目前有 16 個來源，涵蓋三個主題：
+目前有 17 個來源，涵蓋三個主題：
 
 - **用 LLM 建立個人知識庫的方法**本身（[[src-llm-wiki-idea]]）。
-- **AI 輔助開發的方法論**：[[tdd|TDD]] 與 [[sdd|SDD]]（[[src-tdd-vs-sdd]]），以及程式開發的 [[lint|lint（靜態分析）]]（[[src-what-is-lint]]）和 git 協作的 [[pull-request|Pull Request]]（[[src-what-is-pull-request]]）與讓多個 agent 平行工作的 [[git-worktree|git worktree]]（[[src-what-is-git-worktree]]；[[claude-code|Claude Code]] 的 `--worktree` 模式見 [[src-claude-code-worktrees]]），[[lauren-tan|Lauren Tan]] 把 agent 的錯誤變成檢查的[[trust-pyramid|信任金字塔]]（[[src-agent-mistakes-into-checks]]），以及做成代理技能的工具 [[superpowers|Superpowers]]：它的說明、首發文章、兩個技能原文和一篇第三方評測（[[src-superpowers-readme]]、[[src-superpowers-announcement]]、[[src-superpowers-tdd-skill]]、[[src-superpowers-brainstorming-skill]]、[[src-superpowers-rave-review]]）。
+- **AI 輔助開發的方法論**：[[tdd|TDD]] 與 [[sdd|SDD]]（[[src-tdd-vs-sdd]]），以及程式開發的 [[lint|lint（靜態分析）]]（[[src-what-is-lint]]）和 git 協作的 [[pull-request|Pull Request]]（[[src-what-is-pull-request]]）與讓多個 agent 平行工作的 [[git-worktree|git worktree]]（[[src-what-is-git-worktree]]；[[claude-code|Claude Code]] 的 `--worktree` 模式見 [[src-claude-code-worktrees]]），Claude Code 同時跑多個代理的五種方式（[[parallel-agents|平行代理]]，[[src-claude-code-parallel-agents]]），[[lauren-tan|Lauren Tan]] 把 agent 的錯誤變成檢查的[[trust-pyramid|信任金字塔]]（[[src-agent-mistakes-into-checks]]），以及做成代理技能的工具 [[superpowers|Superpowers]]：它的說明、首發文章、兩個技能原文和一篇第三方評測（[[src-superpowers-readme]]、[[src-superpowers-announcement]]、[[src-superpowers-tdd-skill]]、[[src-superpowers-brainstorming-skill]]、[[src-superpowers-rave-review]]）。
 - **LLM 的模型架構**：[[mixture-of-experts|混合專家模型（MoE）]]（[[src-what-is-moe]]），以及實例 [[mixtral|Mixtral]] 的官方論文和 NVIDIA 文件（[[src-mixtral-of-experts]]、[[src-nemo-mixtral]]），以及它的上位概念[[sparsity|稀疏性]]（[[src-what-is-sparsity]]）。這是新開的主題，和前兩者沒有直接關聯：前兩者談怎麼**使用** LLM，這裡談 LLM **內部**怎麼運作。
 
 ## 核心論點

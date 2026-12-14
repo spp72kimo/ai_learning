@@ -2,7 +2,7 @@
 title: git worktree（多工作目錄）
 type: concept
 tags: [程式開發, git, 版本控制, git-worktree, AI 代理]
-sources: ["[[src-what-is-git-worktree]]", "[[src-superpowers-readme]]", "[[src-superpowers-announcement]]", "[[src-claude-code-worktrees]]"]
+sources: ["[[src-what-is-git-worktree]]", "[[src-superpowers-readme]]", "[[src-superpowers-announcement]]", "[[src-claude-code-worktrees]]", "[[src-claude-code-parallel-agents]]"]
 created: 2026-12-14
 updated: 2026-12-14
 ---
@@ -62,6 +62,7 @@ updated: 2026-12-14
 
 ## 與其他概念的關係
 
+- [[parallel-agents|平行代理]]：官方把 worktree 定位為平行代理的輔助工具，負責檔案隔離；代理團隊不使用 worktree，要事先切分檔案（[[src-claude-code-parallel-agents]]）。
 - [[pull-request|Pull Request]]：worktree 解決「本地同時開多個分支」，PR 解決「分支怎麼經審查合併回去」。多個 agent 各在自己的 worktree 做完後，通常各開一個 PR 合併（推論）。
 - [[trust-pyramid|信任金字塔]]：agent 平行跑在不同 worktree，產出量變大，更需要確定性檢查與驗證把關，而不是靠人逐一審查（推論）。
 - [[agent-skills|代理技能]]：Superpowers 的 `using-git-worktrees` 是把 worktree 操作包成技能的例子（[[src-superpowers-readme]]）。
@@ -77,3 +78,4 @@ updated: 2026-12-14
 - [[src-superpowers-readme]]
 - [[src-superpowers-announcement]]
 - [[src-claude-code-worktrees]]
+- [[src-claude-code-parallel-agents]]
