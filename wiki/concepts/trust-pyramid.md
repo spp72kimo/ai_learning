@@ -2,7 +2,7 @@
 title: 信任金字塔（把 agent 的錯誤變成檢查）
 type: concept
 tags: [AI 代理, AI 輔助開發, lint, 程式碼審查]
-sources: ["[[src-all-code-is-slop-talk]]", "[[src-agent-mistakes-into-checks]]", "[[src-superpowers-tdd-skill]]", "[[src-poteto-comments-to-lint]]"]
+sources: ["[[src-all-code-is-slop-talk]]", "[[src-agent-mistakes-into-checks]]", "[[src-superpowers-tdd-skill]]", "[[src-poteto-comments-to-lint]]", "[[src-poteto-fyi-sources]]"]
 created: 2026-12-14
 updated: 2026-12-14
 ---
@@ -58,7 +58,7 @@ updated: 2026-12-14
 - **和 Superpowers 的路線有張力**：[[superpowers|Superpowers]] 的做法是把文字規則寫得更有說服力，例如全大寫鐵律、預先反駁藉口（[[src-superpowers-tdd-skill]]）。信任金字塔則主張文字規則是最後手段（[[src-agent-mistakes-into-checks]]）。兩者不一定衝突：Superpowers 的技能多半在規範流程，例如先寫測試，而流程本身很難寫成確定性檢查（推論）。
 - **計時器被拿來補什麼**：三手回答說是掩蓋「渲染時序或競態條件」（[[src-poteto-comments-to-lint]]）；演講逐字稿說是補 VS Code 命令式與 React 宣告式的架構衝突（[[src-all-code-is-slop-talk]]）。以一手來源為準。
 - 已有演講逐字稿這份一手來源（[[src-all-code-is-slop-talk]]），但所有數字仍是講者自述，沒有第三方驗證。一人一個月 3,000 個 PR 的 PR 大小、類型與 token 用量都沒有公開（[[src-agent-mistakes-into-checks]]）。
-- poteto.fyi 列出一則 2026-10-16 的 X 貼文〈信任 agent 的反金字塔〉，比演講早將近一個月，可能是這個框架最早的版本，尚未讀取。
+- poteto.fyi 列出一則 2026-10-16 的 X 貼文〈信任 agent 的反金字塔〉，比演講早將近一個月，可能是這個框架最早的版本，尚未讀取（[[src-poteto-fyi-sources]]）。
 - 金字塔對非程式的工作（例如寫作、知識庫）適用到什麼程度？文章作者的經驗是腳本只能標出模式，標出的不一定是問題，也查不了事實（[[src-agent-mistakes-into-checks]]）。
 
 ## 來源
@@ -67,3 +67,4 @@ updated: 2026-12-14
 - [[src-agent-mistakes-into-checks]]
 - [[src-superpowers-tdd-skill]]
 - [[src-poteto-comments-to-lint]]
+- [[src-poteto-fyi-sources]]（非官方索引）

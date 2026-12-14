@@ -7,7 +7,7 @@ updated: 2026-12-14
 
 # 索引
 
-> 最後更新：2026-12-14 ｜ 頁面總數：53（不含 index、log）
+> 最後更新：2026-12-14 ｜ 頁面總數：54（不含 index、log）
 
 ## 概述
 
@@ -24,6 +24,7 @@ updated: 2026-12-14
 - [[src-mixtral-of-experts|Mixtral of Experts（Mixtral 論文）]]：Mistral AI 一手論文；8 選 2、47B／13B、追平 Llama 2 70B，路由分析發現專家不依主題分工（加入：2026-12-14）
 - [[src-nemo-mixtral|NVIDIA NeMo 使用手冊：Mixtral]]：Mixtral-8x7B／8x22B 的發布時間、8 選 2 路由、141B／39B 參數，及 NeMo 訓練範本（加入：2026-12-14）
 - [[src-poteto-comments-to-lint|「少寫註解，多寫 lint」是什麼意思（Perplexity 回答）]]：Perplexity 的 AI 回答（三手）；agent 用 setTimeout 掩蓋時序問題再寫註解辯護，下一個 agent 照抄；改用 lint 擋下並在錯誤訊息寫修法（加入：2026-12-14）
+- [[src-poteto-fyi-sources|poteto.fyi 來源總表：Lauren Tan 的文章、演講與貼文清單]]：非官方索引；8 篇 X 長文、10 場訪談演講、39 則貼文、pstack、推薦書，整理成可打勾的待研究清單（加入：2026-12-14）
 - [[src-superpowers-announcement|Superpowers 首發文章]]：作者說明技能才是重點，技能可自我生成、用壓力情境測試、運用說服原則（加入：2026-12-12）
 - [[src-superpowers-brainstorming-skill|Superpowers 的 brainstorming 技能]]：動手前釐清需求的規則，小事直接做、設計核准前不准建造（加入：2026-12-12）
 - [[src-superpowers-rave-review|Superpowers 好評評測（Evan Schwartz）]]：第三方使用心得，附 HN 反面意見，無數據（加入：2026-12-12）

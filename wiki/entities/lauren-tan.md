@@ -2,7 +2,7 @@
 title: Lauren Tan
 type: entity
 tags: [人物, AI 輔助開發, AI 代理]
-sources: ["[[src-all-code-is-slop-talk]]", "[[src-agent-mistakes-into-checks]]", "[[src-poteto-comments-to-lint]]"]
+sources: ["[[src-all-code-is-slop-talk]]", "[[src-agent-mistakes-into-checks]]", "[[src-poteto-comments-to-lint]]", "[[src-poteto-fyi-sources]]"]
 created: 2026-12-14
 updated: 2026-12-14
 ---
@@ -17,7 +17,7 @@ updated: 2026-12-14
 
 2026 年 11 月 11 日，她在 AI Engineer CODE 2026 主舞台發表演講〈All Code Is Slop (Except Mine)〉，提出[[trust-pyramid|信任金字塔]]：agent 犯錯時，修正優先放進程式碼庫設計與確定性檢查，最後才寫成文字規則（[[src-all-code-is-slop-talk]]）。她自述演講前一個月送上正式環境 3,000 個 PR，Grok Bot 團隊約 11,000 個，revert 率約 0.5%，並說這是先花六個月調整環境的結果（[[src-all-code-is-slop-talk]]）。演講中她也提到自己的外掛 pstack，裡面有把狀態機畫出來的 statechart 技能（[[src-all-code-is-slop-talk]]）。
 
-她的作品不只這場演講：非官方整理網站 poteto.fyi 列出她在 X 上的 8 篇長文（例如〈The Complete Guide to pstack〉、〈Coding is Dead, Long Live Engineering〉）、約 10 場訪談與演講，以及數十則提示詞貼文；這些都還沒 ingest（推論：依 2026-12-14 查詢 poteto.fyi 的結果，該站自稱與她無官方隸屬關係）。
+她的作品不只這場演講：非官方整理網站 poteto.fyi 列出她在 X 上的 8 篇長文（例如〈The Complete Guide to pstack〉、〈Coding is Dead, Long Live Engineering〉）、10 場訪談與演講、39 則提示詞與教學貼文，以及她推薦的《葛洛夫給經理人的第一課》（[[src-poteto-fyi-sources]]）。完整的待研究清單見 [[src-poteto-fyi-sources]]。
 
 ## 與本知識庫的關係
 
@@ -25,6 +25,7 @@ updated: 2026-12-14
 
 ## 相關頁面
 
+- [[src-poteto-fyi-sources]]：作品待研究清單
 - [[trust-pyramid]]
 - [[lint]]
 - [[pull-request]]
@@ -35,3 +36,4 @@ updated: 2026-12-14
 - [[src-all-code-is-slop-talk]]（一手）
 - [[src-agent-mistakes-into-checks]]
 - [[src-poteto-comments-to-lint]]
+- [[src-poteto-fyi-sources]]（非官方索引）
