@@ -2,7 +2,7 @@
 title: 信任金字塔（把 agent 的錯誤變成檢查）
 type: concept
 tags: [AI 代理, AI 輔助開發, lint, 程式碼審查]
-sources: ["[[src-agent-mistakes-into-checks]]", "[[src-superpowers-tdd-skill]]"]
+sources: ["[[src-agent-mistakes-into-checks]]", "[[src-superpowers-tdd-skill]]", "[[src-poteto-comments-to-lint]]"]
 created: 2026-12-14
 updated: 2026-12-14
 ---
@@ -25,6 +25,7 @@ updated: 2026-12-14
 - **修正的順序和直覺相反**：很多人遇到 agent 犯錯，就在 prompt 或 rules 檔多寫一行「不要這樣做」。她把順序倒過來，先問兩件事：能不能變成確定性檢查，在寫下當下就擋住？能不能改設計，讓錯誤寫法根本寫不出來？兩個答案都是否，才寫進 rules 檔（[[src-agent-mistakes-into-checks]]）。
 - **程式碼庫是 agent 最大的輸入**：留在程式碼裡的權宜寫法會被下一個 agent 當成既定模式照抄。所以擋住新錯誤之後，還要回頭清掉既有的錯誤範例（[[src-agent-mistakes-into-checks]]）。
 - **lint 的錯誤訊息是寫給 agent 看的**：她的團隊禁掉約 99% 的註解，改成 lint 規則，錯誤訊息直接告訴 agent 去修根本原因（[[src-agent-mistakes-into-checks]]）。
+- **為什麼要禁註解**：agent 用 `setTimeout`、`requestAnimationFrame` 拖延時間來掩蓋渲染時序或競態條件時，常會補一段看似專業的註解替這種寫法辯護。下一個 agent 會把這種註解當成團隊慣例照抄，技術債因此擴散。lint 的錯誤訊息要寫成修復指南，例如請 agent 檢查狀態依賴、改用事件回呼或生命週期 hook，不能只寫「禁止使用」（[[src-poteto-comments-to-lint]]，三手資料，錯誤訊息範例沒有附引用）。
 - **文字規則沒有消失**：需要判斷、無法編碼成檢查的事情，仍然放在文字規則層。爆紅貼文「每個錯誤都變成 lint，而不是 prompt」省略了這一點（[[src-agent-mistakes-into-checks]]）。
 - **規模是建好環境之後的結果**：她一個月約 3,000 個 PR、團隊 revert 率約 0.5%，是先花約六個月調整環境之後才達到的。這些是自述數字，不是對照實驗（[[src-agent-mistakes-into-checks]]）。
 - **檢查本身也要回頭驗證**：文章作者把 74 則修正筆記分成可刪 17、可改寫成檢查 23、只能留文字 34，並發現 3 個檢查一直在驗證錯的版本（[[src-agent-mistakes-into-checks]]）。
@@ -59,3 +60,4 @@ updated: 2026-12-14
 
 - [[src-agent-mistakes-into-checks]]
 - [[src-superpowers-tdd-skill]]
+- [[src-poteto-comments-to-lint]]

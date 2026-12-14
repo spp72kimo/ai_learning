@@ -2,7 +2,7 @@
 title: Lauren Tan
 type: entity
 tags: [人物, AI 輔助開發, AI 代理]
-sources: ["[[src-agent-mistakes-into-checks]]"]
+sources: ["[[src-agent-mistakes-into-checks]]", "[[src-poteto-comments-to-lint]]"]
 created: 2026-12-14
 updated: 2026-12-14
 ---
@@ -11,7 +11,7 @@ updated: 2026-12-14
 
 ## 簡介
 
-網路代號 poteto。SpaceXSI 的首席工程師（Principal Engineer），也是 Grok Bot 團隊的核心成員。SpaceXSI 是 SpaceX 的 AI 部門，前身是 xAI；Grok Bot 是他們的 AI 隊友產品，桌面版是 Electron 應用程式（[[src-agent-mistakes-into-checks]]）。她曾是 Meta React 核心團隊成員，參與 React Compiler，2026 年初加入 Cursor（[[src-agent-mistakes-into-checks]]）。
+網路代號 poteto（[[src-poteto-comments-to-lint]] 的原始標題稱她為「X 上面的 Poteto」）。SpaceXSI 的首席工程師（Principal Engineer），也是 Grok Bot 團隊的核心成員。SpaceXSI 是 SpaceX 的 AI 部門，前身是 xAI；Grok Bot 是他們的 AI 隊友產品，桌面版是 Electron 應用程式（[[src-agent-mistakes-into-checks]]）。她曾是 Meta React 核心團隊成員，參與 React Compiler，2026 年初加入 Cursor（[[src-agent-mistakes-into-checks]]）。
 
 **時間線不清楚**：原文同時寫她「2026 年初加入 Cursor」和「現在是 SpaceXSI 首席工程師」，沒交代兩者的先後關係；演講裡多數問題出自她在 Cursor 的經驗，解法則做在 Grok Bot 團隊的內部框架 Dune 裡（[[src-agent-mistakes-into-checks]]）。可看演講影片或官方逐字稿確認。
 
@@ -31,3 +31,4 @@ updated: 2026-12-14
 ## 來源
 
 - [[src-agent-mistakes-into-checks]]
+- [[src-poteto-comments-to-lint]]

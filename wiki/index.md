@@ -7,7 +7,7 @@ updated: 2026-12-14
 
 # 索引
 
-> 最後更新：2026-12-14 ｜ 頁面總數：50（不含 index、log）
+> 最後更新：2026-12-14 ｜ 頁面總數：51（不含 index、log）
 
 ## 概述
 
@@ -22,6 +22,7 @@ updated: 2026-12-14
 - [[src-llm-wiki-idea|LLM Wiki 構想文件]]：用 LLM 持續維護 markdown wiki，取代每次重新檢索的 RAG（加入：2026-12-12）
 - [[src-mixtral-of-experts|Mixtral of Experts（Mixtral 論文）]]：Mistral AI 一手論文；8 選 2、47B／13B、追平 Llama 2 70B，路由分析發現專家不依主題分工（加入：2026-12-14）
 - [[src-nemo-mixtral|NVIDIA NeMo 使用手冊：Mixtral]]：Mixtral-8x7B／8x22B 的發布時間、8 選 2 路由、141B／39B 參數，及 NeMo 訓練範本（加入：2026-12-14）
+- [[src-poteto-comments-to-lint|「少寫註解，多寫 lint」是什麼意思（Perplexity 回答）]]：Perplexity 的 AI 回答（三手）；agent 用 setTimeout 掩蓋時序問題再寫註解辯護，下一個 agent 照抄；改用 lint 擋下並在錯誤訊息寫修法（加入：2026-12-14）
 - [[src-superpowers-announcement|Superpowers 首發文章]]：作者說明技能才是重點，技能可自我生成、用壓力情境測試、運用說服原則（加入：2026-12-12）
 - [[src-superpowers-brainstorming-skill|Superpowers 的 brainstorming 技能]]：動手前釐清需求的規則，小事直接做、設計核准前不准建造（加入：2026-12-12）
 - [[src-superpowers-rave-review|Superpowers 好評評測（Evan Schwartz）]]：第三方使用心得，附 HN 反面意見，無數據（加入：2026-12-12）
@@ -66,7 +67,7 @@ updated: 2026-12-14
 - [[sparsity|稀疏性（Sparsity）]]：大多數數值為 0 或不參與計算；權重稀疏省記憶體，激活稀疏（MoE）只省算力
 - [[subagents|子代理（Subagents）]]：主對話委派的工作者，在自己的 context 做支線任務只回傳摘要；主要用來保護 context，可用 worktree 隔離；Superpowers 用它逐任務實作與檢查
 - [[tdd|測試驅動開發（TDD）]]：紅燈→綠燈→重構，先寫測試再寫程式，AI 時代的護欄；Superpowers 把它做成強制技能
-- [[trust-pyramid|信任金字塔（把 agent 的錯誤變成檢查）]]：設計→確定性檢查→驗證→文字規則→人工審查；agent 重複犯錯時從上層修起
+- [[trust-pyramid|信任金字塔（把 agent 的錯誤變成檢查）]]：設計→確定性檢查→驗證→文字規則→人工審查；agent 重複犯錯時從上層修起；禁註解改寫 lint，錯誤訊息寫成給 agent 的修法
 - [[wiki-operations|Wiki 的三種操作]]：Ingest、Query、Lint 的流程；Lint 名稱借自程式靜態分析
 
 ## 分析
