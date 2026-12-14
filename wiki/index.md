@@ -7,7 +7,7 @@ updated: 2026-12-14
 
 # 索引
 
-> 最後更新：2026-12-14 ｜ 頁面總數：51（不含 index、log）
+> 最後更新：2026-12-14 ｜ 頁面總數：52（不含 index、log）
 
 ## 概述
 
@@ -54,6 +54,7 @@ updated: 2026-12-14
 - [[agent-skills|代理技能（Agent Skills）]]：自動觸發、可組合的代理工作規則；可自我生成、用壓力情境測試；在信任金字塔中屬於最窄的文字規則層
 - [[batch-command|/batch 批次平行改動]]：Claude Code 內建技能，把大改動拆給多個 worktree 裡的子代理，各自測試並開 PR；適合機械式重構與遷移
 - [[bdd|行為驅動開發（BDD）]]：用具體情境形成跨角色共識的開發方法（待補頁面）
+- [[continuous-integration|持續整合（CI）]]：變更送進共用分支時自動跑建置、測試與 lint；PR 合併前的把關；本知識庫以 pre-commit hook 代替（定義待一手來源）
 - [[git-worktree|git worktree（多工作目錄）]]：同一 repo 同時檢出多個分支到不同資料夾、共用 .git；Superpowers 用它讓 agent 平行工作；Claude Code 的 `--worktree` 建在 `.claude/worktrees/` 並在結束時有條件自動清理
 - [[index-and-log|index.md 與 log.md]]：內容目錄與時間軸紀錄兩個導航檔
 - [[lint|Lint（靜態程式碼分析）]]：不執行程式就檢查錯誤與規範的工具；本知識庫的 lint.py 借用同一分工；PR 常搭配 CI 自動跑 lint；agent 時代用來固定 agent 反覆犯的錯

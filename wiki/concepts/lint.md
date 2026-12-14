@@ -27,7 +27,7 @@ lint 是一種**靜態程式碼分析（static code analysis）**工具：不必
 ### 用法
 
 - **規則可自訂**：依團隊規範停用某些檢查，或把警告升級成錯誤（[[src-what-is-lint]]）。
-- **整合進建置流程**：在編譯或 CI 時自動執行，及早發現問題（[[src-what-is-lint]]）。
+- **整合進建置流程**：在編譯或[[continuous-integration|持續整合（CI）]]時自動執行，及早發現問題（[[src-what-is-lint]]）。
 - **不能取代人工審查**：lint 只是輔助，要和人工程式碼審查一起用（[[src-what-is-lint]]）。
 
 ### 常見工具

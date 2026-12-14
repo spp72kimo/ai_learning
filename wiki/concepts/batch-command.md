@@ -36,7 +36,7 @@ updated: 2026-12-14
 
 - [[parallel-agents|平行代理]]：`/batch` 是子代理＋worktree 的現成組合，省去自己拆任務、開 worktree 的步驟（[[src-claude-code-parallel-agents]]）。
 - [[git-worktree]]：提供每個子代理的檔案隔離（[[src-claude-code-batch-command]]）。
-- [[pull-request]]：每個單元的成果以 PR 形式交回，由人或 CI 審查後合併（[[src-claude-code-batch-command]]）。
+- [[pull-request]]：每個單元完成後自動跑測試並開 PR（[[src-claude-code-batch-command]]）；之後由人或 [[continuous-integration|CI]] 把關再合併（推論，來源沒有提到 CI）。
 - [[agent-skills|代理技能]]：`/batch` 本身就是一個技能（[[src-claude-code-parallel-agents]]）。
 - [[sdd|規格驅動開發（SDD）]]：「先列計畫給人核准再動手」和 SDD 先寫規格的思路相同（推論）。
 - [[trust-pyramid|信任金字塔]]：一次最多 30 個 PR，人工逐一審查負擔大，更依賴測試與確定性檢查（推論）。
