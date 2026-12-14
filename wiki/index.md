@@ -7,7 +7,7 @@ updated: 2026-12-14
 
 # 索引
 
-> 最後更新：2026-12-14 ｜ 頁面總數：41（不含 index、log）
+> 最後更新：2026-12-14 ｜ 頁面總數：43（不含 index、log）
 
 ## 概述
 
@@ -25,6 +25,7 @@ updated: 2026-12-14
 - [[src-superpowers-readme|Superpowers README]]：AI 程式代理的技能框架，用強制流程做規格、計畫、TDD 與審查（加入：2026-12-12）
 - [[src-superpowers-tdd-skill|Superpowers 的 test-driven-development 技能]]：沒有先失敗的測試就不准寫程式碼，預先反駁藉口（加入：2026-12-12）
 - [[src-tdd-vs-sdd|甚麼是 TDD 和 SDD？]]：Perplexity 的 AI 回答，比較測試驅動與規格驅動開發，兩者可疊加（加入：2026-12-12）
+- [[src-what-is-git-worktree|git worktree 是什麼（Perplexity 回答）]]：Perplexity 的 AI 回答，一個 repo 開多個工作目錄、共用 .git；適合緊急修復與平行跑多個 AI agent（加入：2026-12-14）
 - [[src-what-is-lint|编程时说的lint是什么]]：Worktile 社群問答，解釋 lint 是靜態程式碼分析，起源、規則自訂與常見工具（加入：2026-12-14）
 - [[src-what-is-moe|AI 領域裡面，甚麼事MoE?]]：Perplexity 的 AI 回答，解釋 MoE 的稀疏激活、專家與門控網路，以及「算力省、記憶體沒省」（加入：2026-12-14）
 - [[src-what-is-pull-request|git 版控裡面，甚麼是 PR？（Perplexity 回答）]]：Perplexity 的 AI 回答，PR 是託管平台的合併審查機制，搭配 CI 把關；GitLab 稱 MR（加入：2026-12-14）
@@ -47,6 +48,7 @@ updated: 2026-12-14
 
 - [[agent-skills|代理技能（Agent Skills）]]：自動觸發、可組合的代理工作規則；可自我生成、用壓力情境測試；在信任金字塔中屬於最窄的文字規則層
 - [[bdd|行為驅動開發（BDD）]]：用具體情境形成跨角色共識的開發方法（待補頁面）
+- [[git-worktree|git worktree（多工作目錄）]]：同一 repo 同時檢出多個分支到不同資料夾、共用 .git；Superpowers 用它讓 agent 平行工作
 - [[index-and-log|index.md 與 log.md]]：內容目錄與時間軸紀錄兩個導航檔
 - [[lint|Lint（靜態程式碼分析）]]：不執行程式就檢查錯誤與規範的工具；本知識庫的 lint.py 借用同一分工；PR 常搭配 CI 自動跑 lint；agent 時代用來固定 agent 反覆犯的錯
 - [[llm-wiki|LLM Wiki]]：由 LLM 維護、知識會累積的個人 wiki 模式；三層架構，schema 層類似 SDD 規格

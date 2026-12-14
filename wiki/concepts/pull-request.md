@@ -57,6 +57,7 @@ PR 的視角是「請目標專案**拉取**我的變更」，MR 的視角是「�
 - [[lint]]：PR 常搭配 CI 自動跑的「靜態檢查」就是 lint 一類工具。lint 也強調不能取代人工審查，而 PR 正是安排人工審查的地方（推論）。
 - [[tdd|測試驅動開發（TDD）]]：TDD 寫出的測試，就是 PR 合併前 CI 自動跑的那些測試（推論）。
 - [[trust-pyramid|信任金字塔]]：金字塔上層的設計與檢查做得越好，PR 剩下要人審查的部分就越少（[[src-agent-mistakes-into-checks]]）。
+- [[git-worktree]]：worktree 讓本地同時開多個分支平行工作，PR 負責把這些分支經審查合併回去（推論）。
 - [[wiki-operations]]：本知識庫的 Lint 操作和 `pre-commit` hook，扮演的是 PR 把關的單人版本（推論）。
 
 ## 矛盾與未解問題
