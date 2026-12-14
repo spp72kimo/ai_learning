@@ -4,14 +4,16 @@ type: entity
 tags: [工具, 筆記軟體]
 sources: ["[[src-llm-wiki-idea]]"]
 created: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-14
 ---
 
 # Obsidian
 
 ## 簡介
 
-以本地 markdown 檔案為基礎的筆記軟體，支援雙向連結（wikilink）和外掛。
+用來瀏覽 markdown 檔案的筆記軟體：可以點連結在頁面間跳轉、用 graph view 看整體結構（[[src-llm-wiki-idea]]），也有外掛生態，例如 [[marp|Marp]] 的外掛和 [[dataview|Dataview]]（[[src-llm-wiki-idea]]）。
+
+「以本地檔案為基礎」「支援雙向連結（backlinks）」是一般知識，來源沒有直接這樣描述（推論）。
 
 ## 與本知識庫的關係
 
