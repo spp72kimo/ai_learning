@@ -4,7 +4,7 @@ type: concept
 tags: [知識管理, 導航]
 sources: ["[[src-llm-wiki-idea]]"]
 created: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-14
 ---
 
 # index.md 與 log.md
@@ -24,7 +24,7 @@ updated: 2026-12-12
 
 - 在約 100 個來源、數百頁的規模下，只靠 index 就很好用，不需要 embedding 式 [[rag|RAG]] 基礎設施（[[src-llm-wiki-idea]]）。
 - log 每筆用固定前綴，例如 `## [2026-04-02] ingest | Article Title`，就能用 `grep "^## \[" log.md | tail -5` 取出最近 5 筆（[[src-llm-wiki-idea]]）。
-- 本知識庫的實作：[[index]]、[[log]]。
+- 本知識庫的實作：[[index]]、[[log]]。log 依月份分檔（`wiki/logs/log-YYYY-MM.md`），`log.md` 只當入口頁，避免單一檔案無限變長（本知識庫的做法，非來源主張）。
 
 ## 與其他概念的關係
 

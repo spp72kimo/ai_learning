@@ -4,7 +4,7 @@
 
 - **規則**：見 [`CLAUDE.md`](CLAUDE.md)
 - **從哪裡開始讀**：[`wiki/index.md`](wiki/index.md)、[`wiki/overview.md`](wiki/overview.md)
-- **最近做了什麼**：[`wiki/log.md`](wiki/log.md)
+- **最近做了什麼**：[`wiki/log.md`](wiki/log.md)（入口頁，紀錄依月份存在 `wiki/logs/`）
 
 ## 怎麼用
 

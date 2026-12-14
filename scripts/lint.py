@@ -18,8 +18,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 WIKI = ROOT / "wiki"
 
-# 不算一般內容頁的導航檔
+# 不算一般內容頁的導航檔：index、log（月份入口頁），以及 logs/ 底下的月份紀錄檔
 NAV_FILES = {"index", "log"}
+LOG_DIR = WIKI / "logs"
+LOG_FILE_NAME = re.compile(r"^log-(\d{4}-\d{2})$")
+
+
+def is_nav(name, path):
+    return name in NAV_FILES or path.parent == LOG_DIR
 
 TYPE_BY_DIR = {
     "sources": "source",
@@ -131,9 +137,9 @@ def main():
             fm, body = {}, text
         else:
             required = ["title", "type", "created"]
-            if name != "log":
+            if path.parent != LOG_DIR:
                 required.append("updated")
-            if name not in NAV_FILES:
+            if not is_nav(name, path):
                 required += ["tags", "sources"]
             for key in required:
                 if key not in fm:
@@ -177,15 +183,16 @@ def main():
                 inbound[target].add(name)
 
     # 規則：不可有孤兒頁（index、log 的連結不算，因為它們本來就列出所有頁面）
+    nav_names = {n for n, p in pages.items() if is_nav(n, p)}
     for name, path in pages.items():
-        if name in NAV_FILES or name == "overview":
+        if name in nav_names or name == "overview":
             continue
-        real = inbound[name] - NAV_FILES
+        real = inbound[name] - nav_names
         if not real:
             err(path, "孤兒頁：除了 index/log 之外沒有任何頁面連到這裡")
 
     check_index(pages, texts)
-    check_log(texts.get("log", ""))
+    check_logs(pages, texts)
     check_raw()
 
     # 輸出
@@ -221,7 +228,7 @@ def check_index(pages, texts):
             listed.append(target)
             by_section[section].append(target)
 
-    content_pages = {n for n in pages if n not in NAV_FILES}
+    content_pages = {n for n, p in pages.items() if not is_nav(n, p)}
     for n in sorted(content_pages - set(listed)):
         err(path, f"漏列 [[{n}]]")
     for n in sorted(set(listed) - content_pages):
@@ -243,24 +250,64 @@ def check_index(pages, texts):
             warn(path, f"「{sec}」一節沒有依檔名字母排序")
 
 
-def check_log(text):
-    path = WIKI / "log.md"
-    for i, line in enumerate(text.split("\n"), 1):
-        if line.startswith("## ") and not LOG_HEADER.match(line):
-            err(path, f"第 {i} 行標題格式不符 `## [YYYY-MM-DD] 類型 | 標題`：{line}")
-    dates = re.findall(r"^## \[(\d{4}-\d{2}-\d{2})\]", text, re.M)
-    if dates != sorted(dates):
-        err(path, "紀錄日期沒有依時間往後排列")
+def check_logs(pages, texts):
+    hub = WIKI / "log.md"
+    if "log" not in texts:
+        err(hub, "找不到 log.md（月份入口頁）")
+        return
+    if re.search(r"^## \[", texts["log"], re.M):
+        err(hub, "log.md 只是入口頁，紀錄要寫進 wiki/logs/log-YYYY-MM.md")
+    hub_links = {link_target(l) for l in LINK.findall(texts["log"])}
 
-    # 規則：log 只能往後追加——和 HEAD 相比不可刪改舊行
-    diff = git("diff", "HEAD", "--unified=0", "--", "wiki/log.md")
-    if diff:
-        removed = [
-            l for l in diff.split("\n")
-            if l.startswith("-") and not l.startswith("---") and l[1:].strip()
-        ]
-        if removed:
-            err(path, f"改寫或刪除了舊紀錄（{len(removed)} 行），log 只能往後追加")
+    months = []
+    for name, path in sorted(pages.items()):
+        if path.parent != LOG_DIR:
+            continue
+        m = LOG_FILE_NAME.match(name)
+        if not m:
+            err(path, "月份紀錄檔名要是 `log-YYYY-MM.md`")
+            continue
+        months.append((name, path, m.group(1)))
+        if name not in hub_links:
+            err(hub, f"入口頁沒有列出 [[{name}]]")
+
+    prev_last = ""
+    for i, (name, path, month) in enumerate(months):
+        text = texts[name]
+        for n, line in enumerate(text.split("\n"), 1):
+            if line.startswith("## ") and not LOG_HEADER.match(line):
+                err(path, f"第 {n} 行標題格式不符 `## [YYYY-MM-DD HH:MM] 類型 | 標題`：{line}")
+        stamps = re.findall(r"^## \[(\d{4}-\d{2}-\d{2}(?: \d{2}:\d{2})?)\]", text, re.M)
+        for st in stamps:
+            if not st.startswith(month):
+                err(path, f"紀錄 [{st}] 不屬於 {month}，應寫進對應月份的檔")
+        if stamps != sorted(stamps) or (stamps and stamps[0] < prev_last):
+            err(path, "紀錄沒有依時間往後排列")
+        if stamps:
+            prev_last = stamps[-1]
+
+        rel_path = rel(path)
+        latest = i == len(months) - 1
+        if latest:
+            # 規則：當月的檔只能往後追加——和 HEAD 相比不可刪改舊行
+            diff = git("diff", "HEAD", "--unified=0", "--", rel_path)
+            if diff:
+                removed = [
+                    l for l in diff.split("\n")
+                    if l.startswith("-") and not l.startswith("---") and l[1:].strip()
+                ]
+                if removed:
+                    err(path, f"改寫或刪除了舊紀錄（{len(removed)} 行），log 只能往後追加")
+        elif git("cat-file", "-e", f"HEAD:{rel_path}") is not None:
+            # 規則：過去月份的檔整份不可再動
+            if git("diff", "HEAD", "--quiet", "--", rel_path) is None:
+                err(path, "過去月份的紀錄檔被修改了（只能寫進最新月份的檔）")
+
+    # 規則：已 commit 的月份檔不可被刪除
+    tracked = git("ls-tree", "-r", "--name-only", "HEAD", "--", "wiki/logs/")
+    for f in (tracked or "").split():
+        if not (ROOT / f).is_file():
+            err(ROOT / f, "已 commit 的月份紀錄檔被刪除了")
 
 
 def check_raw():
