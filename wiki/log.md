@@ -67,3 +67,10 @@ created: 2026-12-12
 - 新增：[[2026-12-12-superpowers-evaluation]]
 - 更新：[[superpowers]]（相關頁面加上分析連結）、[[index]]
 - 備註：使用者追問 Superpowers 的設計動機、技能原文與第三方評價，要求把結論整理成分析頁。結論之一是本知識庫可借鏡「用壓力情境測試規則」，尚未提出 schema 修改。
+
+## [2026-12-14] ingest | AI 領域裡面，甚麼事MoE?
+
+- 原始檔：`raw/2026-12-14-what-is-moe.md`（從 `Clippings/` 移入；檔案未被 git 追蹤，所以用 `mv` 而非 `git mv`，內容未改）
+- 新增：[[src-what-is-moe]]、[[mixture-of-experts]]、[[deepseek]]、[[mixtral]]
+- 更新：[[overview]]（新增「LLM 模型架構」主題與第 7 條論點）、[[index]]
+- 備註：使用者要求強調原理本身。來源是 Perplexity 的 AI 彙整回答，已標註可信度；DeepSeek 的參數數字只出現在引用摘要，GPT-4 採用 MoE 標為傳聞。

@@ -2,9 +2,9 @@
 title: 知識庫綜述
 type: overview
 tags: [綜述]
-sources: ["[[src-llm-wiki-idea]]", "[[src-tdd-vs-sdd]]", "[[src-superpowers-readme]]", "[[src-superpowers-announcement]]", "[[src-superpowers-tdd-skill]]", "[[src-superpowers-brainstorming-skill]]", "[[src-superpowers-rave-review]]"]
+sources: ["[[src-llm-wiki-idea]]", "[[src-tdd-vs-sdd]]", "[[src-superpowers-readme]]", "[[src-superpowers-announcement]]", "[[src-superpowers-tdd-skill]]", "[[src-superpowers-brainstorming-skill]]", "[[src-superpowers-rave-review]]", "[[src-what-is-moe]]"]
 created: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-14
 ---
 
 # 知識庫綜述
@@ -13,10 +13,11 @@ updated: 2026-12-12
 
 ## 目前收錄範圍
 
-目前有 7 個來源，涵蓋兩個主題：
+目前有 8 個來源，涵蓋三個主題：
 
 - **用 LLM 建立個人知識庫的方法**本身（[[src-llm-wiki-idea]]）。
 - **AI 輔助開發的方法論**：[[tdd|TDD]] 與 [[sdd|SDD]]（[[src-tdd-vs-sdd]]），以及把它們做成代理技能的工具 [[superpowers|Superpowers]]：它的說明、首發文章、兩個技能原文和一篇第三方評測（[[src-superpowers-readme]]、[[src-superpowers-announcement]]、[[src-superpowers-tdd-skill]]、[[src-superpowers-brainstorming-skill]]、[[src-superpowers-rave-review]]）。
+- **LLM 的模型架構**：[[mixture-of-experts|混合專家模型（MoE）]]（[[src-what-is-moe]]）。這是新開的主題，和前兩者沒有直接關聯：前兩者談怎麼**使用** LLM，這裡談 LLM **內部**怎麼運作。
 
 ## 核心論點
 
@@ -27,9 +28,12 @@ updated: 2026-12-12
 5. **方法論可以寫成代理必須遵守的技能**：[[superpowers|Superpowers]] 把釐清需求、寫計畫、TDD、審查做成自動觸發的[[agent-skills|技能]]，代理在任何任務前都要先檢查並遵守（[[src-superpowers-readme]]）。這讓「先寫規則再動手」從人的習慣變成工具強制的流程（推論）。技能的寫法刻意運用說服原則，並用壓力情境測試（[[src-superpowers-announcement]]）。
 6. **「讀來源、萃取、寫成文件」是共通的核心動作**：Superpowers 作者把書交給代理萃取技能（[[src-superpowers-announcement]]），LLM Wiki 把來源 ingest 成知識頁（[[src-llm-wiki-idea]]）。差別只在產出是給代理執行，還是給人閱讀（推論）。
 
+7. **大模型可以「大而不慢」，靠的是稀疏激活**：[[mixture-of-experts|MoE]] 由門控網路替每個 token 只挑少數專家計算，運算量跟著激活參數量走，總參數量可以大幅擴張；代價是所有專家仍要常駐記憶體（[[src-what-is-moe]]）。
+
 ## 開放問題
 
 - LLM 撰寫的內容如何保證忠於來源？（見 [[src-llm-wiki-idea]] 的「疑問與後續」）
 - 規模成長後，何時需要從 index 升級到搜尋工具（如 [[qmd]]）？
 - SDD 的規格要寫到多細才算「可驗證」？目前關於 TDD／SDD 的唯一來源是 AI 彙整的二手資料，需要一手來源佐證。
 - Superpowers 有沒有效？第三方評價正反都有，但都是個人心得，沒有任何系統性評測（[[src-superpowers-rave-review]]）。README「自主工作幾小時」的說法也沒有人證實。
+- MoE 的門控網路怎麼學會分派、專家分工怎麼形成？目前唯一來源是 AI 彙整的二手資料，缺一手論文（[[src-what-is-moe]]）。
