@@ -7,7 +7,7 @@ updated: 2026-12-14
 
 # 索引
 
-> 最後更新：2026-12-14 ｜ 頁面總數：55（不含 index、log）
+> 最後更新：2026-12-14 ｜ 頁面總數：56（不含 index、log）
 
 ## 概述
 
@@ -31,6 +31,7 @@ updated: 2026-12-14
 - [[src-superpowers-readme|Superpowers README]]：AI 程式代理的技能框架，用強制流程做規格、計畫、TDD 與審查（加入：2026-12-12）
 - [[src-superpowers-tdd-skill|Superpowers 的 test-driven-development 技能]]：沒有先失敗的測試就不准寫程式碼，預先反駁藉口（加入：2026-12-12）
 - [[src-tdd-vs-sdd|甚麼是 TDD 和 SDD？]]：Perplexity 的 AI 回答，比較測試驅動與規格驅動開發，兩者可疊加（加入：2026-12-12）
+- [[src-trust-inverse-pyramid-post|信任 agent 的反金字塔：Lauren Tan 的 X 貼文]]：一手來源，信任金字塔最早的版本；程式碼庫→靜態分析→文字→人工審查，人工審查「最難擴大規模」；貼文本身是給 agent 的提示詞（加入：2026-12-14）
 - [[src-what-is-git-worktree|git worktree 是什麼（Perplexity 回答）]]：Perplexity 的 AI 回答，一個 repo 開多個工作目錄、共用 .git；適合緊急修復與平行跑多個 AI agent（加入：2026-12-14）
 - [[src-what-is-lint|编程时说的lint是什么]]：Worktile 社群問答，解釋 lint 是靜態程式碼分析，起源、規則自訂與常見工具（加入：2026-12-14）
 - [[src-what-is-moe|AI 領域裡面，甚麼事MoE?]]：Perplexity 的 AI 回答，解釋 MoE 的稀疏激活、專家與門控網路，以及「算力省、記憶體沒省」（加入：2026-12-14）
@@ -71,7 +72,7 @@ updated: 2026-12-14
 - [[sparsity|稀疏性（Sparsity）]]：大多數數值為 0 或不參與計算；權重稀疏省記憶體，激活稀疏（MoE）只省算力
 - [[subagents|子代理（Subagents）]]：主對話委派的工作者，在自己的 context 做支線任務只回傳摘要；主要用來保護 context，可用 worktree 隔離；Superpowers 用它逐任務實作與檢查
 - [[tdd|測試驅動開發（TDD）]]：紅燈→綠燈→重構，先寫測試再寫程式，AI 時代的護欄；Superpowers 把它做成強制技能
-- [[trust-pyramid|信任金字塔（把 agent 的錯誤變成檢查）]]：倒金字塔，程式碼設計→確定性檢查→驗證→文字規則；agent 重複犯錯時從上層修起；禁註解改寫 lint，錯誤訊息寫成給 agent 的修法
+- [[trust-pyramid|信任金字塔（把 agent 的錯誤變成檢查）]]：倒金字塔，程式碼設計→確定性檢查→驗證→文字規則（較早的貼文版：程式碼庫→靜態分析→文字→人工審查）；agent 重複犯錯時從上層修起；禁註解改寫 lint，錯誤訊息寫成給 agent 的修法
 - [[wiki-operations|Wiki 的三種操作]]：Ingest、Query、Lint 的流程；Lint 名稱借自程式靜態分析
 
 ## 分析

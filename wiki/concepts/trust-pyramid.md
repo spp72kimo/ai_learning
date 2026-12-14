@@ -2,7 +2,7 @@
 title: 信任金字塔（把 agent 的錯誤變成檢查）
 type: concept
 tags: [AI 代理, AI 輔助開發, lint, 程式碼審查]
-sources: ["[[src-all-code-is-slop-talk]]", "[[src-agent-mistakes-into-checks]]", "[[src-superpowers-tdd-skill]]", "[[src-poteto-comments-to-lint]]", "[[src-poteto-fyi-sources]]"]
+sources: ["[[src-all-code-is-slop-talk]]", "[[src-agent-mistakes-into-checks]]", "[[src-superpowers-tdd-skill]]", "[[src-poteto-comments-to-lint]]", "[[src-poteto-fyi-sources]]", "[[src-trust-inverse-pyramid-post]]"]
 created: 2026-12-14
 updated: 2026-12-14
 ---
@@ -18,7 +18,18 @@ updated: 2026-12-14
 3. **驗證**：agent 自己執行程式的執行期驗證，以及形式化驗證。
 4. **文字規則**：AGENTS.md、rules 檔、[[agent-skills|skills]]，任何需要判斷的東西，她說只要「一點點」。
 
-前兩層是確定性的，合起來約束 agent，讓它預設就做對；驗證層除了找 bug，也用來確認 agent 有沒有理解目標和意圖（[[src-all-code-is-slop-talk]]）。二手整理另外說「最底下的尖端是人工審查，是系統裡最貴的資源」（[[src-agent-mistakes-into-checks]]），但演講逐字稿沒有這句話，可能出自投影片，尚未確認。
+前兩層是確定性的，合起來約束 agent，讓它預設就做對；驗證層除了找 bug，也用來確認 agent 有沒有理解目標和意圖（[[src-all-code-is-slop-talk]]）。
+
+### 較早的版本：2026-10-16 的 X 貼文
+
+演講前將近一個月，她在 X 上發過另一版四層，越上面越該投入（[[src-trust-inverse-pyramid-post]]）：
+
+1. **改程式碼庫**：架構、型別與不變式、清楚的邊界。理由是 agent 愛照抄現有寫法、走最短路徑，所以要「讓簡單的做法就是對的做法」。
+2. **靜態分析**：lint、測試、CI，以及 TLA+ 這類驗證。
+3. **文字**：註解、rules、AGENTS.md、skills，要少用。
+4. **人工審查**：「最難擴大規模」。agent 交程式碼太快，不可能仔細看每個 PR，所以人的心力要花在設計讓 agent 預設就做對的環境。
+
+兩個版本的差別：貼文把驗證併進靜態分析，最底層是人工審查；演講把驗證獨立成一層，逐字稿沒有提到人工審查（[[src-trust-inverse-pyramid-post]]、[[src-all-code-is-slop-talk]]）。二手整理說「最底下的尖端是人工審查」（[[src-agent-mistakes-into-checks]]），出處應該就是這則貼文（推論）。「系統裡最貴的資源」不在貼文和逐字稿裡，貼文的說法是「最難擴大規模」（[[src-trust-inverse-pyramid-post]]）。
 
 ## 重點
 
@@ -41,7 +52,7 @@ updated: 2026-12-14
 | 確定性檢查 | `scripts/lint.py` 加 `scripts/hooks/pre-commit`，有 ERROR 就擋下 commit |
 | 驗證 | 目前沒有對應：沒有機制檢查主張是否真的出自來源 |
 | 文字規則 | `CLAUDE.md`，以及 Superpowers 等技能 |
-| 人工審查（這一層出自二手整理，逐字稿未見） | 使用者讀 ingest 回報、同意 lint 修正 |
+| 人工審查（貼文版的第 4 層，演講版沒有） | 使用者讀 ingest 回報、同意 lint 修正 |
 
 本知識庫在引用檢查上已經照這個順序做了：先用腳本 WARN 篩出整段沒引用的地方，主張是否忠於來源再交給 LLM 判斷（推論，見 [[2026-12-14-lint-in-this-wiki]]）。
 
@@ -58,7 +69,7 @@ updated: 2026-12-14
 - **和 Superpowers 的路線有張力**：[[superpowers|Superpowers]] 的做法是把文字規則寫得更有說服力，例如全大寫鐵律、預先反駁藉口（[[src-superpowers-tdd-skill]]）。信任金字塔則主張文字規則是最後手段（[[src-agent-mistakes-into-checks]]）。兩者不一定衝突：Superpowers 的技能多半在規範流程，例如先寫測試，而流程本身很難寫成確定性檢查（推論）。
 - **計時器被拿來補什麼**：三手回答說是掩蓋「渲染時序或競態條件」（[[src-poteto-comments-to-lint]]）；演講逐字稿說是補 VS Code 命令式與 React 宣告式的架構衝突（[[src-all-code-is-slop-talk]]）。以一手來源為準。
 - 已有演講逐字稿這份一手來源（[[src-all-code-is-slop-talk]]），但所有數字仍是講者自述，沒有第三方驗證。一人一個月 3,000 個 PR 的 PR 大小、類型與 token 用量都沒有公開（[[src-agent-mistakes-into-checks]]）。
-- poteto.fyi 列出一則 2026-10-16 的 X 貼文〈信任 agent 的反金字塔〉，比演講早將近一個月，可能是這個框架最早的版本，尚未讀取（[[src-poteto-fyi-sources]]）。
+- **貼文版和演講版的分層不同**：貼文的最底層是人工審查，驗證歸在靜態分析（[[src-trust-inverse-pyramid-post]]）；演講把驗證獨立成一層，沒有提到人工審查（[[src-all-code-is-slop-talk]]）。是刻意調整還是演講時省略，目前沒有來源說明。貼文附的金字塔圖還沒看過。
 - 金字塔對非程式的工作（例如寫作、知識庫）適用到什麼程度？文章作者的經驗是腳本只能標出模式，標出的不一定是問題，也查不了事實（[[src-agent-mistakes-into-checks]]）。
 
 ## 來源
@@ -67,4 +78,5 @@ updated: 2026-12-14
 - [[src-agent-mistakes-into-checks]]
 - [[src-superpowers-tdd-skill]]
 - [[src-poteto-comments-to-lint]]
+- [[src-trust-inverse-pyramid-post]]（一手：2026-10-16 X 貼文）
 - [[src-poteto-fyi-sources]]（非官方索引）

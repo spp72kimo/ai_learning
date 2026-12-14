@@ -2,7 +2,7 @@
 title: Lauren Tan
 type: entity
 tags: [人物, AI 輔助開發, AI 代理]
-sources: ["[[src-all-code-is-slop-talk]]", "[[src-agent-mistakes-into-checks]]", "[[src-poteto-comments-to-lint]]", "[[src-poteto-fyi-sources]]"]
+sources: ["[[src-all-code-is-slop-talk]]", "[[src-agent-mistakes-into-checks]]", "[[src-poteto-comments-to-lint]]", "[[src-poteto-fyi-sources]]", "[[src-trust-inverse-pyramid-post]]"]
 created: 2026-12-14
 updated: 2026-12-14
 ---
@@ -16,6 +16,8 @@ updated: 2026-12-14
 **時間線不清楚**：原文同時寫她「2026 年初加入 Cursor」和「現在是 SpaceXSI 首席工程師」，沒交代兩者的先後關係（[[src-agent-mistakes-into-checks]]）。演講逐字稿也沒有說清楚：她自我介紹是在 SpaceXSI 做 Grok Bot，計時器和 Electron 的反例都說是「在 Cursor」看到的；Grok Bot 的 routines 又能啟動 Cursor 雲端 agent，發布後的模糊測試也是開一個 Cursor 專案（[[src-all-code-is-slop-talk]]）。兩家公司的關係仍待其他來源確認。
 
 2026 年 11 月 11 日，她在 AI Engineer CODE 2026 主舞台發表演講〈All Code Is Slop (Except Mine)〉，提出[[trust-pyramid|信任金字塔]]：agent 犯錯時，修正優先放進程式碼庫設計與確定性檢查，最後才寫成文字規則（[[src-all-code-is-slop-talk]]）。她自述演講前一個月送上正式環境 3,000 個 PR，Grok Bot 團隊約 11,000 個，revert 率約 0.5%，並說這是先花六個月調整環境的結果（[[src-all-code-is-slop-talk]]）。演講中她也提到自己的外掛 pstack，裡面有把狀態機畫出來的 statechart 技能（[[src-all-code-is-slop-talk]]）。
+
+這個框架更早出現在她 2026-10-16 的 X 貼文：四層是改程式碼庫、靜態分析、文字、人工審查，最底層是「最難擴大規模」的人工審查（[[src-trust-inverse-pyramid-post]]）。這則貼文本身就是寫給 agent 的提示詞，要讀者把它交給 agent，讓 agent 安裝 pstack、從過去的回饋和 commit 找出常見錯誤，再提出重構計畫（[[src-trust-inverse-pyramid-post]]）。
 
 她的作品不只這場演講：非官方整理網站 poteto.fyi 列出她在 X 上的 8 篇長文（例如〈The Complete Guide to pstack〉、〈Coding is Dead, Long Live Engineering〉）、10 場訪談與演講、39 則提示詞與教學貼文，以及她推薦的《葛洛夫給經理人的第一課》（[[src-poteto-fyi-sources]]）。完整的待研究清單見 [[src-poteto-fyi-sources]]。
 
@@ -36,4 +38,5 @@ updated: 2026-12-14
 - [[src-all-code-is-slop-talk]]（一手）
 - [[src-agent-mistakes-into-checks]]
 - [[src-poteto-comments-to-lint]]
+- [[src-trust-inverse-pyramid-post]]（一手：X 貼文）
 - [[src-poteto-fyi-sources]]（非官方索引）

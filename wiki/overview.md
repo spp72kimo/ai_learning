@@ -2,7 +2,7 @@
 title: 知識庫綜述
 type: overview
 tags: [綜述]
-sources: ["[[src-llm-wiki-idea]]", "[[src-tdd-vs-sdd]]", "[[src-superpowers-readme]]", "[[src-superpowers-announcement]]", "[[src-superpowers-tdd-skill]]", "[[src-superpowers-brainstorming-skill]]", "[[src-superpowers-rave-review]]", "[[src-what-is-moe]]", "[[src-what-is-lint]]", "[[src-nemo-mixtral]]", "[[src-mixtral-of-experts]]", "[[src-what-is-sparsity]]", "[[src-what-is-pull-request]]", "[[src-agent-mistakes-into-checks]]", "[[src-what-is-git-worktree]]", "[[src-claude-code-worktrees]]", "[[src-claude-code-parallel-agents]]", "[[src-claude-code-batch-command]]", "[[src-poteto-comments-to-lint]]", "[[src-all-code-is-slop-talk]]", "[[src-poteto-fyi-sources]]"]
+sources: ["[[src-llm-wiki-idea]]", "[[src-tdd-vs-sdd]]", "[[src-superpowers-readme]]", "[[src-superpowers-announcement]]", "[[src-superpowers-tdd-skill]]", "[[src-superpowers-brainstorming-skill]]", "[[src-superpowers-rave-review]]", "[[src-what-is-moe]]", "[[src-what-is-lint]]", "[[src-nemo-mixtral]]", "[[src-mixtral-of-experts]]", "[[src-what-is-sparsity]]", "[[src-what-is-pull-request]]", "[[src-agent-mistakes-into-checks]]", "[[src-what-is-git-worktree]]", "[[src-claude-code-worktrees]]", "[[src-claude-code-parallel-agents]]", "[[src-claude-code-batch-command]]", "[[src-poteto-comments-to-lint]]", "[[src-all-code-is-slop-talk]]", "[[src-poteto-fyi-sources]]", "[[src-trust-inverse-pyramid-post]]"]
 created: 2026-12-12
 updated: 2026-12-14
 ---
@@ -13,7 +13,7 @@ updated: 2026-12-14
 
 ## 目前收錄範圍
 
-目前有 21 個來源，涵蓋三個主題：
+目前有 22 個來源，涵蓋三個主題：
 
 - **用 LLM 建立個人知識庫的方法**本身（[[src-llm-wiki-idea]]）。
 - **AI 輔助開發的方法論**：[[tdd|TDD]] 與 [[sdd|SDD]]（[[src-tdd-vs-sdd]]），以及程式開發的 [[lint|lint（靜態分析）]]（[[src-what-is-lint]]）和 git 協作的 [[pull-request|Pull Request]]（[[src-what-is-pull-request]]）與讓多個 agent 平行工作的 [[git-worktree|git worktree]]（[[src-what-is-git-worktree]]；[[claude-code|Claude Code]] 的 `--worktree` 模式見 [[src-claude-code-worktrees]]），Claude Code 同時跑多個代理的五種方式（[[parallel-agents|平行代理]]，[[src-claude-code-parallel-agents]]）與把它們包成一個指令的 [[batch-command|`/batch`]]（[[src-claude-code-batch-command]]），[[lauren-tan|Lauren Tan]] 把 agent 的錯誤變成檢查的[[trust-pyramid|信任金字塔]]（演講逐字稿 [[src-all-code-is-slop-talk]]，二手、三手整理 [[src-agent-mistakes-into-checks]]、[[src-poteto-comments-to-lint]]；她其他作品的待研究清單見 [[src-poteto-fyi-sources]]），以及做成代理技能的工具 [[superpowers|Superpowers]]：它的說明、首發文章、兩個技能原文和一篇第三方評測（[[src-superpowers-readme]]、[[src-superpowers-announcement]]、[[src-superpowers-tdd-skill]]、[[src-superpowers-brainstorming-skill]]、[[src-superpowers-rave-review]]）。
