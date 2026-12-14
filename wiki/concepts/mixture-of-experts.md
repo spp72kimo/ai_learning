@@ -2,7 +2,7 @@
 title: 混合專家模型（MoE）
 type: concept
 tags: [LLM, 模型架構, MoE]
-sources: ["[[src-what-is-moe]]", "[[src-nemo-mixtral]]", "[[src-mixtral-of-experts]]"]
+sources: ["[[src-what-is-moe]]", "[[src-nemo-mixtral]]", "[[src-mixtral-of-experts]]", "[[src-what-is-sparsity]]"]
 created: 2026-12-14
 updated: 2026-12-14
 ---
@@ -12,6 +12,8 @@ updated: 2026-12-14
 ## 定義
 
 一種神經網路架構：把模型的一部分拆成多個「專家」子網路，由門控網路依輸入內容動態挑選少數專家參與計算。藉由**稀疏激活（Sparse Activation）**擴大模型容量，同時壓低運算成本（[[src-what-is-moe]]）。
+
+在[[sparsity|稀疏性]]的分類中，MoE 屬於**激活稀疏**：權重全部保留，每次只動態啟動一部分。另一類**權重稀疏**（剪枝）則是把權重永久移除（[[src-what-is-sparsity]]）。
 
 ## 重點
 
@@ -40,7 +42,7 @@ token → 門控網路 → 分數：專家1 0.6｜專家2 0.3｜專家3 0.05｜�
 
 ### 代價
 
-- **記憶體沒省**：無法預知下一個 token 路由到哪些專家，所有專家權重都得常駐記憶體；部署時依總參數量與量化位元數估算記憶體（[[src-what-is-moe]]）。Mixtral 論文的說法一致：記憶體成本與稀疏參數量成正比（[[src-mixtral-of-experts]]）。
+- **記憶體沒省**：無法預知下一個 token 路由到哪些專家，所有專家權重都得常駐記憶體；部署時依總參數量與量化位元數估算記憶體（[[src-what-is-moe]]）。Mixtral 論文的說法一致：記憶體成本與稀疏參數量成正比（[[src-mixtral-of-experts]]）。這也是激活稀疏和權重稀疏的差別：剪枝能縮小模型，MoE 不行（[[src-what-is-sparsity]]；兩者的對比是推論，見 [[sparsity]]）。
 - **路由有額外負擔**：MoE 比較適合批次處理；用專家平行（Expert Parallelism）分散到多張 GPU 時，還要處理負載平衡（[[src-mixtral-of-experts]]）。
 
 ### 實例
@@ -50,6 +52,7 @@ token → 門控網路 → 分數：專家1 0.6｜專家2 0.3｜專家3 0.05｜�
 
 ## 與其他概念的關係
 
+- 上位概念：[[sparsity|稀疏性]]。MoE 是激活稀疏的一種，和 ReLU、Top-K 稀疏激活同類。
 - 和知識庫既有的主題（[[llm-wiki|LLM Wiki]]、[[rag|RAG]]、AI 輔助開發）沒有直接關聯：MoE 是**模型內部**的架構，那些是**使用模型**的方法。
 - 可以類比的地方（推論）：MoE 的門控網路「只派最相關的專家」，和 [[rag|RAG]]「只取最相關的片段」都是「別把全部東西都搬出來，只用相關的部分」的思路；但 MoE 是在模型參數層級、訓練時學會的，RAG 是在外部文件層級、查詢時檢索的。
 
@@ -67,3 +70,4 @@ token → 門控網路 → 分數：專家1 0.6｜專家2 0.3｜專家3 0.05｜�
 - [[src-what-is-moe]]
 - [[src-nemo-mixtral]]
 - [[src-mixtral-of-experts]]
+- [[src-what-is-sparsity]]
