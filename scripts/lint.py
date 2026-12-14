@@ -43,6 +43,11 @@ REQUIRED_SECTIONS = {
     "analysis": ["問題", "結論", "推論過程", "來源"],
 }
 
+# 引用檢查：這些類型的頁面，每個內容段落都要引用來源摘要頁，或標明「推論」
+CITE_TYPES = {"concept", "entity", "analysis"}
+# 不寫主張的段落：清單、導航、問題敘述、資料缺口、與本 wiki 的操作關係
+CITE_EXEMPT = {"來源", "相關頁面", "與其他概念的關係", "問題", "矛盾與未解問題", "與本知識庫的關係"}
+
 KEBAB = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 LINK = re.compile(r"\[\[([^\]]+?)\]\]")
@@ -106,6 +111,20 @@ def strip_code(text):
             continue
         out.append(INLINE_CODE.sub("", line))
     return "\n".join(out)
+
+
+def uncited_sections(body):
+    """回傳 (標題, 內容) 清單：不在豁免名單、有內容，卻沒有 [[src-…]] 也沒有「推論」的段落。"""
+    parts = re.split(r"^##\s+(.+?)\s*$", strip_code(body), flags=re.M)
+    found = []
+    for heading, content in zip(parts[1::2], parts[2::2]):
+        content = content.strip()
+        if heading in CITE_EXEMPT or not content or content.startswith("目前沒有"):
+            continue
+        if "[[src-" in content or "推論" in content:
+            continue
+        found.append((heading, content))
+    return found
 
 
 def link_target(raw):
@@ -191,6 +210,11 @@ def main():
             for sec in REQUIRED_SECTIONS.get(ptype, []):
                 if sec not in headings:
                     err(path, f"缺少必要段落「## {sec}」")
+
+            # 規則（WARN）：內容段落要能追溯到來源，或標明是推論
+            if ptype in CITE_TYPES:
+                for sec, content in uncited_sections(body):
+                    warn(path, f"「## {sec}」沒有引用任何來源摘要頁（[[src-…]]），也沒有標「推論」")
 
         # 規則：連結不可斷掉；順便收集入站連結
         for raw_link in LINK.findall(strip_code(text)):

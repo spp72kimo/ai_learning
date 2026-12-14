@@ -129,6 +129,8 @@ updated: YYYY-MM-DD
 
 使用者說「lint」時，**先執行 `python scripts/lint.py`**。它自動檢查可以機械判斷的規則：frontmatter 欄位與格式、檔名規範、必要段落、斷掉的連結、孤兒頁、index 漏列多列與頁數、log 標題格式、月份分檔與「只能追加」、`raw/` 是否被修改。腳本規則要和本文件保持一致；改了本文件的規則，就要同步改腳本。程式碼區塊與行內程式碼裡的 `[[...]]` 不算連結（和 Obsidian 一致）。
 
+腳本也做一項**引用檢查**（WARN，不擋 commit）：概念、實體、分析頁的每個內容段落，至少要有一個 `[[src-…]]` 引用或標明「推論」。豁免段落：來源、相關頁面、與其他概念的關係、問題、矛盾與未解問題、與本知識庫的關係。這只能抓出「整段都沒引用」的情況，主張是否真的出自來源仍要由你判斷。
+
 `scripts/hooks/pre-commit` 會在每次 commit 前自動執行 `lint.py`，有 ERROR 就取消 commit。新 clone 需執行一次 `git config core.hooksPath scripts/hooks` 啟用。不要用 `--no-verify` 繞過，除非使用者明確要求。
 
 接著由你檢查腳本做不到、需要判斷的項目，完整清單如下：
