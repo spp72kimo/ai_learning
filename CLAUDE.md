@@ -151,8 +151,11 @@ updated: YYYY-MM-DD
 - 每筆紀錄以固定格式開頭，方便用 `grep "^## \[" wiki/log.md | tail -5` 查詢：
 
 ```
-## [YYYY-MM-DD] 類型 | 標題
+## [YYYY-MM-DD HH:MM] 類型 | 標題
 ```
+
+- 時間用 24 小時制、本地時間，取寫入紀錄當下的系統時間（例如 PowerShell `Get-Date -Format "yyyy-MM-dd HH:mm"`），不要憑空估計。
+- 2026-12-14 之前的舊紀錄只有日期，依「只能追加」原則維持原樣。
 
 - 類型只能是：`init`、`ingest`、`query`、`lint`、`schema`（修改本文件時）。
 - 內容列出：新增的頁面、更新的頁面、備註。

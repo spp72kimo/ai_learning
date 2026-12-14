@@ -40,7 +40,8 @@ REQUIRED_SECTIONS = {
 KEBAB = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 LINK = re.compile(r"\[\[([^\]]+?)\]\]")
-LOG_HEADER = re.compile(r"^## \[\d{4}-\d{2}-\d{2}\] (init|ingest|query|lint|schema) \| .+$")
+# 新紀錄帶時間 [YYYY-MM-DD HH:MM]；舊紀錄只有日期，因 log 只能追加而保留，故時間為選用
+LOG_HEADER = re.compile(r"^## \[\d{4}-\d{2}-\d{2}(?: (?:[01]\d|2[0-3]):[0-5]\d)?\] (init|ingest|query|lint|schema) \| .+$")
 RAW_NAME = re.compile(r"^\d{4}-\d{2}-\d{2}-[a-z0-9]+(-[a-z0-9]+)*\.[A-Za-z0-9]+$")
 
 errors = []

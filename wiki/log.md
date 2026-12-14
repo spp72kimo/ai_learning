@@ -74,3 +74,9 @@ created: 2026-12-12
 - 新增：[[src-what-is-moe]]、[[mixture-of-experts]]、[[deepseek]]、[[mixtral]]
 - 更新：[[overview]]（新增「LLM 模型架構」主題與第 7 條論點）、[[index]]
 - 備註：使用者要求強調原理本身。來源是 Perplexity 的 AI 彙整回答，已標註可信度；DeepSeek 的參數數字只出現在引用摘要，GPT-4 採用 MoE 標為傳聞。
+
+## [2026-12-14 09:45] schema | log 標題加上時間
+
+- 更新：`CLAUDE.md` 第 9 節，log 標題格式改為 `## [YYYY-MM-DD HH:MM] 類型 | 標題`（24 小時制、本地時間、取系統時間）
+- 更新：`scripts/lint.py` 的 `LOG_HEADER`，時間為選用，讓只有日期的舊紀錄照樣通過
+- 備註：使用者要求。舊紀錄依「只能追加」原則不回頭補時間。
