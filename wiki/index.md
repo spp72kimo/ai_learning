@@ -7,7 +7,7 @@ updated: 2026-12-14
 
 # 索引
 
-> 最後更新：2026-12-14 ｜ 頁面總數：47（不含 index、log）
+> 最後更新：2026-12-14 ｜ 頁面總數：49（不含 index、log）
 
 ## 概述
 
@@ -16,6 +16,7 @@ updated: 2026-12-14
 ## 來源
 
 - [[src-agent-mistakes-into-checks|一個月 3,000 個 PR 的前提：Lauren Tan 把 agent 的錯誤變成檢查]]：部落格整理 Lauren Tan 的演講；信任金字塔，先改設計與檢查、最後才寫文字規則；查證三個爆紅數字的前提（加入：2026-12-14）
+- [[src-claude-code-batch-command|Claude Code 的 /batch 是什麼（Perplexity 回答）]]：Perplexity 的 AI 回答；`/batch` 拆成 5～30 單元、核准後各開背景子代理與 worktree，測試後自動開 PR（加入：2026-12-14）
 - [[src-claude-code-parallel-agents|Claude Code 官方文件：平行執行代理（Run agents in parallel）]]：一手文件；子代理、agent view、代理團隊、dynamic workflows、projects 五種方式，依誰協調、要否溝通、是否改同檔案來選（加入：2026-12-14）
 - [[src-claude-code-worktrees|Claude Code 官方文件：用 worktree 平行執行工作階段]]：一手文件；`--worktree` 建在 `.claude/worktrees/`，互動式結束時乾淨就自動刪、有變更會詢問，`-p` 不清；`.worktreeinclude` 複製 .env（加入：2026-12-14）
 - [[src-llm-wiki-idea|LLM Wiki 構想文件]]：用 LLM 持續維護 markdown wiki，取代每次重新檢索的 RAG（加入：2026-12-12）
@@ -50,6 +51,7 @@ updated: 2026-12-14
 ## 概念
 
 - [[agent-skills|代理技能（Agent Skills）]]：自動觸發、可組合的代理工作規則；可自我生成、用壓力情境測試；在信任金字塔中屬於最窄的文字規則層
+- [[batch-command|/batch 批次平行改動]]：Claude Code 內建技能，把大改動拆給多個 worktree 裡的子代理，各自測試並開 PR；適合機械式重構與遷移
 - [[bdd|行為驅動開發（BDD）]]：用具體情境形成跨角色共識的開發方法（待補頁面）
 - [[git-worktree|git worktree（多工作目錄）]]：同一 repo 同時檢出多個分支到不同資料夾、共用 .git；Superpowers 用它讓 agent 平行工作；Claude Code 的 `--worktree` 建在 `.claude/worktrees/` 並在結束時有條件自動清理
 - [[index-and-log|index.md 與 log.md]]：內容目錄與時間軸紀錄兩個導航檔

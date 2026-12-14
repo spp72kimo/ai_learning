@@ -2,7 +2,7 @@
 title: Pull Request（PR，拉取請求）
 type: concept
 tags: [程式開發, git, 版本控制, 協作, pull-request]
-sources: ["[[src-what-is-pull-request]]", "[[src-agent-mistakes-into-checks]]"]
+sources: ["[[src-what-is-pull-request]]", "[[src-agent-mistakes-into-checks]]", "[[src-claude-code-batch-command]]"]
 created: 2026-12-14
 updated: 2026-12-14
 ---
@@ -58,6 +58,7 @@ PR 的視角是「請目標專案**拉取**我的變更」，MR 的視角是「�
 - [[tdd|測試驅動開發（TDD）]]：TDD 寫出的測試，就是 PR 合併前 CI 自動跑的那些測試（推論）。
 - [[trust-pyramid|信任金字塔]]：金字塔上層的設計與檢查做得越好，PR 剩下要人審查的部分就越少（[[src-agent-mistakes-into-checks]]）。
 - [[git-worktree]]：worktree 讓本地同時開多個分支平行工作，PR 負責把這些分支經審查合併回去（推論）。
+- [[batch-command|/batch]]：Claude Code 的 `/batch` 讓每個子代理完成單元後自動開 PR，一次最多產生 30 個（[[src-claude-code-batch-command]]）。
 - [[wiki-operations]]：本知識庫的 Lint 操作和 `pre-commit` hook，扮演的是 PR 把關的單人版本（推論）。
 
 ## 矛盾與未解問題
@@ -68,3 +69,4 @@ PR 的視角是「請目標專案**拉取**我的變更」，MR 的視角是「�
 
 - [[src-what-is-pull-request]]
 - [[src-agent-mistakes-into-checks]]
+- [[src-claude-code-batch-command]]

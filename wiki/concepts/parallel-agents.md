@@ -2,7 +2,7 @@
 title: 平行代理（同時跑多個 AI 代理）
 type: concept
 tags: [AI 代理, 平行代理, 子代理, claude-code]
-sources: ["[[src-claude-code-parallel-agents]]", "[[src-claude-code-worktrees]]", "[[src-what-is-git-worktree]]", "[[src-superpowers-readme]]"]
+sources: ["[[src-claude-code-parallel-agents]]", "[[src-claude-code-worktrees]]", "[[src-what-is-git-worktree]]", "[[src-superpowers-readme]]", "[[src-claude-code-batch-command]]"]
 created: 2026-12-14
 updated: 2026-12-14
 ---
@@ -37,7 +37,7 @@ updated: 2026-12-14
 
 - **Worktree**：讓每個工作階段有自己的 checkout，避免互相覆蓋（[[src-claude-code-parallel-agents]]、[[src-what-is-git-worktree]]）。Claude Code 的 `--worktree` 和子代理的 `isolation: worktree` 都用它（[[src-claude-code-worktrees]]）。
 - **跨工作階段訊息**：讓你自己開的工作階段互相傳遞發現與狀態（[[src-claude-code-parallel-agents]]）。
-- **`/batch`**：把一個大改動拆給 5 到 30 個各自在 worktree 的子代理（[[src-claude-code-parallel-agents]]）。
+- **[[batch-command|`/batch`]]**：把一個大改動拆給 5 到 30 個各自在 worktree 的子代理（[[src-claude-code-parallel-agents]]）。流程是先列計畫給人核准，再平行實作，每個子代理跑完測試後各開一個 PR（[[src-claude-code-batch-command]]）。
 
 ### 代價
 
@@ -65,3 +65,4 @@ updated: 2026-12-14
 - [[src-claude-code-worktrees]]
 - [[src-what-is-git-worktree]]
 - [[src-superpowers-readme]]
+- [[src-claude-code-batch-command]]
