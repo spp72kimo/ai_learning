@@ -2,7 +2,7 @@
 title: Lint（靜態程式碼分析）
 type: concept
 tags: [程式開發, 靜態分析, lint]
-sources: ["[[src-what-is-lint]]", "[[src-what-is-pull-request]]", "[[src-agent-mistakes-into-checks]]", "[[src-tdd-vs-sdd]]", "[[src-poteto-comments-to-lint]]"]
+sources: ["[[src-what-is-lint]]", "[[src-all-code-is-slop-talk]]", "[[src-what-is-pull-request]]", "[[src-agent-mistakes-into-checks]]", "[[src-tdd-vs-sdd]]", "[[src-poteto-comments-to-lint]]"]
 created: 2026-12-14
 updated: 2026-12-14
 ---
@@ -45,7 +45,7 @@ lint 是一種**靜態程式碼分析（static code analysis）**工具：不必
 
 ### 在 AI 代理時代的用法
 
-[[lauren-tan|Lauren Tan]] 把 lint 當成約束 AI 代理的主要工具：agent 反覆犯同一個錯時，先寫 lint 規則擋住新的錯誤寫法，再回頭清掉既有範例，免得下一個 agent 照抄（[[src-agent-mistakes-into-checks]]）。她的團隊禁掉約 99% 的註解，改成 lint 規則，錯誤訊息直接叫 agent 修根本原因；也用目錄加 lint 禁止 Electron 主程序與渲染程序互相 import（[[src-agent-mistakes-into-checks]]）。給 agent 看的錯誤訊息不能只寫「禁止使用 setTimeout」，要寫出怎麼修，例如請 agent 檢查狀態依賴、改用事件回呼或生命週期 hook；agent 過不了檢查，就只能回頭修根本原因（[[src-poteto-comments-to-lint]]）。在她的[[trust-pyramid|信任金字塔]]裡，lint 屬於「確定性檢查」層，優先於寫成文字的規則（[[src-agent-mistakes-into-checks]]）。
+[[lauren-tan|Lauren Tan]] 把 lint 當成約束 AI 代理的主要工具：agent 反覆犯同一個錯時，先寫 lint 規則擋住新的錯誤寫法，再回頭清掉既有範例，免得下一個 agent 照抄（[[src-agent-mistakes-into-checks]]）。她的團隊禁掉約 99% 的註解，改成 lint 規則，錯誤訊息直接叫 agent 修根本原因；也用目錄加 lint 禁止 Electron 主程序與渲染程序互相 import（[[src-agent-mistakes-into-checks]]）。給 agent 看的錯誤訊息不能只寫「禁止使用 setTimeout」，要寫出怎麼修，例如請 agent 檢查狀態依賴、改用事件回呼或生命週期 hook；agent 過不了檢查，就只能回頭修根本原因（[[src-poteto-comments-to-lint]]）。不過這個錯誤訊息範例不在演講逐字稿裡；她只說 lint 規則附上「好而且非常有幫助的錯誤訊息」，叫 agent 修根本原因而不是繞過去，並指出註解最大的問題是無法強制執行（[[src-all-code-is-slop-talk]]）。在她的[[trust-pyramid|信任金字塔]]裡，lint 屬於「確定性檢查」層，優先於寫成文字的規則（[[src-agent-mistakes-into-checks]]）。
 
 ### 在本知識庫的應用
 
@@ -68,6 +68,7 @@ lint 是一種**靜態程式碼分析（static code analysis）**工具：不必
 
 - [[src-what-is-lint]]
 - [[src-what-is-pull-request]]
+- [[src-all-code-is-slop-talk]]
 - [[src-agent-mistakes-into-checks]]
 - [[src-tdd-vs-sdd]]
 - [[src-poteto-comments-to-lint]]

@@ -2,7 +2,7 @@
 title: 知識庫綜述
 type: overview
 tags: [綜述]
-sources: ["[[src-llm-wiki-idea]]", "[[src-tdd-vs-sdd]]", "[[src-superpowers-readme]]", "[[src-superpowers-announcement]]", "[[src-superpowers-tdd-skill]]", "[[src-superpowers-brainstorming-skill]]", "[[src-superpowers-rave-review]]", "[[src-what-is-moe]]", "[[src-what-is-lint]]", "[[src-nemo-mixtral]]", "[[src-mixtral-of-experts]]", "[[src-what-is-sparsity]]", "[[src-what-is-pull-request]]", "[[src-agent-mistakes-into-checks]]", "[[src-what-is-git-worktree]]", "[[src-claude-code-worktrees]]", "[[src-claude-code-parallel-agents]]", "[[src-claude-code-batch-command]]", "[[src-poteto-comments-to-lint]]"]
+sources: ["[[src-llm-wiki-idea]]", "[[src-tdd-vs-sdd]]", "[[src-superpowers-readme]]", "[[src-superpowers-announcement]]", "[[src-superpowers-tdd-skill]]", "[[src-superpowers-brainstorming-skill]]", "[[src-superpowers-rave-review]]", "[[src-what-is-moe]]", "[[src-what-is-lint]]", "[[src-nemo-mixtral]]", "[[src-mixtral-of-experts]]", "[[src-what-is-sparsity]]", "[[src-what-is-pull-request]]", "[[src-agent-mistakes-into-checks]]", "[[src-what-is-git-worktree]]", "[[src-claude-code-worktrees]]", "[[src-claude-code-parallel-agents]]", "[[src-claude-code-batch-command]]", "[[src-poteto-comments-to-lint]]", "[[src-all-code-is-slop-talk]]"]
 created: 2026-12-12
 updated: 2026-12-14
 ---
@@ -13,10 +13,10 @@ updated: 2026-12-14
 
 ## 目前收錄範圍
 
-目前有 19 個來源，涵蓋三個主題：
+目前有 20 個來源，涵蓋三個主題：
 
 - **用 LLM 建立個人知識庫的方法**本身（[[src-llm-wiki-idea]]）。
-- **AI 輔助開發的方法論**：[[tdd|TDD]] 與 [[sdd|SDD]]（[[src-tdd-vs-sdd]]），以及程式開發的 [[lint|lint（靜態分析）]]（[[src-what-is-lint]]）和 git 協作的 [[pull-request|Pull Request]]（[[src-what-is-pull-request]]）與讓多個 agent 平行工作的 [[git-worktree|git worktree]]（[[src-what-is-git-worktree]]；[[claude-code|Claude Code]] 的 `--worktree` 模式見 [[src-claude-code-worktrees]]），Claude Code 同時跑多個代理的五種方式（[[parallel-agents|平行代理]]，[[src-claude-code-parallel-agents]]）與把它們包成一個指令的 [[batch-command|`/batch`]]（[[src-claude-code-batch-command]]），[[lauren-tan|Lauren Tan]] 把 agent 的錯誤變成檢查的[[trust-pyramid|信任金字塔]]（[[src-agent-mistakes-into-checks]]、[[src-poteto-comments-to-lint]]），以及做成代理技能的工具 [[superpowers|Superpowers]]：它的說明、首發文章、兩個技能原文和一篇第三方評測（[[src-superpowers-readme]]、[[src-superpowers-announcement]]、[[src-superpowers-tdd-skill]]、[[src-superpowers-brainstorming-skill]]、[[src-superpowers-rave-review]]）。
+- **AI 輔助開發的方法論**：[[tdd|TDD]] 與 [[sdd|SDD]]（[[src-tdd-vs-sdd]]），以及程式開發的 [[lint|lint（靜態分析）]]（[[src-what-is-lint]]）和 git 協作的 [[pull-request|Pull Request]]（[[src-what-is-pull-request]]）與讓多個 agent 平行工作的 [[git-worktree|git worktree]]（[[src-what-is-git-worktree]]；[[claude-code|Claude Code]] 的 `--worktree` 模式見 [[src-claude-code-worktrees]]），Claude Code 同時跑多個代理的五種方式（[[parallel-agents|平行代理]]，[[src-claude-code-parallel-agents]]）與把它們包成一個指令的 [[batch-command|`/batch`]]（[[src-claude-code-batch-command]]），[[lauren-tan|Lauren Tan]] 把 agent 的錯誤變成檢查的[[trust-pyramid|信任金字塔]]（演講逐字稿 [[src-all-code-is-slop-talk]]，二手、三手整理 [[src-agent-mistakes-into-checks]]、[[src-poteto-comments-to-lint]]），以及做成代理技能的工具 [[superpowers|Superpowers]]：它的說明、首發文章、兩個技能原文和一篇第三方評測（[[src-superpowers-readme]]、[[src-superpowers-announcement]]、[[src-superpowers-tdd-skill]]、[[src-superpowers-brainstorming-skill]]、[[src-superpowers-rave-review]]）。
 - **LLM 的模型架構**：[[mixture-of-experts|混合專家模型（MoE）]]（[[src-what-is-moe]]），以及實例 [[mixtral|Mixtral]] 的官方論文和 NVIDIA 文件（[[src-mixtral-of-experts]]、[[src-nemo-mixtral]]），以及它的上位概念[[sparsity|稀疏性]]（[[src-what-is-sparsity]]）。這是新開的主題，和前兩者沒有直接關聯：前兩者談怎麼**使用** LLM，這裡談 LLM **內部**怎麼運作。
 
 ## 核心論點
@@ -27,7 +27,7 @@ updated: 2026-12-14
 4. **和 AI 協作時，先寫規則再動手**：[[sdd|SDD]] 主張先寫可驗證的規格，避免 AI 自行腦補；[[tdd|TDD]] 再用測試當護欄（[[src-tdd-vs-sdd]]）。LLM Wiki 的 `CLAUDE.md` 對應 SDD 的規格，兩個主題在這裡交會（推論）；lint 則不完全等於 TDD：lint 檢查**形式**，測試檢查**行為**，兩者互補（推論，見 [[lint]]）。[[lint]] 本身也遵循同一種分工：機械檢查形式，再由人（或 LLM）審查需要判斷的部分（[[src-what-is-lint]]）。
 5. **方法論可以寫成代理必須遵守的技能**：[[superpowers|Superpowers]] 把釐清需求、寫計畫、TDD、審查做成自動觸發的[[agent-skills|技能]]，代理在任何任務前都要先檢查並遵守（[[src-superpowers-readme]]）。這讓「先寫規則再動手」從人的習慣變成工具強制的流程（推論）。技能的寫法刻意運用說服原則，並用壓力情境測試（[[src-superpowers-announcement]]）。
 6. **「讀來源、萃取、寫成文件」是共通的核心動作**：Superpowers 作者把書交給代理萃取技能（[[src-superpowers-announcement]]），LLM Wiki 把來源 ingest 成知識頁（[[src-llm-wiki-idea]]）。差別只在產出是給代理執行，還是給人閱讀（推論）。
-7. **約束 AI 代理，優先靠檢查而不是文字**：[[trust-pyramid|信任金字塔]]主張 agent 重複犯錯時，先改程式碼設計、再寫確定性檢查（[[lint]]、型別、測試）、再做驗證，最後才寫成文字規則（[[src-agent-mistakes-into-checks]]）。這補充了論點 4 和 5：規則寫下來之後，還要盡量從文字層往上搬到機械檢查（推論）。本知識庫把 `CLAUDE.md` 的部分規則寫進 `lint.py` 和 pre-commit hook，就是這個方向（推論）。
+7. **約束 AI 代理，優先靠檢查而不是文字**：[[trust-pyramid|信任金字塔]]主張 agent 重複犯錯時，先改程式碼設計、再寫確定性檢查（[[lint]]、型別、測試）、再做驗證，最後才寫成文字規則（[[src-all-code-is-slop-talk]]）。她的理由是文字（包括註解）無法強制執行，而且 agent 會把它當成替自己辯護的地方（[[src-all-code-is-slop-talk]]）。這補充了論點 4 和 5：規則寫下來之後，還要盡量從文字層往上搬到機械檢查（推論）。本知識庫把 `CLAUDE.md` 的部分規則寫進 `lint.py` 和 pre-commit hook，就是這個方向（推論）。
 
 8. **大模型可以「大而不慢」，靠的是稀疏激活**：[[mixture-of-experts|MoE]] 由門控網路替每個 token 只挑少數專家計算，運算量跟著激活參數量走，總參數量可以大幅擴張；代價是所有專家仍要常駐記憶體（[[src-what-is-moe]]）。具體例子：Mixtral 8x7B 總參數 47B，每個 token 只用 13B，表現追平 Llama 2 70B（[[src-mixtral-of-experts]]）。MoE 是[[sparsity|激活稀疏]]的一種；另一種權重稀疏（剪枝）是把權重真的移除，才會連記憶體一起省（[[src-what-is-sparsity]]）。
 

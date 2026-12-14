@@ -7,7 +7,7 @@ updated: 2026-12-14
 
 # 索引
 
-> 最後更新：2026-12-14 ｜ 頁面總數：52（不含 index、log）
+> 最後更新：2026-12-14 ｜ 頁面總數：53（不含 index、log）
 
 ## 概述
 
@@ -16,6 +16,7 @@ updated: 2026-12-14
 ## 來源
 
 - [[src-agent-mistakes-into-checks|一個月 3,000 個 PR 的前提：Lauren Tan 把 agent 的錯誤變成檢查]]：部落格整理 Lauren Tan 的演講；信任金字塔，先改設計與檢查、最後才寫文字規則；查證三個爆紅數字的前提（加入：2026-12-14）
+- [[src-all-code-is-slop-talk|All Code Is Slop (Except Mine)：Lauren Tan 演講官方逐字稿]]：一手來源；倒金字塔、Dune 框架禁 useEffect 與跨程序 import、禁 99% 註解改寫 lint、驗證工具（feature map、TLA+、Lean）、先內層再外層（加入：2026-12-14）
 - [[src-claude-code-batch-command|Claude Code 的 /batch 是什麼（Perplexity 回答）]]：Perplexity 的 AI 回答；`/batch` 拆成 5～30 單元、核准後各開背景子代理與 worktree，測試後自動開 PR（加入：2026-12-14）
 - [[src-claude-code-parallel-agents|Claude Code 官方文件：平行執行代理（Run agents in parallel）]]：一手文件；子代理、agent view、代理團隊、dynamic workflows、projects 五種方式，依誰協調、要否溝通、是否改同檔案來選（加入：2026-12-14）
 - [[src-claude-code-worktrees|Claude Code 官方文件：用 worktree 平行執行工作階段]]：一手文件；`--worktree` 建在 `.claude/worktrees/`，互動式結束時乾淨就自動刪、有變更會詢問，`-p` 不清；`.worktreeinclude` 複製 .env（加入：2026-12-14）
@@ -40,7 +41,7 @@ updated: 2026-12-14
 - [[claude-code|Claude Code]]：Anthropic 的 AI 程式代理工具；內建 `--worktree` 與五種平行代理方式，也是 Superpowers 與本知識庫的宿主
 - [[dataview|Dataview]]：對 frontmatter 下查詢的 Obsidian 外掛
 - [[deepseek|DeepSeek]]：採用 MoE 架構的大型語言模型系列，總參數 6710 億、激活 370 億（引用摘要）
-- [[lauren-tan|Lauren Tan]]：SpaceXSI 首席工程師、Grok Bot 團隊成員，提出信任金字塔；自述一個月約 3,000 個 PR；與 Cursor 的時間線待確認
+- [[lauren-tan|Lauren Tan]]：SpaceXSI 首席工程師、Grok Bot 團隊成員，網路代號 poteto，pstack 作者；提出信任金字塔；自述一個月 3,000 個 PR；與 Cursor 的時間線待確認
 - [[marp|Marp]]：用 markdown 寫投影片的格式
 - [[mixtral|Mixtral]]：Mistral AI 的開源 SMoE 模型；8x7B 為 47B／13B、表現追平 Llama 2 70B，8x22B 為 141B／39B
 - [[obsidian|Obsidian]]：瀏覽 wiki 的 markdown 筆記軟體，graph view 看結構

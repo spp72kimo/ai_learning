@@ -43,6 +43,6 @@ updated: 2026-12-14
 
 ## 疑問與後續
 
-- 錯誤訊息的範例出自演講，還是 Perplexity 自己舉的例子？可以對照[官方逐字稿頁面](https://ai.engineer/code/2026/talks/lauren-tan)。
+- 錯誤訊息的範例出自演講，還是 Perplexity 自己舉的例子？可以對照[官方逐字稿頁面](https://ai.engineer/code/2026/talks/lauren-tan)。（2026-12-14 已由 [[src-all-code-is-slop-talk]] 回答：範例不在逐字稿裡。另外，逐字稿說計時器是在補 VS Code 命令式與 React 宣告式的架構衝突，不是本回答說的渲染時序或競態條件。）
 - 「禁掉 99% 的註解」裡，保留下來的那 1% 是哪些註解？例如是否只留下解釋「為什麼」的註解。
 - 本知識庫的 `scripts/lint.py` 目前的錯誤訊息，是寫給人看，還是像這裡說的一樣會告訴 agent 怎麼修（推論）？

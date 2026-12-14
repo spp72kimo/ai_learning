@@ -2,7 +2,7 @@
 title: 信任金字塔（把 agent 的錯誤變成檢查）
 type: concept
 tags: [AI 代理, AI 輔助開發, lint, 程式碼審查]
-sources: ["[[src-agent-mistakes-into-checks]]", "[[src-superpowers-tdd-skill]]", "[[src-poteto-comments-to-lint]]"]
+sources: ["[[src-all-code-is-slop-talk]]", "[[src-agent-mistakes-into-checks]]", "[[src-superpowers-tdd-skill]]", "[[src-poteto-comments-to-lint]]"]
 created: 2026-12-14
 updated: 2026-12-14
 ---
@@ -11,23 +11,26 @@ updated: 2026-12-14
 
 ## 定義
 
-[[lauren-tan|Lauren Tan]] 提出的優先順序，說明要從 AI 代理（agent）得到可信的程式碼，工程師的心力該投在哪裡。她畫成倒三角，越寬的層越該投資（[[src-agent-mistakes-into-checks]]）：
+[[lauren-tan|Lauren Tan]] 提出的優先順序，說明要從 AI 代理（agent）得到可信的程式碼，工程師的心力該投在哪裡。她在演講裡稱為「倒金字塔」（inverse pyramid），越寬的層越該投資（[[src-all-code-is-slop-talk]]）：
 
 1. **程式碼庫本身**：API 設計、架構、重構。
 2. **確定性檢查**：不依賴模型判斷的 [[lint]]、型別、編譯器、測試。
 3. **驗證**：agent 自己執行程式的執行期驗證，以及形式化驗證。
-4. **文字規則**：AGENTS.md、rules 檔、[[agent-skills|skills]]，任何需要模型去詮釋的指示。
+4. **文字規則**：AGENTS.md、rules 檔、[[agent-skills|skills]]，任何需要判斷的東西，她說只要「一點點」。
 
-最底下的尖端是人工審查，是系統裡最貴的資源（[[src-agent-mistakes-into-checks]]）。
+前兩層是確定性的，合起來約束 agent，讓它預設就做對；驗證層除了找 bug，也用來確認 agent 有沒有理解目標和意圖（[[src-all-code-is-slop-talk]]）。二手整理另外說「最底下的尖端是人工審查，是系統裡最貴的資源」（[[src-agent-mistakes-into-checks]]），但演講逐字稿沒有這句話，可能出自投影片，尚未確認。
 
 ## 重點
 
-- **修正的順序和直覺相反**：很多人遇到 agent 犯錯，就在 prompt 或 rules 檔多寫一行「不要這樣做」。她把順序倒過來，先問兩件事：能不能變成確定性檢查，在寫下當下就擋住？能不能改設計，讓錯誤寫法根本寫不出來？兩個答案都是否，才寫進 rules 檔（[[src-agent-mistakes-into-checks]]）。
-- **程式碼庫是 agent 最大的輸入**：留在程式碼裡的權宜寫法會被下一個 agent 當成既定模式照抄。所以擋住新錯誤之後，還要回頭清掉既有的錯誤範例（[[src-agent-mistakes-into-checks]]）。
-- **lint 的錯誤訊息是寫給 agent 看的**：她的團隊禁掉約 99% 的註解，改成 lint 規則，錯誤訊息直接告訴 agent 去修根本原因（[[src-agent-mistakes-into-checks]]）。
-- **為什麼要禁註解**：agent 用 `setTimeout`、`requestAnimationFrame` 拖延時間來掩蓋渲染時序或競態條件時，常會補一段看似專業的註解替這種寫法辯護。下一個 agent 會把這種註解當成團隊慣例照抄，技術債因此擴散。lint 的錯誤訊息要寫成修復指南，例如請 agent 檢查狀態依賴、改用事件回呼或生命週期 hook，不能只寫「禁止使用」（[[src-poteto-comments-to-lint]]，三手資料，錯誤訊息範例沒有附引用）。
+- **修正的順序和直覺相反**：很多人遇到 agent 犯錯，就在 prompt 或 rules 檔多寫一行「不要這樣做」。她把順序倒過來，先問兩件事：能不能變成確定性檢查，在寫下當下就擋住？能不能改設計，讓錯誤寫法根本寫不出來？兩個答案都是否，才寫進 rules 檔（[[src-agent-mistakes-into-checks]]）。這兩個問題是 AI Engineer 閱讀版的歸納；她的原話是「每次修正 agent，就變成確定性檢查，或透過更好的 API 設計、架構把問題整類消除」，理由是寫進程式碼才可重現、才值得信任（[[src-all-code-is-slop-talk]]）。
+- **程式碼庫是 agent 最大的輸入**：留在程式碼裡的權宜寫法會被下一個 agent 當成既定模式照抄。所以擋住新錯誤之後，還要回頭清掉既有的錯誤範例。她用花園比喻：權宜寫法和已棄用的程式碼像雜草，不清就會蔓延（[[src-all-code-is-slop-talk]]）。
+- **lint 的錯誤訊息是寫給 agent 看的**：她的團隊禁掉 99% 的註解，改成 lint 規則，附上「好而且非常有幫助的錯誤訊息」，叫 agent 修根本原因，不要繞過去（[[src-all-code-is-slop-talk]]）。
+- **為什麼要禁註解**：在 Cursor，agent 愛用 `setTimeout`、`requestAnimationFrame`、`requestIdleCallback` 當快速修補，實際上是在補 VS Code 命令式風格和 React 宣告式風格的架構衝突；大量計時器造成垃圾回收和卡頓。agent 還寫註解解釋為何合理，結果計時器擴散到各處（[[src-all-code-is-slop-talk]]）。她給的理由有三：註解容易過時、人類不讀、給 agent 一條不做對的事的逃生口；最糟的是註解**無法強制執行**（[[src-all-code-is-slop-talk]]）。Perplexity 的三手回答把錯誤訊息寫成「請檢查狀態依賴、改用事件回呼或生命週期 hook」這類修復指南（[[src-poteto-comments-to-lint]]），但這個範例不在逐字稿裡，不是講者原話。
+- **agent 會對小修正反應過度**：agent 會把文件、註解、rules、skills 當成替自己辯護的地方，也會把一個小修正當成永遠不能打破的硬規則。這是文字規則層的另一個風險（[[src-all-code-is-slop-talk]]）。
+- **驗證層的具體工具**：執行期驗證讓 agent 用 Chrome DevTools Protocol 自己跑程式；功能地圖（feature map）從使用者角度列出所有功能，讓 agent 不必猜「左邊側欄那個東西」是什麼；自訂 CLI 可重複使用、省 token。形式化驗證方面，用 TLA+ 檢查跨裝置通知、Lean 證明虛擬化函式庫，Bombadil 做 UI 性質測試。她說這些都不新，只是以前太貴，agent 把成本降下來了（[[src-all-code-is-slop-talk]]）。
 - **文字規則沒有消失**：需要判斷、無法編碼成檢查的事情，仍然放在文字規則層。爆紅貼文「每個錯誤都變成 lint，而不是 prompt」省略了這一點（[[src-agent-mistakes-into-checks]]）。
-- **規模是建好環境之後的結果**：她一個月約 3,000 個 PR、團隊 revert 率約 0.5%，是先花約六個月調整環境之後才達到的。這些是自述數字，不是對照實驗（[[src-agent-mistakes-into-checks]]）。
+- **規模是建好環境之後的結果**：她一個月約 3,000 個 PR、Grok Bot 團隊約 11,000 個、revert 率約 0.5%，是先花約六個月調整環境之後才達到的（[[src-all-code-is-slop-talk]]）。這些是自述數字，不是對照實驗（[[src-all-code-is-slop-talk]] 的閱讀版也這樣提醒）。
+- **先內層、再外層**：在蓋「軟體工廠」之前先改程式碼庫、寫 lint、把驗證做紮實；「自動化一個產出垃圾的內層迴圈，只會產出更多垃圾」（[[src-all-code-is-slop-talk]]）。
 - **檢查本身也要回頭驗證**：文章作者把 74 則修正筆記分成可刪 17、可改寫成檢查 23、只能留文字 34，並發現 3 個檢查一直在驗證錯的版本（[[src-agent-mistakes-into-checks]]）。
 
 ### 在本知識庫的對應（推論）
@@ -53,11 +56,14 @@ updated: 2026-12-14
 ## 矛盾與未解問題
 
 - **和 Superpowers 的路線有張力**：[[superpowers|Superpowers]] 的做法是把文字規則寫得更有說服力，例如全大寫鐵律、預先反駁藉口（[[src-superpowers-tdd-skill]]）。信任金字塔則主張文字規則是最後手段（[[src-agent-mistakes-into-checks]]）。兩者不一定衝突：Superpowers 的技能多半在規範流程，例如先寫測試，而流程本身很難寫成確定性檢查（推論）。
-- 主要來源是二手部落格整理（[[src-agent-mistakes-into-checks]]）；另一份是 Perplexity 回答，屬三手資料，講的是同一場演講，不算獨立驗證（[[src-poteto-comments-to-lint]]）。數字都是講者自述，沒有第三方驗證。一人一個月 3,000 個 PR 的 PR 大小、類型與 token 用量都沒有公開（[[src-agent-mistakes-into-checks]]）。
+- **計時器被拿來補什麼**：三手回答說是掩蓋「渲染時序或競態條件」（[[src-poteto-comments-to-lint]]）；演講逐字稿說是補 VS Code 命令式與 React 宣告式的架構衝突（[[src-all-code-is-slop-talk]]）。以一手來源為準。
+- 已有演講逐字稿這份一手來源（[[src-all-code-is-slop-talk]]），但所有數字仍是講者自述，沒有第三方驗證。一人一個月 3,000 個 PR 的 PR 大小、類型與 token 用量都沒有公開（[[src-agent-mistakes-into-checks]]）。
+- poteto.fyi 列出一則 2026-10-16 的 X 貼文〈信任 agent 的反金字塔〉，比演講早將近一個月，可能是這個框架最早的版本，尚未讀取。
 - 金字塔對非程式的工作（例如寫作、知識庫）適用到什麼程度？文章作者的經驗是腳本只能標出模式，標出的不一定是問題，也查不了事實（[[src-agent-mistakes-into-checks]]）。
 
 ## 來源
 
+- [[src-all-code-is-slop-talk]]（一手：演講逐字稿）
 - [[src-agent-mistakes-into-checks]]
 - [[src-superpowers-tdd-skill]]
 - [[src-poteto-comments-to-lint]]

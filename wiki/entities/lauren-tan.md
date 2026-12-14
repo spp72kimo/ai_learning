@@ -2,7 +2,7 @@
 title: Lauren Tan
 type: entity
 tags: [人物, AI 輔助開發, AI 代理]
-sources: ["[[src-agent-mistakes-into-checks]]", "[[src-poteto-comments-to-lint]]"]
+sources: ["[[src-all-code-is-slop-talk]]", "[[src-agent-mistakes-into-checks]]", "[[src-poteto-comments-to-lint]]"]
 created: 2026-12-14
 updated: 2026-12-14
 ---
@@ -13,9 +13,11 @@ updated: 2026-12-14
 
 網路代號 poteto（[[src-poteto-comments-to-lint]] 的原始標題稱她為「X 上面的 Poteto」）。SpaceXSI 的首席工程師（Principal Engineer），也是 Grok Bot 團隊的核心成員。SpaceXSI 是 SpaceX 的 AI 部門，前身是 xAI；Grok Bot 是他們的 AI 隊友產品，桌面版是 Electron 應用程式（[[src-agent-mistakes-into-checks]]）。她曾是 Meta React 核心團隊成員，參與 React Compiler，2026 年初加入 Cursor（[[src-agent-mistakes-into-checks]]）。
 
-**時間線不清楚**：原文同時寫她「2026 年初加入 Cursor」和「現在是 SpaceXSI 首席工程師」，沒交代兩者的先後關係；演講裡多數問題出自她在 Cursor 的經驗，解法則做在 Grok Bot 團隊的內部框架 Dune 裡（[[src-agent-mistakes-into-checks]]）。可看演講影片或官方逐字稿確認。
+**時間線不清楚**：原文同時寫她「2026 年初加入 Cursor」和「現在是 SpaceXSI 首席工程師」，沒交代兩者的先後關係（[[src-agent-mistakes-into-checks]]）。演講逐字稿也沒有說清楚：她自我介紹是在 SpaceXSI 做 Grok Bot，計時器和 Electron 的反例都說是「在 Cursor」看到的；Grok Bot 的 routines 又能啟動 Cursor 雲端 agent，發布後的模糊測試也是開一個 Cursor 專案（[[src-all-code-is-slop-talk]]）。兩家公司的關係仍待其他來源確認。
 
-2026 年 11 月 11 日，她在舊金山 AI Engineer Code Summit 主舞台發表演講〈All Code Is Slop (Except Mine)〉，提出[[trust-pyramid|信任金字塔]]：agent 犯錯時，修正優先放進程式碼庫設計與確定性檢查，最後才寫成文字規則（[[src-agent-mistakes-into-checks]]）。她自述演講前一個月送上正式環境約 3,000 個 PR，團隊 revert 率約 0.5%，並說這是先花約六個月調整環境的結果（[[src-agent-mistakes-into-checks]]）。
+2026 年 11 月 11 日，她在 AI Engineer CODE 2026 主舞台發表演講〈All Code Is Slop (Except Mine)〉，提出[[trust-pyramid|信任金字塔]]：agent 犯錯時，修正優先放進程式碼庫設計與確定性檢查，最後才寫成文字規則（[[src-all-code-is-slop-talk]]）。她自述演講前一個月送上正式環境 3,000 個 PR，Grok Bot 團隊約 11,000 個，revert 率約 0.5%，並說這是先花六個月調整環境的結果（[[src-all-code-is-slop-talk]]）。演講中她也提到自己的外掛 pstack，裡面有把狀態機畫出來的 statechart 技能（[[src-all-code-is-slop-talk]]）。
+
+她的作品不只這場演講：非官方整理網站 poteto.fyi 列出她在 X 上的 8 篇長文（例如〈The Complete Guide to pstack〉、〈Coding is Dead, Long Live Engineering〉）、約 10 場訪談與演講，以及數十則提示詞貼文；這些都還沒 ingest（推論：依 2026-12-14 查詢 poteto.fyi 的結果，該站自稱與她無官方隸屬關係）。
 
 ## 與本知識庫的關係
 
@@ -30,5 +32,6 @@ updated: 2026-12-14
 
 ## 來源
 
+- [[src-all-code-is-slop-talk]]（一手）
 - [[src-agent-mistakes-into-checks]]
 - [[src-poteto-comments-to-lint]]

@@ -2,7 +2,7 @@
 title: Pull Request（PR，拉取請求）
 type: concept
 tags: [程式開發, git, 版本控制, 協作, pull-request]
-sources: ["[[src-what-is-pull-request]]", "[[src-agent-mistakes-into-checks]]", "[[src-claude-code-batch-command]]"]
+sources: ["[[src-what-is-pull-request]]", "[[src-all-code-is-slop-talk]]", "[[src-agent-mistakes-into-checks]]", "[[src-claude-code-batch-command]]"]
 created: 2026-12-14
 updated: 2026-12-14
 ---
@@ -40,11 +40,11 @@ PR 的視角是「請目標專案**拉取**我的變更」，MR 的視角是「�
 
 ### AI 代理大量開 PR 時的審查
 
-[[lauren-tan|Lauren Tan]] 自述演講前一個月送上正式環境約 3,000 個 PR，Grok Bot 全隊約 11,000 個，團隊 revert 率（合併後又撤回）約 0.5%。這個比率只算被撤回的 PR，後續 PR 修掉的 bug 不算在內（[[src-agent-mistakes-into-checks]]）。
+[[lauren-tan|Lauren Tan]] 自述演講前一個月送上正式環境約 3,000 個 PR，Grok Bot 全隊約 11,000 個，團隊 revert 率（合併後又撤回）約 0.5%。這個比率只算被撤回的 PR，後續 PR 修掉的 bug 不算在內（[[src-agent-mistakes-into-checks]]）。一手逐字稿另外提到：穩定版約每天發布一次，10 月約 227 人至少貢獻一個 PR，用戶端效能還比上線時更快（[[src-all-code-is-slop-talk]]）。
 
-- **審查縮小成看驗證產物**：人不再逐行讀程式碼，而是看 agent 交出的影片、截圖、圖表和形式化驗證結果（[[src-agent-mistakes-into-checks]]）。
-- **自主合併有前提**：要等夠多修正已編碼成檢查和設計，剩下的審查面縮得夠小，agent 自己合併才可行（[[src-agent-mistakes-into-checks]]）。
-- **已在運作的自動合併**：每次發布後，一個 Cursor 專案像真實使用者一樣操作完整版本，發現 bug 就開修正 PR 並自動合併（[[src-agent-mistakes-into-checks]]）。
+- **審查縮小成看驗證產物**：人不再逐行讀程式碼，而是看 agent 交出的影片、截圖、圖表和形式化驗證結果（[[src-all-code-is-slop-talk]]）。
+- **自主合併有前提**：要等夠多修正已編碼成檢查和設計，剩下的審查面縮得夠小，agent 自己合併才可行（[[src-agent-mistakes-into-checks]]）。逐字稿的語氣比二手整理肯定：做得夠多次，「會發現沒什麼好審的了，可以讓 agent 自己合併大部分的 PR」（[[src-all-code-is-slop-talk]]）。
+- **已在運作的自動合併**：每次發布後，Grok Bot 自動開一個 Cursor 專案，像真實使用者一樣對整個版本做模糊測試，發現 bug 就開修正 PR 並自動合併（[[src-all-code-is-slop-talk]]）。
 
 這些數字都是講者自述，沒有第三方驗證；她說達到這個速度前，先花了約六個月調整環境（[[src-agent-mistakes-into-checks]]）。
 
@@ -69,5 +69,6 @@ PR 的視角是「請目標專案**拉取**我的變更」，MR 的視角是「�
 ## 來源
 
 - [[src-what-is-pull-request]]
+- [[src-all-code-is-slop-talk]]
 - [[src-agent-mistakes-into-checks]]
 - [[src-claude-code-batch-command]]

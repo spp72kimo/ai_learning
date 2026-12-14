@@ -58,6 +58,6 @@ updated: 2026-12-14
 ## 疑問與後續
 
 - 時間線不清楚：原文說她 2026 年初加入 Cursor，現在是 SpaceXSI 的首席工程師，而多數案例出自她在 Cursor 的時期。可看演講影片或官方逐字稿頁面確認。
-- 演講的一手來源：[官方逐字稿頁面](https://ai.engineer/code/2026/talks/lauren-tan)和[演講影片](https://www.youtube.com/watch?v=O_zcc6Xl12g)，約 17 分半。
+- 演講的一手來源：[官方逐字稿頁面](https://ai.engineer/code/2026/talks/lauren-tan)和[演講影片](https://www.youtube.com/watch?v=O_zcc6Xl12g)，約 17 分半。（2026-12-14 已 ingest 為 [[src-all-code-is-slop-talk]]；對照結果：本文大致正確，但「人工審查是尖端」與「同事 Cindy Sridharan」不在逐字稿中，自主合併的語氣也比本文肯定。時間線仍未解。）
 - 本知識庫的 `CLAUDE.md` 有哪些規則可以從文字層搬到 `scripts/lint.py`？可以照作者的方法把規則分成「可刪、可改寫成檢查、只能留文字」三類（推論）。
 - Anthropic 的〈How we built our multi-agent research system〉與 Google Research 等的〈Towards a Science of Scaling Agent Systems〉，可以當作「多 agent 何時有用」的一手來源。
