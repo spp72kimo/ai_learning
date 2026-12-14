@@ -2,9 +2,9 @@
 title: 代理技能（Agent Skills）
 type: concept
 tags: [AI 代理, 技能, AI 輔助開發]
-sources: ["[[src-superpowers-readme]]", "[[src-superpowers-announcement]]", "[[src-superpowers-tdd-skill]]", "[[src-superpowers-brainstorming-skill]]"]
+sources: ["[[src-superpowers-readme]]", "[[src-superpowers-announcement]]", "[[src-superpowers-tdd-skill]]", "[[src-superpowers-brainstorming-skill]]", "[[src-agent-mistakes-into-checks]]"]
 created: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-14
 ---
 
 # 代理技能（Agent Skills）
@@ -29,11 +29,14 @@ updated: 2026-12-12
 
 - [[sdd|SDD]]：技能等於把「做事的規格」交給代理，和 SDD「先給 AI 明確規則」的想法相同。（推論）
 - [[tdd|TDD]]：Superpowers 的 test-driven-development 技能把 TDD 從建議變成代理必須遵守的規則（[[src-superpowers-readme]]）。
+- [[trust-pyramid|信任金字塔]]：[[lauren-tan|Lauren Tan]] 把 skills、AGENTS.md、rules 檔都歸在最窄的「文字規則」層，因為它們要靠模型詮釋。她主張 agent 犯錯時，先改程式碼設計或寫確定性檢查，最後才加文字規則（[[src-agent-mistakes-into-checks]]）。
 - [[llm-wiki|LLM Wiki]]：本知識庫的 `CLAUDE.md` 是一份常駐規則，技能則是依情境載入的規則，兩者都是用文件約束 LLM 的行為。（推論）「讀一本書、萃取新知、寫成文件」也和 LLM Wiki 的 ingest 是同一個動作，只是產出給代理執行而不是給人閱讀。（推論）
 
 ## 矛盾與未解問題
 
-目前沒有矛盾。未解問題：用說服手法讓代理守規矩，會不會讓它在不該堅持時過度堅持？目前來源都來自 Superpowers 本身；其他代理工具（例如 Claude Code 本身）怎麼定義和載入技能，尚待其他來源補充。
+- **路線上的張力**：Superpowers 用說服原則把技能寫得更強硬，讓代理守規矩（[[src-superpowers-announcement]]）。[[trust-pyramid|信任金字塔]]則認為文字規則是最後手段，能寫成檢查或改設計的就不該留在文字層（[[src-agent-mistakes-into-checks]]）。兩者不一定衝突：Superpowers 規範的多半是工作流程，例如先寫測試、先釐清需求，這類流程很難寫成確定性檢查（推論）。
+
+其他未解問題：用說服手法讓代理守規矩，會不會讓它在不該堅持時過度堅持？目前來源都來自 Superpowers 本身；其他代理工具（例如 Claude Code 本身）怎麼定義和載入技能，尚待其他來源補充。
 
 ## 來源
 
@@ -41,3 +44,4 @@ updated: 2026-12-12
 - [[src-superpowers-announcement]]
 - [[src-superpowers-tdd-skill]]
 - [[src-superpowers-brainstorming-skill]]
+- [[src-agent-mistakes-into-checks]]

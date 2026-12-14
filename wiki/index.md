@@ -7,7 +7,7 @@ updated: 2026-12-14
 
 # 索引
 
-> 最後更新：2026-12-14 ｜ 頁面總數：38（不含 index、log）
+> 最後更新：2026-12-14 ｜ 頁面總數：41（不含 index、log）
 
 ## 概述
 
@@ -15,6 +15,7 @@ updated: 2026-12-14
 
 ## 來源
 
+- [[src-agent-mistakes-into-checks|一個月 3,000 個 PR 的前提：Lauren Tan 把 agent 的錯誤變成檢查]]：部落格整理 Lauren Tan 的演講；信任金字塔，先改設計與檢查、最後才寫文字規則；查證三個爆紅數字的前提（加入：2026-12-14）
 - [[src-llm-wiki-idea|LLM Wiki 構想文件]]：用 LLM 持續維護 markdown wiki，取代每次重新檢索的 RAG（加入：2026-12-12）
 - [[src-mixtral-of-experts|Mixtral of Experts（Mixtral 論文）]]：Mistral AI 一手論文；8 選 2、47B／13B、追平 Llama 2 70B，路由分析發現專家不依主題分工（加入：2026-12-14）
 - [[src-nemo-mixtral|NVIDIA NeMo 使用手冊：Mixtral]]：Mixtral-8x7B／8x22B 的發布時間、8 選 2 路由、141B／39B 參數，及 NeMo 訓練範本（加入：2026-12-14）
@@ -33,6 +34,7 @@ updated: 2026-12-14
 
 - [[dataview|Dataview]]：對 frontmatter 下查詢的 Obsidian 外掛
 - [[deepseek|DeepSeek]]：採用 MoE 架構的大型語言模型系列，總參數 6710 億、激活 370 億（引用摘要）
+- [[lauren-tan|Lauren Tan]]：SpaceXSI 首席工程師、Grok Bot 團隊成員，提出信任金字塔；自述一個月約 3,000 個 PR
 - [[marp|Marp]]：用 markdown 寫投影片的格式
 - [[mixtral|Mixtral]]：Mistral AI 的開源 SMoE 模型；8x7B 為 47B／13B、表現追平 Llama 2 70B，8x22B 為 141B／39B
 - [[obsidian|Obsidian]]：瀏覽 wiki 的 markdown 筆記軟體，graph view 看結構
@@ -43,18 +45,19 @@ updated: 2026-12-14
 
 ## 概念
 
-- [[agent-skills|代理技能（Agent Skills）]]：自動觸發、可組合的代理工作規則；可自我生成、用壓力情境測試
+- [[agent-skills|代理技能（Agent Skills）]]：自動觸發、可組合的代理工作規則；可自我生成、用壓力情境測試；在信任金字塔中屬於最窄的文字規則層
 - [[bdd|行為驅動開發（BDD）]]：用具體情境形成跨角色共識的開發方法（待補頁面）
 - [[index-and-log|index.md 與 log.md]]：內容目錄與時間軸紀錄兩個導航檔
-- [[lint|Lint（靜態程式碼分析）]]：不執行程式就檢查錯誤與規範的工具；本知識庫的 lint.py 借用同一分工；PR 常搭配 CI 自動跑 lint
+- [[lint|Lint（靜態程式碼分析）]]：不執行程式就檢查錯誤與規範的工具；本知識庫的 lint.py 借用同一分工；PR 常搭配 CI 自動跑 lint；agent 時代用來固定 agent 反覆犯的錯
 - [[llm-wiki|LLM Wiki]]：由 LLM 維護、知識會累積的個人 wiki 模式；三層架構，schema 層類似 SDD 規格
 - [[memex|Memex]]：1945 年的私人關聯式知識庫構想，LLM Wiki 的前身
 - [[mixture-of-experts|混合專家模型（MoE）]]：門控網路替每個 token 只挑少數專家計算的激活稀疏架構；算力省、記憶體沒省；專家是否依領域分工有矛盾
-- [[pull-request|Pull Request（PR，拉取請求）]]：託管平台申請合併分支變更的審查機制，搭配 CI 自動把關；GitLab 稱 MR
+- [[pull-request|Pull Request（PR，拉取請求）]]：託管平台申請合併分支變更的審查機制，搭配 CI 自動把關；GitLab 稱 MR；agent 大量開 PR 時審查縮小成看驗證產物
 - [[rag|檢索增強生成（RAG）]]：查詢時才檢索片段的做法，缺點是沒有累積
 - [[sdd|規格驅動開發（SDD）]]：先寫可驗證的規格當契約，AI 時代的藍圖；Superpowers 是工具實例
 - [[sparsity|稀疏性（Sparsity）]]：大多數數值為 0 或不參與計算；權重稀疏省記憶體，激活稀疏（MoE）只省算力
 - [[tdd|測試驅動開發（TDD）]]：紅燈→綠燈→重構，先寫測試再寫程式，AI 時代的護欄；Superpowers 把它做成強制技能
+- [[trust-pyramid|信任金字塔（把 agent 的錯誤變成檢查）]]：設計→確定性檢查→驗證→文字規則→人工審查；agent 重複犯錯時從上層修起
 - [[wiki-operations|Wiki 的三種操作]]：Ingest、Query、Lint 的流程；Lint 名稱借自程式靜態分析
 
 ## 分析

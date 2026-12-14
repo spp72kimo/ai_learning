@@ -2,7 +2,7 @@
 title: 本知識庫如何應用 lint
 type: analysis
 tags: [lint, 知識管理, 工作流程]
-sources: ["[[src-what-is-lint]]", "[[src-llm-wiki-idea]]"]
+sources: ["[[src-what-is-lint]]", "[[src-llm-wiki-idea]]", "[[src-agent-mistakes-into-checks]]"]
 created: 2026-12-14
 updated: 2026-12-14
 ---
@@ -54,7 +54,12 @@ updated: 2026-12-14
 
 這兩項都會改到流程或 schema，依 `CLAUDE.md` 第 12 節要經使用者同意。
 
+### 從信任金字塔看（2026-12-14 補充）
+
+[[lauren-tan|Lauren Tan]] 的[[trust-pyramid|信任金字塔]]主張：agent 重複犯錯時，修正優先放進設計與確定性檢查，最後才寫成文字規則（[[src-agent-mistakes-into-checks]]）。照這個角度，本知識庫的 `CLAUDE.md` 是文字規則層，`lint.py` 是確定性檢查層，上面兩項改進都是把規則從文字層往上搬（推論）。文章作者把 74 則修正筆記分成「可刪、可改寫成檢查、只能留文字」三類（[[src-agent-mistakes-into-checks]]）。下一步可以用同樣方法清點 `CLAUDE.md` 的規則（推論）。作者也發現有些檢查在驗證錯的版本，所以 `lint.py` 本身也值得定期回頭檢查（推論）。
+
 ## 來源
 
 - [[src-what-is-lint]]
 - [[src-llm-wiki-idea]]
+- [[src-agent-mistakes-into-checks]]
