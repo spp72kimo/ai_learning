@@ -13,10 +13,10 @@ updated: 2026-12-14
 
 ## 目前收錄範圍
 
-目前有 12 個來源，涵蓋三個主題：
+目前有 13 個來源，涵蓋三個主題：
 
 - **用 LLM 建立個人知識庫的方法**本身（[[src-llm-wiki-idea]]）。
-- **AI 輔助開發的方法論**：[[tdd|TDD]] 與 [[sdd|SDD]]（[[src-tdd-vs-sdd]]），以及程式開發的 [[lint|lint（靜態分析）]]（[[src-what-is-lint]]），以及做成代理技能的工具 [[superpowers|Superpowers]]：它的說明、首發文章、兩個技能原文和一篇第三方評測（[[src-superpowers-readme]]、[[src-superpowers-announcement]]、[[src-superpowers-tdd-skill]]、[[src-superpowers-brainstorming-skill]]、[[src-superpowers-rave-review]]）。
+- **AI 輔助開發的方法論**：[[tdd|TDD]] 與 [[sdd|SDD]]（[[src-tdd-vs-sdd]]），以及程式開發的 [[lint|lint（靜態分析）]]（[[src-what-is-lint]]）和 git 協作的 [[pull-request|Pull Request]]（[[src-what-is-pull-request]]），以及做成代理技能的工具 [[superpowers|Superpowers]]：它的說明、首發文章、兩個技能原文和一篇第三方評測（[[src-superpowers-readme]]、[[src-superpowers-announcement]]、[[src-superpowers-tdd-skill]]、[[src-superpowers-brainstorming-skill]]、[[src-superpowers-rave-review]]）。
 - **LLM 的模型架構**：[[mixture-of-experts|混合專家模型（MoE）]]（[[src-what-is-moe]]），以及實例 [[mixtral|Mixtral]] 的官方論文和 NVIDIA 文件（[[src-mixtral-of-experts]]、[[src-nemo-mixtral]]），以及它的上位概念[[sparsity|稀疏性]]（[[src-what-is-sparsity]]）。這是新開的主題，和前兩者沒有直接關聯：前兩者談怎麼**使用** LLM，這裡談 LLM **內部**怎麼運作。
 
 ## 核心論點

@@ -2,7 +2,7 @@
 title: Lint（靜態程式碼分析）
 type: concept
 tags: [程式開發, 靜態分析, lint]
-sources: ["[[src-what-is-lint]]"]
+sources: ["[[src-what-is-lint]]", "[[src-what-is-pull-request]]"]
 created: 2026-12-14
 updated: 2026-12-14
 ---
@@ -52,6 +52,7 @@ lint 是一種**靜態程式碼分析（static code analysis）**工具：不必
 - [[tdd|測試驅動開發（TDD）]]：lint 不執行程式，測試要執行程式，兩者互補（推論）。本知識庫先前把 lint 比作 TDD 的事後檢驗（[[src-tdd-vs-sdd]] 頁的推論）；更精確的說法是，lint 檢查**形式**，測試檢查**行為**（推論）。
 - [[sdd|規格驅動開發（SDD）]]：`CLAUDE.md` 是規格，`lint.py` 是依規格自動檢查的工具（推論）。
 - [[wiki-operations]]：Ingest、Query、Lint 三種操作中的 Lint。
+- [[pull-request|Pull Request（PR）]]：PR 常搭配 CI 自動跑靜態檢查，沒通過就不允許合併（[[src-what-is-pull-request]]）。本知識庫的 `pre-commit` hook 是同一種把關思路，只是時機在 commit 前（推論）。
 
 ## 矛盾與未解問題
 

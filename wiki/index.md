@@ -7,7 +7,7 @@ updated: 2026-12-14
 
 # 索引
 
-> 最後更新：2026-12-14 ｜ 頁面總數：36（不含 index、log）
+> 最後更新：2026-12-14 ｜ 頁面總數：38（不含 index、log）
 
 ## 概述
 
@@ -26,6 +26,7 @@ updated: 2026-12-14
 - [[src-tdd-vs-sdd|甚麼是 TDD 和 SDD？]]：Perplexity 的 AI 回答，比較測試驅動與規格驅動開發，兩者可疊加（加入：2026-12-12）
 - [[src-what-is-lint|编程时说的lint是什么]]：Worktile 社群問答，解釋 lint 是靜態程式碼分析，起源、規則自訂與常見工具（加入：2026-12-14）
 - [[src-what-is-moe|AI 領域裡面，甚麼事MoE?]]：Perplexity 的 AI 回答，解釋 MoE 的稀疏激活、專家與門控網路，以及「算力省、記憶體沒省」（加入：2026-12-14）
+- [[src-what-is-pull-request|git 版控裡面，甚麼是 PR？（Perplexity 回答）]]：Perplexity 的 AI 回答，PR 是託管平台的合併審查機制，搭配 CI 把關；GitLab 稱 MR（加入：2026-12-14）
 - [[src-what-is-sparsity|稀疏性（Sparse）是什麼（Perplexity 回答）]]：Perplexity 的 AI 回答，區分權重稀疏（剪枝）與激活稀疏（MoE），以及結構化稀疏的硬體限制（加入：2026-12-14）
 
 ## 實體
@@ -45,10 +46,11 @@ updated: 2026-12-14
 - [[agent-skills|代理技能（Agent Skills）]]：自動觸發、可組合的代理工作規則；可自我生成、用壓力情境測試
 - [[bdd|行為驅動開發（BDD）]]：用具體情境形成跨角色共識的開發方法（待補頁面）
 - [[index-and-log|index.md 與 log.md]]：內容目錄與時間軸紀錄兩個導航檔
-- [[lint|Lint（靜態程式碼分析）]]：不執行程式就檢查錯誤與規範的工具；本知識庫的 lint.py 借用同一分工
+- [[lint|Lint（靜態程式碼分析）]]：不執行程式就檢查錯誤與規範的工具；本知識庫的 lint.py 借用同一分工；PR 常搭配 CI 自動跑 lint
 - [[llm-wiki|LLM Wiki]]：由 LLM 維護、知識會累積的個人 wiki 模式；三層架構，schema 層類似 SDD 規格
 - [[memex|Memex]]：1945 年的私人關聯式知識庫構想，LLM Wiki 的前身
 - [[mixture-of-experts|混合專家模型（MoE）]]：門控網路替每個 token 只挑少數專家計算的激活稀疏架構；算力省、記憶體沒省；專家是否依領域分工有矛盾
+- [[pull-request|Pull Request（PR，拉取請求）]]：託管平台申請合併分支變更的審查機制，搭配 CI 自動把關；GitLab 稱 MR
 - [[rag|檢索增強生成（RAG）]]：查詢時才檢索片段的做法，缺點是沒有累積
 - [[sdd|規格驅動開發（SDD）]]：先寫可驗證的規格當契約，AI 時代的藍圖；Superpowers 是工具實例
 - [[sparsity|稀疏性（Sparsity）]]：大多數數值為 0 或不參與計算；權重稀疏省記憶體，激活稀疏（MoE）只省算力

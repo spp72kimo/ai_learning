@@ -1,0 +1,57 @@
+---
+title: Pull Request（PR，拉取請求）
+type: concept
+tags: [程式開發, git, 版本控制, 協作, pull-request]
+sources: ["[[src-what-is-pull-request]]"]
+created: 2026-12-14
+updated: 2026-12-14
+---
+
+# Pull Request（PR，拉取請求）
+
+## 定義
+
+拉取請求（Pull Request，PR）是 GitHub、Bitbucket 等 Git 託管平台提供的協作機制。開發者用它申請把自己分支的程式碼變更，經過審查後合併（Merge）進目標分支，例如 `main`。它不是 Git 的本地指令（[[src-what-is-pull-request]]）。GitLab 把同一個功能叫合併請求（Merge Request，MR），概念完全相同（[[src-what-is-pull-request]]）。
+
+## 重點
+
+### 流程
+
+1. 從主分支切出新分支；開源專案則先 Fork 到自己帳號下。
+2. 在分支上 commit，再 push 到遠端。
+3. 在平台上開 PR，說明改了什麼、為什麼改。
+4. 隊友看差異（Diff）、留言討論，等自動化測試通過。
+5. 有權限的人按下合併。
+
+（[[src-what-is-pull-request]]）
+
+### 為什麼要用 PR
+
+PR 的本質是程式碼的「送簽審核」（[[src-what-is-pull-request]]）：
+
+- **程式碼審查（Code Review）**：合併前由他人檢查邏輯、風格與潛在錯誤（[[src-what-is-pull-request]]）。
+- **自動化把關**：搭配 CI/CD，在開 PR 時自動跑單元測試或靜態檢查，沒通過就不允許合併（[[src-what-is-pull-request]]）。
+- **權限與分支保護**：避免所有人都能直接推送到正式分支（[[src-what-is-pull-request]]）。
+- **保留討論脈絡**：提交紀錄、討論與審查結果集中在 PR 頁面，方便日後追查（[[src-what-is-pull-request]]）。
+
+### PR 與 MR 的命名差異
+
+PR 的視角是「請目標專案**拉取**我的變更」，MR 的視角是「請目標專案**合併**我的分支」（[[src-what-is-pull-request]]）。
+
+### 和本知識庫的對照
+
+本知識庫用 git 管理，但目前直接 commit 到 `main`，沒有走 PR。自動把關由 `scripts/hooks/pre-commit` 負責：每次 commit 前跑 `lint.py`，有 ERROR 就擋下（推論，依 `CLAUDE.md` 7.3 節）。這和「PR 沒通過 CI 就不能合併」是同一種把關思路，差別在時機：hook 在本機 commit 前檢查，PR 在合併前由平台檢查（推論）。
+
+## 與其他概念的關係
+
+- [[lint]]：PR 常搭配 CI 自動跑的「靜態檢查」就是 lint 一類工具。lint 也強調不能取代人工審查，而 PR 正是安排人工審查的地方（推論）。
+- [[tdd|測試驅動開發（TDD）]]：TDD 寫出的測試，就是 PR 合併前 CI 自動跑的那些測試（推論）。
+- [[wiki-operations]]：本知識庫的 Lint 操作和 `pre-commit` hook，扮演的是 PR 把關的單人版本（推論）。
+
+## 矛盾與未解問題
+
+目前沒有。
+
+## 來源
+
+- [[src-what-is-pull-request]]
