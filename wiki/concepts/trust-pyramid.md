@@ -22,7 +22,7 @@ updated: 2026-12-14
 
 ### 較早的版本：2026-10-16 的 X 貼文
 
-演講前將近一個月，她在 X 上發過另一版四層，越上面越該投入（[[src-trust-inverse-pyramid-post]]）：
+演講前將近一個月，她在 X 上發過另一版四層，越上面越該投入。附圖的標題是「whenever you correct your agent」，也就是說這個金字塔回答的是「每次修正 agent 時，修正該放在哪一層」（[[src-trust-inverse-pyramid-post]]）：
 
 1. **改程式碼庫**：架構、型別與不變式、清楚的邊界。理由是 agent 愛照抄現有寫法、走最短路徑，所以要「讓簡單的做法就是對的做法」。
 2. **靜態分析**：lint、測試、CI，以及 TLA+ 這類驗證。
@@ -69,7 +69,7 @@ updated: 2026-12-14
 - **和 Superpowers 的路線有張力**：[[superpowers|Superpowers]] 的做法是把文字規則寫得更有說服力，例如全大寫鐵律、預先反駁藉口（[[src-superpowers-tdd-skill]]）。信任金字塔則主張文字規則是最後手段（[[src-agent-mistakes-into-checks]]）。兩者不一定衝突：Superpowers 的技能多半在規範流程，例如先寫測試，而流程本身很難寫成確定性檢查（推論）。
 - **計時器被拿來補什麼**：三手回答說是掩蓋「渲染時序或競態條件」（[[src-poteto-comments-to-lint]]）；演講逐字稿說是補 VS Code 命令式與 React 宣告式的架構衝突（[[src-all-code-is-slop-talk]]）。以一手來源為準。
 - 已有演講逐字稿這份一手來源（[[src-all-code-is-slop-talk]]），但所有數字仍是講者自述，沒有第三方驗證。一人一個月 3,000 個 PR 的 PR 大小、類型與 token 用量都沒有公開（[[src-agent-mistakes-into-checks]]）。
-- **貼文版和演講版的分層不同**：貼文的最底層是人工審查，驗證歸在靜態分析（[[src-trust-inverse-pyramid-post]]）；演講把驗證獨立成一層，沒有提到人工審查（[[src-all-code-is-slop-talk]]）。是刻意調整還是演講時省略，目前沒有來源說明。貼文附的金字塔圖還沒看過。
+- **貼文版和演講版的分層不同**：貼文的最底層是人工審查，驗證歸在靜態分析（[[src-trust-inverse-pyramid-post]]）；演講把驗證獨立成一層，沒有提到人工審查（[[src-all-code-is-slop-talk]]）。是刻意調整還是演講時省略，目前沒有來源說明。
 - 金字塔對非程式的工作（例如寫作、知識庫）適用到什麼程度？文章作者的經驗是腳本只能標出模式，標出的不一定是問題，也查不了事實（[[src-agent-mistakes-into-checks]]）。
 
 ## 來源

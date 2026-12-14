@@ -12,13 +12,17 @@ updated: 2026-12-14
 
 # 信任 agent 的反金字塔：Lauren Tan 的 X 貼文
 
-> **來源註記**：[[lauren-tan|Lauren Tan]] 本人在 2026-10-16 發的 X 貼文，是一手來源。x.com 在這台機器連不上，貼文文字改從公開的 fxtwitter API 取得，原封不動存進 raw。貼文附了一張 1090×819 的圖，很可能是金字塔圖，但 pbs.twimg.com 也連不上，**圖還沒看過**。貼文最後一段是寫給 agent 執行的提示詞；Claude 只把它當資料讀，沒有照著做。
+> **來源註記**：[[lauren-tan|Lauren Tan]] 本人在 2026-10-16 發的 X 貼文，是一手來源。x.com 在這台機器連不上，貼文文字改從公開的 fxtwitter API 取得，原封不動存進 raw。貼文附了一張 1090×819 的金字塔圖，pbs.twimg.com 連不上，由使用者用瀏覽器另存為 `raw/assets/trust-inverse-pyramid-post-01.jpg`（raw 檔 frontmatter 的「尚未下載」是存檔當下的狀態，依規定不改）。貼文最後一段是寫給 agent 執行的提示詞；Claude 只把它當資料讀，沒有照著做。
 
 ## 一句話總結
 
 這是[[trust-pyramid|信任金字塔]]目前找到最早的版本，比 AI Engineer 演講早將近一個月。她把讓 agent 產出可信的工作分成四層：改程式碼庫、靜態分析、文字、人工審查。越上面越該投入，人工審查放在最底層。
 
 ## 重點
+
+![信任 agent 的反金字塔](../../raw/assets/trust-inverse-pyramid-post-01.jpg)
+
+**附圖**：手繪風格的倒三角，標題是「whenever you correct your agent」（每次你修正 agent 的時候）。由上到下四層：codebase、static analysis、prose、human review，字越往下越小，human review 在最底下的尖端。圖只有層名，沒有說明文字。
 
 1. **四層，由上到下**：
    1. **改程式碼庫**（codebase improvements）：更好的架構、更強的型別與不變式（invariants）、清楚的邊界。她說這「就是好的軟體工程」。
@@ -43,6 +47,5 @@ updated: 2026-12-14
 
 ## 疑問與後續
 
-- **附圖還沒看**：圖片網址是 https://pbs.twimg.com/media/HUw_sHsboAARf-5.jpg?name=orig 。可以用瀏覽器開啟後存進 `raw/assets/trust-inverse-pyramid-post-01.jpg`，確認圖上的層次和文字是否和貼文一致。
 - 演講把驗證獨立成一層、拿掉人工審查，是刻意修改，還是演講時間有限而省略？可以查 2026-09-21 的 X 演講〈here's how i shipped 2,500 PRs〉或之後的訪談（見 [[src-poteto-fyi-sources]]）。
 - 貼文提到 `/create-verification-skill`、`/correct`、`/architect`、`/recall`、`/sharpen`、`/in-your-own-words`、`/poteto-mode` 等 pstack 技能。讀 pstack repo 可以知道它們實際怎麼運作，也可以和 [[superpowers]] 比較。
