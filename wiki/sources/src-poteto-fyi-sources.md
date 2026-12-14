@@ -100,7 +100,7 @@ updated: 2026-12-14
 
 ### 四、其他
 
-- [ ] pstack 開源 repo（含 10 篇官方 Guide） [GitHub](https://github.com/cursor/plugins/tree/main/pstack)。GitHub 不用登入，最容易抓
+- [x] pstack 開源 repo（含 10 篇官方 Guide） [GitHub](https://github.com/cursor/plugins/tree/main/pstack)。已 ingest README、Guide 與 11 個技能，見 [[src-pstack-readme-guide]]、[[src-pstack-skills-selected]]；版本 0.15.51、60 個技能與 10 篇 Guide 和網站說法一致
 - [ ] 《葛洛夫給經理人的第一課》（*High Output Management*，Andrew S. Grove）
 
 ## 值得注意的主張

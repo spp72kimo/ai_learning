@@ -2,9 +2,9 @@
 title: 規格驅動開發（SDD）
 type: concept
 tags: [軟體開發, 規格, AI 輔助開發]
-sources: ["[[src-tdd-vs-sdd]]", "[[src-superpowers-readme]]", "[[src-superpowers-brainstorming-skill]]"]
+sources: ["[[src-tdd-vs-sdd]]", "[[src-superpowers-readme]]", "[[src-superpowers-brainstorming-skill]]", "[[src-pstack-readme-guide]]"]
 created: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-14
 ---
 
 # 規格驅動開發（Spec-Driven Development, SDD）
@@ -36,10 +36,13 @@ updated: 2026-12-12
 
 ## 矛盾與未解問題
 
-目前沒有矛盾。未解問題：規格要寫到多細才算「可驗證」？Superpowers 給的一個答案是「建造者拿到就能規劃、不必回頭問」（[[src-superpowers-brainstorming-skill]]），但這是可執行性，不完全等於可驗證。（推論）和傳統需求規格書差在哪？唯一來源是 AI 彙整的二手資料，尚缺 SDD 工具（如 GitHub Spec Kit）的一手說明。
+**反對先寫規格的立場**：[[lauren-tan|Lauren Tan]] 在 [[pstack]] 的 README 說「我不相信規劃，最好的規格就是程式碼」，pstack 因此刻意沒有規劃技能；有疑問就做原型來回答，設計定案後才寫計畫（[[src-pstack-readme-guide]]）。這和 SDD 先寫規格再讓 AI 實作的順序相反（[[src-tdd-vs-sdd]]）。兩者不一定衝突：pstack 的提示詞仍要寫明目標和可檢查的完成條件，這接近可驗證規格的精神（推論）。
+
+未解問題：規格要寫到多細才算「可驗證」？Superpowers 給的一個答案是「建造者拿到就能規劃、不必回頭問」（[[src-superpowers-brainstorming-skill]]），但這是可執行性，不完全等於可驗證。（推論）和傳統需求規格書差在哪？唯一來源是 AI 彙整的二手資料，尚缺 SDD 工具（如 GitHub Spec Kit）的一手說明。
 
 ## 來源
 
 - [[src-tdd-vs-sdd]]
 - [[src-superpowers-readme]]
 - [[src-superpowers-brainstorming-skill]]
+- [[src-pstack-readme-guide]]

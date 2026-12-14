@@ -2,7 +2,7 @@
 title: Lint（靜態程式碼分析）
 type: concept
 tags: [程式開發, 靜態分析, lint]
-sources: ["[[src-what-is-lint]]", "[[src-all-code-is-slop-talk]]", "[[src-what-is-pull-request]]", "[[src-agent-mistakes-into-checks]]", "[[src-tdd-vs-sdd]]", "[[src-poteto-comments-to-lint]]"]
+sources: ["[[src-what-is-lint]]", "[[src-all-code-is-slop-talk]]", "[[src-what-is-pull-request]]", "[[src-agent-mistakes-into-checks]]", "[[src-tdd-vs-sdd]]", "[[src-poteto-comments-to-lint]]", "[[src-pstack-skills-selected]]"]
 created: 2026-12-14
 updated: 2026-12-14
 ---
@@ -47,6 +47,13 @@ lint 是一種**靜態程式碼分析（static code analysis）**工具：不必
 
 [[lauren-tan|Lauren Tan]] 把 lint 當成約束 AI 代理的主要工具：agent 反覆犯同一個錯時，先寫 lint 規則擋住新的錯誤寫法，再回頭清掉既有範例，免得下一個 agent 照抄（[[src-agent-mistakes-into-checks]]）。她的團隊禁掉約 99% 的註解，改成 lint 規則，錯誤訊息直接叫 agent 修根本原因；也用目錄加 lint 禁止 Electron 主程序與渲染程序互相 import（[[src-agent-mistakes-into-checks]]）。給 agent 看的錯誤訊息不能只寫「禁止使用 setTimeout」，要寫出怎麼修，例如請 agent 檢查狀態依賴、改用事件回呼或生命週期 hook；agent 過不了檢查，就只能回頭修根本原因（[[src-poteto-comments-to-lint]]）。不過這個錯誤訊息範例不在演講逐字稿裡；她只說 lint 規則附上「好而且非常有幫助的錯誤訊息」，叫 agent 修根本原因而不是繞過去，並指出註解最大的問題是無法強制執行（[[src-all-code-is-slop-talk]]）。在她的[[trust-pyramid|信任金字塔]]裡，lint 屬於「確定性檢查」層，優先於寫成文字的規則（[[src-agent-mistakes-into-checks]]）。
 
+她的技能外掛 [[pstack]] 把寫法說得更具體（[[src-pstack-skills-selected]]）：
+
+- **錯誤訊息寫出修法**：lint 或 CI 的錯誤訊息要指出該改用哪個檔案、型別或函式。
+- **棘輪式擋法**：某個寫法已經很普遍時，只在改動新增更多時才失敗，不要求一次清完。
+- **先證明會失敗**：每個新檢查都要在一個真實的過去錯誤上失敗過；本機和 CI 跑同一個指令。
+- **例外要留紀錄**：寫在違規的那一行，附理由、到期日和人的核准。
+
 ### 在本知識庫的應用
 
 本知識庫把同一個概念套用在 wiki 上：`scripts/lint.py` 機械檢查 frontmatter、檔名、必要段落、斷掉的連結、孤兒頁、index 與 log 格式；需要判斷力的項目（頁面間矛盾、被推翻的舊主張）則交給 LLM。2026-12-14 起，`scripts/hooks/pre-commit` 會在每次 commit 前自動執行腳本，有 ERROR 就擋下，對應程式開發把 lint 整合進建置流程的做法（[[src-what-is-lint]]）。腳本另有一條引用檢查的 WARN 規則：內容段落沒有引用來源摘要頁、也沒標推論時發出警告。這是用機械規則篩出可疑處，再交給 LLM 判斷（推論）。這和「lint 要搭配人工審查」是同一種分工（推論）。完整流程見 [[wiki-operations]]，對照與缺口分析見 [[2026-12-14-lint-in-this-wiki]]。
@@ -57,6 +64,7 @@ lint 是一種**靜態程式碼分析（static code analysis）**工具：不必
 - [[sdd|規格驅動開發（SDD）]]：`CLAUDE.md` 是規格，`lint.py` 是依規格自動檢查的工具（推論）。
 - [[wiki-operations]]：Ingest、Query、Lint 三種操作中的 Lint。
 - [[trust-pyramid|信任金字塔]]：lint 是第二層「確定性檢查」的代表工具（[[src-agent-mistakes-into-checks]]）。
+- [[pstack]]：`/correct` 和 `/no-prose` 兩個技能都把文字規則改寫成 lint（[[src-pstack-skills-selected]]）。
 - [[pull-request|Pull Request（PR）]]：PR 常搭配 CI 自動跑靜態檢查，沒通過就不允許合併（[[src-what-is-pull-request]]）。本知識庫的 `pre-commit` hook 是同一種把關思路，只是時機在 commit 前（推論）。
 
 ## 矛盾與未解問題
@@ -68,6 +76,7 @@ lint 是一種**靜態程式碼分析（static code analysis）**工具：不必
 
 - [[src-what-is-lint]]
 - [[src-what-is-pull-request]]
+- [[src-pstack-skills-selected]]
 - [[src-all-code-is-slop-talk]]
 - [[src-agent-mistakes-into-checks]]
 - [[src-tdd-vs-sdd]]

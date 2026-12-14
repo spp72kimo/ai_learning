@@ -7,7 +7,7 @@ updated: 2026-12-14
 
 # 索引
 
-> 最後更新：2026-12-14 ｜ 頁面總數：56（不含 index、log）
+> 最後更新：2026-12-14 ｜ 頁面總數：59（不含 index、log）
 
 ## 概述
 
@@ -25,6 +25,8 @@ updated: 2026-12-14
 - [[src-nemo-mixtral|NVIDIA NeMo 使用手冊：Mixtral]]：Mixtral-8x7B／8x22B 的發布時間、8 選 2 路由、141B／39B 參數，及 NeMo 訓練範本（加入：2026-12-14）
 - [[src-poteto-comments-to-lint|「少寫註解，多寫 lint」是什麼意思（Perplexity 回答）]]：Perplexity 的 AI 回答（三手）；agent 用 setTimeout 掩蓋時序問題再寫註解辯護，下一個 agent 照抄；改用 lint 擋下並在錯誤訊息寫修法（加入：2026-12-14）
 - [[src-poteto-fyi-sources|poteto.fyi 來源總表：Lauren Tan 的文章、演講與貼文清單]]：非官方索引；8 篇 X 長文、10 場訪談演講、39 則貼文、pstack、推薦書，整理成可打勾的待研究清單（加入：2026-12-14）
+- [[src-pstack-readme-guide|pstack README 與官方 Guide]]：一手文件；/poteto-mode 入口與 22 本 playbook、好提示詞五元素、驗證是核心、整晚自主執行的條件、/correct 四級修法且人工審查不在清單上、Claude Code 對照（加入：2026-12-14）
+- [[src-pstack-skills-selected|pstack 選讀技能（11 個 SKILL.md）]]：一手技能原文；/correct 規則表與棘輪式 lint、/no-prose 盲測刪減文字規則、驗證技能、poteto-mode 的自主與坦率規則；全部手動呼叫（加入：2026-12-14）
 - [[src-superpowers-announcement|Superpowers 首發文章]]：作者說明技能才是重點，技能可自我生成、用壓力情境測試、運用說服原則（加入：2026-12-12）
 - [[src-superpowers-brainstorming-skill|Superpowers 的 brainstorming 技能]]：動手前釐清需求的規則，小事直接做、設計核准前不准建造（加入：2026-12-12）
 - [[src-superpowers-rave-review|Superpowers 好評評測（Evan Schwartz）]]：第三方使用心得，附 HN 反面意見，無數據（加入：2026-12-12）
@@ -49,6 +51,7 @@ updated: 2026-12-14
 - [[mixtral|Mixtral]]：Mistral AI 的開源 SMoE 模型；8x7B 為 47B／13B、表現追平 Llama 2 70B，8x22B 為 141B／39B
 - [[obsidian|Obsidian]]：瀏覽 wiki 的 markdown 筆記軟體，graph view 看結構
 - [[obsidian-web-clipper|Obsidian Web Clipper]]：把網頁存成 markdown 的瀏覽器擴充功能
+- [[pstack|pstack]]：Lauren Tan 的開源代理技能外掛（Cursor 為主，也支援 Claude Code）；/poteto-mode 入口、以驗證為核心、無規劃技能、技能手動呼叫；把信任金字塔做成 /correct、/no-prose
 - [[qmd|qmd]]：本地 markdown 混合搜尋引擎，wiki 變大時再用
 - [[superpowers|Superpowers]]：給 AI 程式代理用的開源技能框架與開發方法論；評價正反都有，無數據
 - [[vannevar-bush|Vannevar Bush]]：1945 年提出 Memex 的人
@@ -72,7 +75,7 @@ updated: 2026-12-14
 - [[sparsity|稀疏性（Sparsity）]]：大多數數值為 0 或不參與計算；權重稀疏省記憶體，激活稀疏（MoE）只省算力
 - [[subagents|子代理（Subagents）]]：主對話委派的工作者，在自己的 context 做支線任務只回傳摘要；主要用來保護 context，可用 worktree 隔離；Superpowers 用它逐任務實作與檢查
 - [[tdd|測試驅動開發（TDD）]]：紅燈→綠燈→重構，先寫測試再寫程式，AI 時代的護欄；Superpowers 把它做成強制技能
-- [[trust-pyramid|信任金字塔（把 agent 的錯誤變成檢查）]]：倒金字塔，程式碼設計→確定性檢查→驗證→文字規則（較早的貼文版：程式碼庫→靜態分析→文字→人工審查）；agent 重複犯錯時從上層修起；禁註解改寫 lint，錯誤訊息寫成給 agent 的修法
+- [[trust-pyramid|信任金字塔（把 agent 的錯誤變成檢查）]]：倒金字塔，程式碼設計→確定性檢查→驗證→文字規則（較早的貼文版：程式碼庫→靜態分析→文字→人工審查；pstack 的 /correct：架構→型別與 lint→測試→文件，人工審查不在清單上）；agent 重複犯錯時從上層修起；禁註解改寫 lint，錯誤訊息寫成給 agent 的修法
 - [[wiki-operations|Wiki 的三種操作]]：Ingest、Query、Lint 的流程；Lint 名稱借自程式靜態分析
 
 ## 分析
