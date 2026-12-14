@@ -2,7 +2,7 @@
 title: 混合專家模型（MoE）
 type: concept
 tags: [LLM, 模型架構, MoE]
-sources: ["[[src-what-is-moe]]", "[[src-nemo-mixtral]]"]
+sources: ["[[src-what-is-moe]]", "[[src-nemo-mixtral]]", "[[src-mixtral-of-experts]]"]
 created: 2026-12-14
 updated: 2026-12-14
 ---
@@ -27,17 +27,21 @@ token → 門控網路 → 分數：專家1 0.6｜專家2 0.3｜專家3 0.05｜�
                    → Top-2 → 只跑專家1、專家2 → 依權重合併輸出
 ```
 
-（示意圖為依原文描述自行繪製；「依權重合併輸出」是我的推論，原文只說門控網路計算權重分數，沒寫輸出怎麼組合。）
+（示意圖為依原文描述自行繪製。「依權重合併輸出」原本是推論，[[src-mixtral-of-experts]] 證實了：MoE 層的輸出是被選中專家輸出的加權和。）
+
+- **門控公式**（Mixtral 的做法）：$G(x) = \text{Softmax}(\text{TopK}(x \cdot W_g))$，輸出 $y = \sum_i G(x)_i \cdot E_i(x)$。門控網路就是一個線性層；沒被選中的專家權重為 0，不必計算（[[src-mixtral-of-experts]]）。
+- **K 是控制算力的超參數**：專家數 n 增加、K 不變時，參數量會變大，運算成本卻幾乎不變（[[src-mixtral-of-experts]]）。
 
 ### 稀疏 vs 稠密
 
 - **稠密（Dense）模型**：每次推理激活 100% 參數，運算量隨總參數量線性增加（[[src-what-is-moe]]）。
 - **MoE**：運算量主要取決於「激活參數量」，可以大幅增加總參數量而不顯著增加單次推論算力（[[src-what-is-moe]]）。
-- 因此要區分兩個數字：**總參數量**（模型知道多少、佔多少記憶體）與**激活參數量**（每個 token 實際算多少）。例如 DeepSeek 據引用摘要為 6710 億／370 億（[[src-what-is-moe]]）；Mixtral-8x22B 為 141B／39B（[[src-nemo-mixtral]]）。
+- 因此要區分兩個數字：**總參數量**（模型知道多少、佔多少記憶體）與**激活參數量**（每個 token 實際算多少）。例如 DeepSeek 據引用摘要為 6710 億／370 億（[[src-what-is-moe]]）；Mixtral-8x7B 為 47B／13B（[[src-mixtral-of-experts]]）；Mixtral-8x22B 為 141B／39B（[[src-nemo-mixtral]]）。
 
 ### 代價
 
-- **記憶體沒省**：無法預知下一個 token 路由到哪些專家，所有專家權重都得常駐記憶體；部署時依總參數量與量化位元數估算記憶體（[[src-what-is-moe]]）。
+- **記憶體沒省**：無法預知下一個 token 路由到哪些專家，所有專家權重都得常駐記憶體；部署時依總參數量與量化位元數估算記憶體（[[src-what-is-moe]]）。Mixtral 論文的說法一致：記憶體成本與稀疏參數量成正比（[[src-mixtral-of-experts]]）。
+- **路由有額外負擔**：MoE 比較適合批次處理；用專家平行（Expert Parallelism）分散到多張 GPU 時，還要處理負載平衡（[[src-mixtral-of-experts]]）。
 
 ### 實例
 
@@ -51,11 +55,15 @@ token → 門控網路 → 分數：專家1 0.6｜專家2 0.3｜專家3 0.05｜�
 
 ## 矛盾與未解問題
 
-- 原理部分目前只有 AI 彙整的二手資料；[[src-nemo-mixtral]] 補了 Mixtral 的實例數字，並指向一手論文〈Mixtral of Experts〉，但論文本身還沒有讀。
-- 原文沒解釋門控網路如何學會分派、專家分工如何形成，也沒提專家使用不平均的問題（見 [[src-what-is-moe]] 的「疑問與後續」）。
-- 「專家專精於特定領域」是否真的對應人類可理解的分類，原文沒有給證據。
+- **專家到底有沒有依領域分工？兩邊說法矛盾**：
+  - [[src-what-is-moe]]（AI 彙整的二手資料）：專家在訓練中會「專精於特定類型的特徵、語法或領域知識」。
+  - [[src-mixtral-of-experts]]（一手論文，只分析 Mixtral）：在 ArXiv、生物、哲學等領域，專家的分配幾乎一樣，**看不出依主題分工**；選擇比較對應語法（例如程式碼縮排、`self`）。
+  - 兩者重疊的只有「語法」。「領域知識」這一點，目前唯一的實證是反面的。但論文只分析了一個模型，不能直接推到所有 MoE（推論）。
+- 一手資料目前只有 Mixtral 論文。它用的是 Top-2 的通用 MoE 做法，但沒說明路由器怎麼訓練、有沒有負載平衡損失。
+- [[src-what-is-moe]] 沒解釋門控網路如何學會分派，也沒提專家使用不平均的問題。Mixtral 論文只在專家平行的段落提到負載平衡是挑戰，也沒有說明訓練時怎麼處理（[[src-mixtral-of-experts]]）。
 
 ## 來源
 
 - [[src-what-is-moe]]
 - [[src-nemo-mixtral]]
+- [[src-mixtral-of-experts]]
