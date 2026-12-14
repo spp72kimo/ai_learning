@@ -59,6 +59,6 @@ updated: 2026-12-14
 
 ## 疑問與後續
 
-- Claude Code 的 `--worktree` 模式實際怎麼運作？worktree 建在哪、任務結束會不會自動清掉？可查 Claude Code 官方文件。
+- Claude Code 的 `--worktree` 模式實際怎麼運作？worktree 建在哪、任務結束會不會自動清掉？（2026-12-14 已由官方文件回答，見 [[src-claude-code-worktrees]]。）
 - 多個 agent 各在自己的 worktree 完成工作後，怎麼合併回主分支、衝突怎麼處理？這接到 [[pull-request|PR]] 的審查流程。
 - 本知識庫的 `pre-commit` hook 是用 `core.hooksPath` 設定的；新 worktree 會不會共用這個設定？（推論：`core.hooksPath` 存在共用的 `.git/config`，應該會共用，但未驗證。）

@@ -2,7 +2,7 @@
 title: git worktree（多工作目錄）
 type: concept
 tags: [程式開發, git, 版本控制, git-worktree, AI 代理]
-sources: ["[[src-what-is-git-worktree]]", "[[src-superpowers-readme]]", "[[src-superpowers-announcement]]"]
+sources: ["[[src-what-is-git-worktree]]", "[[src-superpowers-readme]]", "[[src-superpowers-announcement]]", "[[src-claude-code-worktrees]]"]
 created: 2026-12-14
 updated: 2026-12-14
 ---
@@ -50,7 +50,15 @@ updated: 2026-12-14
 
 - 同一個分支不能同時在兩個 worktree 檢出（[[src-what-is-git-worktree]]）。
 - 它不是備份：刪除分支等操作會反映到整個儲存庫（[[src-what-is-git-worktree]]）。
-- 未追蹤的檔案（`.env`、`node_modules`、虛擬環境）不會複製過去，新 worktree 通常要重新安裝套件（[[src-what-is-git-worktree]]）。
+- 未追蹤的檔案（`.env`、`node_modules`、虛擬環境）不會複製過去，新 worktree 通常要重新安裝套件（[[src-what-is-git-worktree]]）。[[claude-code|Claude Code]] 用 `.worktreeinclude` 解決 gitignored 檔案的部分，但這類檔案在工作階段結束、worktree 被刪時也會一起消失（[[src-claude-code-worktrees]]）。
+
+### Claude Code 的 `--worktree` 模式
+
+- **建立**：`claude --worktree <名稱>`（或 `-w`）在 repo 根目錄的 `.claude/worktrees/<名稱>/` 建 worktree，新分支叫 `worktree-<名稱>`；不給名稱就自動產生。官方建議把 `.claude/worktrees/` 加進 `.gitignore`（[[src-claude-code-worktrees]]）。
+- **基準分支**：預設從遠端預設分支開（`worktree.baseRef: "fresh"`），可改成 `"head"` 從目前本地 `HEAD` 開；`--worktree "#1234"` 可直接從某個 PR 開（[[src-claude-code-worktrees]]）。
+- **結束時的清理**：互動式工作階段離開時，乾淨且未命名的 worktree 連同分支自動刪除；有變更、命名過或狀態無法確認時會詢問。`-p` 非互動模式不清理。子代理與背景工作階段的 worktree 由定期 sweep 在超過 `cleanupPeriodDays` 後移除，仍有未提交或未推送工作時保留（[[src-claude-code-worktrees]]）。
+- **隔離**：Claude Code 擋下寫到主 checkout 的檔案編輯、工作目錄在主 checkout 的指令和看得出來的 git 重新導向；但 `cp`、shell 重新導向、腳本裡算出的路徑仍繞得過（[[src-claude-code-worktrees]]）。
+- **子代理**：在自訂子代理的 frontmatter 加 `isolation: worktree`，每個子代理各開一個 worktree（[[src-claude-code-worktrees]]）。
 
 ## 與其他概念的關係
 
@@ -61,10 +69,11 @@ updated: 2026-12-14
 ## 矛盾與未解問題
 
 - 來源說「每個 worktree 必須對應不同的分支」，但同一來源也介紹了不綁分支的 `--detach`。較精確的說法是「同一分支不能同時被兩個 worktree 檢出」（推論，[[src-what-is-git-worktree]]）。
-- 新 worktree 是否共用 `core.hooksPath` 這類 repo 設定（例如本知識庫的 `pre-commit` hook）？來源沒提，未驗證。
+- 新 worktree 是否共用 `core.hooksPath` 這類 repo 設定（例如本知識庫的 `pre-commit` hook）？官方文件只說 `.git` 目錄共用（[[src-claude-code-worktrees]]），沒有直接談 git hooks，仍未實測。
 
 ## 來源
 
 - [[src-what-is-git-worktree]]
 - [[src-superpowers-readme]]
 - [[src-superpowers-announcement]]
+- [[src-claude-code-worktrees]]

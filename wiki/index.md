@@ -7,7 +7,7 @@ updated: 2026-12-14
 
 # 索引
 
-> 最後更新：2026-12-14 ｜ 頁面總數：43（不含 index、log）
+> 最後更新：2026-12-14 ｜ 頁面總數：45（不含 index、log）
 
 ## 概述
 
@@ -16,6 +16,7 @@ updated: 2026-12-14
 ## 來源
 
 - [[src-agent-mistakes-into-checks|一個月 3,000 個 PR 的前提：Lauren Tan 把 agent 的錯誤變成檢查]]：部落格整理 Lauren Tan 的演講；信任金字塔，先改設計與檢查、最後才寫文字規則；查證三個爆紅數字的前提（加入：2026-12-14）
+- [[src-claude-code-worktrees|Claude Code 官方文件：用 worktree 平行執行工作階段]]：一手文件；`--worktree` 建在 `.claude/worktrees/`，互動式結束時乾淨就自動刪、有變更會詢問，`-p` 不清；`.worktreeinclude` 複製 .env（加入：2026-12-14）
 - [[src-llm-wiki-idea|LLM Wiki 構想文件]]：用 LLM 持續維護 markdown wiki，取代每次重新檢索的 RAG（加入：2026-12-12）
 - [[src-mixtral-of-experts|Mixtral of Experts（Mixtral 論文）]]：Mistral AI 一手論文；8 選 2、47B／13B、追平 Llama 2 70B，路由分析發現專家不依主題分工（加入：2026-12-14）
 - [[src-nemo-mixtral|NVIDIA NeMo 使用手冊：Mixtral]]：Mixtral-8x7B／8x22B 的發布時間、8 選 2 路由、141B／39B 參數，及 NeMo 訓練範本（加入：2026-12-14）
@@ -33,6 +34,7 @@ updated: 2026-12-14
 
 ## 實體
 
+- [[claude-code|Claude Code]]：Anthropic 的 AI 程式代理工具；內建 `--worktree` 平行工作模式，也是 Superpowers 與本知識庫的宿主
 - [[dataview|Dataview]]：對 frontmatter 下查詢的 Obsidian 外掛
 - [[deepseek|DeepSeek]]：採用 MoE 架構的大型語言模型系列，總參數 6710 億、激活 370 億（引用摘要）
 - [[lauren-tan|Lauren Tan]]：SpaceXSI 首席工程師、Grok Bot 團隊成員，提出信任金字塔；自述一個月約 3,000 個 PR
@@ -48,7 +50,7 @@ updated: 2026-12-14
 
 - [[agent-skills|代理技能（Agent Skills）]]：自動觸發、可組合的代理工作規則；可自我生成、用壓力情境測試；在信任金字塔中屬於最窄的文字規則層
 - [[bdd|行為驅動開發（BDD）]]：用具體情境形成跨角色共識的開發方法（待補頁面）
-- [[git-worktree|git worktree（多工作目錄）]]：同一 repo 同時檢出多個分支到不同資料夾、共用 .git；Superpowers 用它讓 agent 平行工作
+- [[git-worktree|git worktree（多工作目錄）]]：同一 repo 同時檢出多個分支到不同資料夾、共用 .git；Superpowers 用它讓 agent 平行工作；Claude Code 的 `--worktree` 建在 `.claude/worktrees/` 並在結束時有條件自動清理
 - [[index-and-log|index.md 與 log.md]]：內容目錄與時間軸紀錄兩個導航檔
 - [[lint|Lint（靜態程式碼分析）]]：不執行程式就檢查錯誤與規範的工具；本知識庫的 lint.py 借用同一分工；PR 常搭配 CI 自動跑 lint；agent 時代用來固定 agent 反覆犯的錯
 - [[llm-wiki|LLM Wiki]]：由 LLM 維護、知識會累積的個人 wiki 模式；三層架構，schema 層類似 SDD 規格
