@@ -57,8 +57,8 @@ updated: 2026-12-14
 - [[llm-wiki|LLM Wiki]]：由 LLM 維護、知識會累積的個人 wiki 模式；三層架構，schema 層類似 SDD 規格
 - [[memex|Memex]]：1945 年的私人關聯式知識庫構想，LLM Wiki 的前身
 - [[mixture-of-experts|混合專家模型（MoE）]]：門控網路替每個 token 只挑少數專家計算的激活稀疏架構；算力省、記憶體沒省；專家是否依領域分工有矛盾
-- [[pull-request|Pull Request（PR，拉取請求）]]：託管平台申請合併分支變更的審查機制，搭配 CI 自動把關；GitLab 稱 MR；agent 大量開 PR 時審查縮小成看驗證產物
 - [[parallel-agents|平行代理（同時跑多個 AI 代理）]]：Claude Code 的五種平行方式與三個選擇問題；worktree 做檔案隔離，代價是 token 倍增
+- [[pull-request|Pull Request（PR，拉取請求）]]：託管平台申請合併分支變更的審查機制，搭配 CI 自動把關；GitLab 稱 MR；agent 大量開 PR 時審查縮小成看驗證產物
 - [[rag|檢索增強生成（RAG）]]：查詢時才檢索片段的做法，缺點是沒有累積
 - [[sdd|規格驅動開發（SDD）]]：先寫可驗證的規格當契約，AI 時代的藍圖；Superpowers 是工具實例
 - [[sparsity|稀疏性（Sparsity）]]：大多數數值為 0 或不參與計算；權重稀疏省記憶體，激活稀疏（MoE）只省算力
