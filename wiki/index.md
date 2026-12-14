@@ -7,7 +7,7 @@ updated: 2026-12-14
 
 # 索引
 
-> 最後更新：2026-12-14 ｜ 頁面總數：49（不含 index、log）
+> 最後更新：2026-12-14 ｜ 頁面總數：50（不含 index、log）
 
 ## 概述
 
@@ -39,7 +39,7 @@ updated: 2026-12-14
 - [[claude-code|Claude Code]]：Anthropic 的 AI 程式代理工具；內建 `--worktree` 與五種平行代理方式，也是 Superpowers 與本知識庫的宿主
 - [[dataview|Dataview]]：對 frontmatter 下查詢的 Obsidian 外掛
 - [[deepseek|DeepSeek]]：採用 MoE 架構的大型語言模型系列，總參數 6710 億、激活 370 億（引用摘要）
-- [[lauren-tan|Lauren Tan]]：SpaceXSI 首席工程師、Grok Bot 團隊成員，提出信任金字塔；自述一個月約 3,000 個 PR
+- [[lauren-tan|Lauren Tan]]：SpaceXSI 首席工程師、Grok Bot 團隊成員，提出信任金字塔；自述一個月約 3,000 個 PR；與 Cursor 的時間線待確認
 - [[marp|Marp]]：用 markdown 寫投影片的格式
 - [[mixtral|Mixtral]]：Mistral AI 的開源 SMoE 模型；8x7B 為 47B／13B、表現追平 Llama 2 70B，8x22B 為 141B／39B
 - [[obsidian|Obsidian]]：瀏覽 wiki 的 markdown 筆記軟體，graph view 看結構
@@ -64,6 +64,7 @@ updated: 2026-12-14
 - [[rag|檢索增強生成（RAG）]]：查詢時才檢索片段的做法，缺點是沒有累積
 - [[sdd|規格驅動開發（SDD）]]：先寫可驗證的規格當契約，AI 時代的藍圖；Superpowers 是工具實例
 - [[sparsity|稀疏性（Sparsity）]]：大多數數值為 0 或不參與計算；權重稀疏省記憶體，激活稀疏（MoE）只省算力
+- [[subagents|子代理（Subagents）]]：主對話委派的工作者，在自己的 context 做支線任務只回傳摘要；主要用來保護 context，可用 worktree 隔離；Superpowers 用它逐任務實作與檢查
 - [[tdd|測試驅動開發（TDD）]]：紅燈→綠燈→重構，先寫測試再寫程式，AI 時代的護欄；Superpowers 把它做成強制技能
 - [[trust-pyramid|信任金字塔（把 agent 的錯誤變成檢查）]]：設計→確定性檢查→驗證→文字規則→人工審查；agent 重複犯錯時從上層修起
 - [[wiki-operations|Wiki 的三種操作]]：Ingest、Query、Lint 的流程；Lint 名稱借自程式靜態分析

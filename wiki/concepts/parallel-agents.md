@@ -17,7 +17,7 @@ updated: 2026-12-14
 
 ### 五種方式
 
-- **子代理（Subagents）**：同一工作階段裡的委派工作者，在自己的 context 做支線任務、只回傳摘要。適合會把大量搜尋結果或 log 灌進主對話的任務（[[src-claude-code-parallel-agents]]）。
+- **[[subagents|子代理（Subagents）]]**：同一工作階段裡的委派工作者，在自己的 context 做支線任務、只回傳摘要。適合會把大量搜尋結果或 log 灌進主對話的任務（[[src-claude-code-parallel-agents]]）。
 - **Agent view**：`claude agents` 打開的畫面，派出並監看背景工作階段，你只在需要時介入（[[src-claude-code-parallel-agents]]）。
 - **代理團隊（Agent teams）**：一個 lead 帶多個成員，共用任務清單、互傳訊息；實驗性、預設關閉（[[src-claude-code-parallel-agents]]）。
 - **Dynamic workflows**：腳本跑很多子代理並交叉檢查結果，適合大規模稽核、遷移或需要互相驗證的研究（[[src-claude-code-parallel-agents]]）。

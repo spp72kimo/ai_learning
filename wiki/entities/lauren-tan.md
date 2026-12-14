@@ -13,6 +13,8 @@ updated: 2026-12-14
 
 網路代號 poteto。SpaceXSI 的首席工程師（Principal Engineer），也是 Grok Bot 團隊的核心成員。SpaceXSI 是 SpaceX 的 AI 部門，前身是 xAI；Grok Bot 是他們的 AI 隊友產品，桌面版是 Electron 應用程式（[[src-agent-mistakes-into-checks]]）。她曾是 Meta React 核心團隊成員，參與 React Compiler，2026 年初加入 Cursor（[[src-agent-mistakes-into-checks]]）。
 
+**時間線不清楚**：原文同時寫她「2026 年初加入 Cursor」和「現在是 SpaceXSI 首席工程師」，沒交代兩者的先後關係；演講裡多數問題出自她在 Cursor 的經驗，解法則做在 Grok Bot 團隊的內部框架 Dune 裡（[[src-agent-mistakes-into-checks]]）。可看演講影片或官方逐字稿確認。
+
 2026 年 11 月 11 日，她在舊金山 AI Engineer Code Summit 主舞台發表演講〈All Code Is Slop (Except Mine)〉，提出[[trust-pyramid|信任金字塔]]：agent 犯錯時，修正優先放進程式碼庫設計與確定性檢查，最後才寫成文字規則（[[src-agent-mistakes-into-checks]]）。她自述演講前一個月送上正式環境約 3,000 個 PR，團隊 revert 率約 0.5%，並說這是先花約六個月調整環境的結果（[[src-agent-mistakes-into-checks]]）。
 
 ## 與本知識庫的關係

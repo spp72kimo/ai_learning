@@ -2,7 +2,7 @@
 title: 代理技能（Agent Skills）
 type: concept
 tags: [AI 代理, 技能, AI 輔助開發]
-sources: ["[[src-superpowers-readme]]", "[[src-superpowers-announcement]]", "[[src-superpowers-tdd-skill]]", "[[src-superpowers-brainstorming-skill]]", "[[src-agent-mistakes-into-checks]]"]
+sources: ["[[src-superpowers-readme]]", "[[src-superpowers-announcement]]", "[[src-superpowers-tdd-skill]]", "[[src-superpowers-brainstorming-skill]]", "[[src-agent-mistakes-into-checks]]", "[[src-claude-code-parallel-agents]]", "[[src-claude-code-batch-command]]"]
 created: 2026-12-12
 updated: 2026-12-14
 ---
@@ -36,7 +36,7 @@ updated: 2026-12-14
 
 - **路線上的張力**：Superpowers 用說服原則把技能寫得更強硬，讓代理守規矩（[[src-superpowers-announcement]]）。[[trust-pyramid|信任金字塔]]則認為文字規則是最後手段，能寫成檢查或改設計的就不該留在文字層（[[src-agent-mistakes-into-checks]]）。兩者不一定衝突：Superpowers 規範的多半是工作流程，例如先寫測試、先釐清需求，這類流程很難寫成確定性檢查（推論）。
 
-其他未解問題：用說服手法讓代理守規矩，會不會讓它在不該堅持時過度堅持？目前來源都來自 Superpowers 本身；其他代理工具（例如 Claude Code 本身）怎麼定義和載入技能，尚待其他來源補充。
+其他未解問題：用說服手法讓代理守規矩，會不會讓它在不該堅持時過度堅持？[[claude-code|Claude Code]] 本身也有內建技能，例如 [[batch-command|`/batch`]]（[[src-claude-code-parallel-agents]]、[[src-claude-code-batch-command]]），但 Claude Code 的技能怎麼定義、怎麼載入，仍缺來源說明。
 
 ## 來源
 
@@ -45,3 +45,5 @@ updated: 2026-12-14
 - [[src-superpowers-tdd-skill]]
 - [[src-superpowers-brainstorming-skill]]
 - [[src-agent-mistakes-into-checks]]
+- [[src-claude-code-parallel-agents]]
+- [[src-claude-code-batch-command]]

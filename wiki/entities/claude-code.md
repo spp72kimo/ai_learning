@@ -25,7 +25,7 @@ Claude Code 是 Anthropic 的 AI 程式代理工具，可以在終端機、桌�
 
 ## 相關頁面
 
-- [[git-worktree]]、[[parallel-agents]]、[[batch-command]]、[[superpowers]]、[[agent-skills]]、[[llm-wiki]]
+- [[git-worktree]]、[[parallel-agents]]、[[subagents]]、[[batch-command]]、[[superpowers]]、[[agent-skills]]、[[llm-wiki]]
 
 ## 來源
 

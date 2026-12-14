@@ -2,7 +2,7 @@
 title: Lint（靜態程式碼分析）
 type: concept
 tags: [程式開發, 靜態分析, lint]
-sources: ["[[src-what-is-lint]]", "[[src-what-is-pull-request]]", "[[src-agent-mistakes-into-checks]]"]
+sources: ["[[src-what-is-lint]]", "[[src-what-is-pull-request]]", "[[src-agent-mistakes-into-checks]]", "[[src-tdd-vs-sdd]]"]
 created: 2026-12-14
 updated: 2026-12-14
 ---
@@ -67,4 +67,6 @@ lint 是一種**靜態程式碼分析（static code analysis）**工具：不必
 ## 來源
 
 - [[src-what-is-lint]]
+- [[src-what-is-pull-request]]
 - [[src-agent-mistakes-into-checks]]
+- [[src-tdd-vs-sdd]]
