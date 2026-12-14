@@ -1,0 +1,60 @@
+---
+title: 本知識庫如何應用 lint
+type: analysis
+tags: [lint, 知識管理, 工作流程]
+sources: ["[[src-what-is-lint]]", "[[src-llm-wiki-idea]]"]
+created: 2026-12-14
+updated: 2026-12-14
+---
+
+# 本知識庫如何應用 lint
+
+## 問題
+
+我們的 wiki 這個知識庫有應用 [[lint]] 嗎？如果有，和程式開發的 lint 對照起來是什麼樣子，又還缺什麼？
+
+## 結論
+
+有，而且分兩層，正好是程式 lint「機械檢查＋人工審查」的分工（[[src-what-is-lint]]）：
+
+1. **第一層 `scripts/lint.py`**：機械檢查形式，例如連結、frontmatter、檔名、index、log、`raw/` 是否被改。
+2. **第二層 LLM 審查**：`CLAUDE.md` 7.3 規定，跑完腳本後，由 LLM 檢查矛盾、過時主張、缺頁的概念與資料缺口（[[wiki-operations]]、[[src-llm-wiki-idea]]）。
+
+和一般程式專案相比，還缺三件事：沒有自動觸發、不檢查內容是否忠於來源、完整的第二層健康檢查還沒正式跑過（推論，依 2026-12-14 的 repo 狀態）。
+
+## 推論過程
+
+### 第一層：`lint.py` 對照程式 lint 的兩類檢查
+
+程式 lint 不執行程式、只靜態掃描原始碼，檢查「錯誤」與「規範」兩類問題，規則可自訂，也可以分級成警告與錯誤（[[src-what-is-lint]]）。`lint.py` 不理解頁面內容，只比對形式，是同一種靜態檢查（推論）。
+
+| 程式 lint（[[src-what-is-lint]]） | `lint.py` 實際檢查的項目 |
+| --- | --- |
+| **錯誤**：未宣告的變數、型別不符 | 斷掉的 wikilink、孤兒頁、frontmatter 缺欄位、`type` 和資料夾對不上、`raw:` 指向不存在的檔案、index 漏列或多列、頁面總數不符 |
+| **規範**：命名、縮排 | 檔名要用 kebab-case、`src-` 前綴、日期格式、必要段落、log 標題格式 |
+| 依專案自訂規則 | `raw/` 不可修改（比對 git 歷史）、log 只能追加、過去月份的紀錄檔不可修改 |
+| 警告與錯誤分級 | 分 ERROR 和 WARN。目前只有「index 沒依字母排序」是 WARN，有 ERROR 時結束碼是 1 |
+
+（右欄依 2026-12-14 的 `scripts/lint.py` 原始碼整理）
+
+### 第二層：對應「要搭配人工審查」
+
+來源強調 lint 只是輔助工具，要和人工程式碼審查結合（[[src-what-is-lint]]）。本知識庫的 Lint 操作原本就包含需要判斷的項目：頁面間的矛盾、被推翻的舊主張、缺頁的概念、可補齊的資料缺口（[[src-llm-wiki-idea]]）。`CLAUDE.md` 把這些交給 LLM，在腳本之後執行（[[wiki-operations]]）。
+
+### 和程式專案相比的缺口（推論）
+
+1. **沒有自動觸發**：repo 裡沒有 git pre-commit hook，也沒有 CI。lint 只在 ingest 第 9 步和使用者說「lint」時執行，而且要靠 LLM 記得去跑。程式專案通常把 lint 整合進建置流程（[[src-what-is-lint]]）。
+2. **不檢查內容是否忠於來源**：腳本抓得到「連結斷了」，抓不到「這句主張沒標來源」或「來源裡根本沒有這句話」。這是 [[src-llm-wiki-idea]] 留下的開放問題。
+3. **完整的第二層還沒跑過**：截至 2026-12-14，log 裡沒有任何一筆 `lint` 類型的紀錄。
+
+### 可能的改進（推論，尚未實施）
+
+- **補第 1 點**：加一個 git pre-commit hook，commit 前自動跑 `lint.py`，有 ERROR 就擋下來。
+- **補第 2 點**：在腳本加一條 WARN 規則，抓出「概念頁的段落裡完全沒有引用任何來源摘要頁」的情況。雖然仍是機械檢查，但可以篩出最可疑的地方，再交給 LLM 判斷。
+
+這兩項都會改到流程或 schema，依 `CLAUDE.md` 第 12 節要經使用者同意。
+
+## 來源
+
+- [[src-what-is-lint]]
+- [[src-llm-wiki-idea]]
