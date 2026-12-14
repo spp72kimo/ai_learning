@@ -68,3 +68,20 @@ updated: 2026-12-14
 - **對照本知識庫（推論）**：`/correct` 的規則表可以直接套在 `CLAUDE.md` 上：逐條列出規則，標出由 `lint.py`、pre-commit hook 或「只靠文字」執行。`/no-prose` 的三類分法也能用來盤點 `CLAUDE.md`，看哪些規則已被 `lint.py` 強制、可以從文字裡刪掉或縮短。這會動到 `CLAUDE.md`，要先經使用者同意。
 - `/no-prose` 的盲測消融要跑三組、各三次，成本不低。對一個個人知識庫值不值得做？
 - 手動呼叫的技能要靠使用者記得輸入指令，自動觸發的技能要靠模型判斷時機。哪一種比較可靠，目前沒有來源比較。
+
+## 原文連結
+
+本頁 11 個技能在 GitHub（commit `0a7e681`）上的原文。原始檔裡少數相對連結（例如 `../poteto-mode/playbooks/eval.md`）在本知識庫點不開，完整對照見 [[src-pstack-readme-guide]] 的「原文連結」。
+
+- [/correct](https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/correct/SKILL.md)
+- [/architect](https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/architect/SKILL.md)
+- [/principle-encode-lessons-in-structure](https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/principle-encode-lessons-in-structure/SKILL.md)
+- [/no-prose](https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/no-prose/SKILL.md)
+- [/no-comments](https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/no-comments/SKILL.md)
+- [/create-verification-skill](https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/create-verification-skill/SKILL.md)
+- [/recall](https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/recall/SKILL.md)
+- [/sharpen](https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/sharpen/SKILL.md)
+- [/in-your-own-words](https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/in-your-own-words/SKILL.md)
+- [/poteto-mode](https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/poteto-mode/SKILL.md)
+- [/statechart](https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/statechart/SKILL.md)
+- 原始檔另外連到的附屬檔：[poteto-mode/playbooks/eval.md](https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/poteto-mode/playbooks/eval.md) · [create-verification-skill/references/feature-map-example](https://github.com/cursor/plugins/tree/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/create-verification-skill/references/feature-map-example)
