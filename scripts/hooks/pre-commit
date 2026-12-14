@@ -1,0 +1,20 @@
+#!/bin/sh
+# commit 前自動執行 wiki 的機械式健康檢查；有 ERROR 就擋下 commit。
+# 啟用方式（每個 clone 執行一次）：git config core.hooksPath scripts/hooks
+# 緊急略過：git commit --no-verify（不建議）
+cd "$(git rev-parse --show-toplevel)" || exit 1
+
+for py in python py python3; do
+    if command -v "$py" >/dev/null 2>&1 && "$py" -c "import sys" >/dev/null 2>&1; then
+        "$py" scripts/lint.py
+        status=$?
+        if [ $status -ne 0 ]; then
+            echo ""
+            echo "pre-commit：lint 有 ERROR，commit 已取消。修正後再 commit。"
+        fi
+        exit $status
+    fi
+done
+
+echo "pre-commit：找不到 Python，無法執行 scripts/lint.py，commit 已取消。"
+exit 1

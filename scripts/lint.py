@@ -46,6 +46,8 @@ REQUIRED_SECTIONS = {
 KEBAB = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 LINK = re.compile(r"\[\[([^\]]+?)\]\]")
+FENCE = re.compile(r"^\s*(`{3,}|~{3,})")
+INLINE_CODE = re.compile(r"(`+)(?!`).*?(?<!`)\1(?!`)")
 # 新紀錄帶時間 [YYYY-MM-DD HH:MM]；舊紀錄只有日期，因 log 只能追加而保留，故時間為選用
 LOG_HEADER = re.compile(r"^## \[\d{4}-\d{2}-\d{2}(?: (?:[01]\d|2[0-3]):[0-5]\d)?\] (init|ingest|query|lint|schema) \| .+$")
 RAW_NAME = re.compile(r"^\d{4}-\d{2}-\d{2}-[a-z0-9]+(-[a-z0-9]+)*\.[A-Za-z0-9]+$")
@@ -86,6 +88,24 @@ def parse_frontmatter(text):
         if m:
             fm[m.group(1)] = m.group(2).strip()
     return fm, text[end + 4:]
+
+
+def strip_code(text):
+    """去掉程式碼區塊與行內程式碼。Obsidian 不把程式碼裡的 [[...]] 當成連結，lint 也不該。"""
+    out, fence = [], None
+    for line in text.split("\n"):
+        m = FENCE.match(line)
+        if fence:
+            if m and m.group(1)[0] == fence[0] and len(m.group(1)) >= len(fence):
+                fence = None
+            out.append("")
+            continue
+        if m:
+            fence = m.group(1)
+            out.append("")
+            continue
+        out.append(INLINE_CODE.sub("", line))
+    return "\n".join(out)
 
 
 def link_target(raw):
@@ -173,7 +193,7 @@ def main():
                     err(path, f"缺少必要段落「## {sec}」")
 
         # 規則：連結不可斷掉；順便收集入站連結
-        for raw_link in LINK.findall(text):
+        for raw_link in LINK.findall(strip_code(text)):
             target = link_target(raw_link)
             if not target:
                 continue
@@ -257,7 +277,7 @@ def check_logs(pages, texts):
         return
     if re.search(r"^## \[", texts["log"], re.M):
         err(hub, "log.md 只是入口頁，紀錄要寫進 wiki/logs/log-YYYY-MM.md")
-    hub_links = {link_target(l) for l in LINK.findall(texts["log"])}
+    hub_links = {link_target(l) for l in LINK.findall(strip_code(texts["log"]))}
 
     months = []
     for name, path in sorted(pages.items()):

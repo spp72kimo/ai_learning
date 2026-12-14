@@ -27,7 +27,9 @@ ai_learning/
 ├── CLAUDE.md            # 本文件：規則與工作流程
 ├── README.md            # 給人看的簡介
 ├── scripts/
-│   └── lint.py          # 機械式健康檢查（只用標準函式庫）
+│   ├── lint.py          # 機械式健康檢查（只用標準函式庫）
+│   └── hooks/
+│       └── pre-commit   # commit 前自動跑 lint.py，有 ERROR 就擋下
 ├── Clippings/           # 收件匣：Obsidian Web Clipper 的預設存檔位置
 ├── raw/                 # 原始來源（不可修改）
 │   └── assets/          # 圖片等附件
@@ -125,7 +127,9 @@ updated: YYYY-MM-DD
 
 ### 7.3 Lint（健康檢查）
 
-使用者說「lint」時，**先執行 `python scripts/lint.py`**。它自動檢查可以機械判斷的規則：frontmatter 欄位與格式、檔名規範、必要段落、斷掉的連結、孤兒頁、index 漏列多列與頁數、log 標題格式、月份分檔與「只能追加」、`raw/` 是否被修改。腳本規則要和本文件保持一致；改了本文件的規則，就要同步改腳本。
+使用者說「lint」時，**先執行 `python scripts/lint.py`**。它自動檢查可以機械判斷的規則：frontmatter 欄位與格式、檔名規範、必要段落、斷掉的連結、孤兒頁、index 漏列多列與頁數、log 標題格式、月份分檔與「只能追加」、`raw/` 是否被修改。腳本規則要和本文件保持一致；改了本文件的規則，就要同步改腳本。程式碼區塊與行內程式碼裡的 `[[...]]` 不算連結（和 Obsidian 一致）。
+
+`scripts/hooks/pre-commit` 會在每次 commit 前自動執行 `lint.py`，有 ERROR 就取消 commit。新 clone 需執行一次 `git config core.hooksPath scripts/hooks` 啟用。不要用 `--no-verify` 繞過，除非使用者明確要求。
 
 接著由你檢查腳本做不到、需要判斷的項目，完整清單如下：
 

@@ -45,7 +45,7 @@ lint 是一種**靜態程式碼分析（static code analysis）**工具：不必
 
 ### 在本知識庫的應用
 
-本知識庫把同一個概念套用在 wiki 上：`scripts/lint.py` 機械檢查 frontmatter、檔名、必要段落、斷掉的連結、孤兒頁、index 與 log 格式；需要判斷力的項目（頁面間矛盾、被推翻的舊主張）則交給 LLM。這和「lint 要搭配人工審查」是同一種分工（推論）。完整流程見 [[wiki-operations]]，對照與缺口分析見 [[2026-12-14-lint-in-this-wiki]]。
+本知識庫把同一個概念套用在 wiki 上：`scripts/lint.py` 機械檢查 frontmatter、檔名、必要段落、斷掉的連結、孤兒頁、index 與 log 格式；需要判斷力的項目（頁面間矛盾、被推翻的舊主張）則交給 LLM。2026-12-14 起，`scripts/hooks/pre-commit` 會在每次 commit 前自動執行腳本，有 ERROR 就擋下，對應程式開發把 lint 整合進建置流程的做法（[[src-what-is-lint]]）。這和「lint 要搭配人工審查」是同一種分工（推論）。完整流程見 [[wiki-operations]]，對照與缺口分析見 [[2026-12-14-lint-in-this-wiki]]。
 
 ## 與其他概念的關係
 
