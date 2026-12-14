@@ -16,7 +16,7 @@ updated: 2026-12-14
 目前有 9 個來源，涵蓋三個主題：
 
 - **用 LLM 建立個人知識庫的方法**本身（[[src-llm-wiki-idea]]）。
-- **AI 輔助開發的方法論**：[[tdd|TDD]] 與 [[sdd|SDD]]（[[src-tdd-vs-sdd]]），以及把它們程式開發的 [[lint|lint（靜態分析）]]（[[src-what-is-lint]]），以及做成代理技能的工具 [[superpowers|Superpowers]]：它的說明、首發文章、兩個技能原文和一篇第三方評測（[[src-superpowers-readme]]、[[src-superpowers-announcement]]、[[src-superpowers-tdd-skill]]、[[src-superpowers-brainstorming-skill]]、[[src-superpowers-rave-review]]）。
+- **AI 輔助開發的方法論**：[[tdd|TDD]] 與 [[sdd|SDD]]（[[src-tdd-vs-sdd]]），以及程式開發的 [[lint|lint（靜態分析）]]（[[src-what-is-lint]]），以及做成代理技能的工具 [[superpowers|Superpowers]]：它的說明、首發文章、兩個技能原文和一篇第三方評測（[[src-superpowers-readme]]、[[src-superpowers-announcement]]、[[src-superpowers-tdd-skill]]、[[src-superpowers-brainstorming-skill]]、[[src-superpowers-rave-review]]）。
 - **LLM 的模型架構**：[[mixture-of-experts|混合專家模型（MoE）]]（[[src-what-is-moe]]）。這是新開的主題，和前兩者沒有直接關聯：前兩者談怎麼**使用** LLM，這裡談 LLM **內部**怎麼運作。
 
 ## 核心論點
@@ -24,7 +24,7 @@ updated: 2026-12-14
 1. **累積勝過重新檢索**：[[rag|RAG]] 每次查詢都重新拼湊知識；[[llm-wiki|LLM Wiki]] 把知識預先編譯成互相連結的頁面，並隨每個新來源與每次提問持續變豐富（[[src-llm-wiki-idea]]）。
 2. **維護成本是知識庫成敗的關鍵**：人類的 wiki 通常因為維護負擔而荒廢；LLM 讓維護成本趨近於零（[[src-llm-wiki-idea]]）。
 3. **這個想法並不新，新的是執行者**：[[memex|Memex]]（1945）早就描繪了私人、有關聯路徑的知識庫，缺的是維護者（[[src-llm-wiki-idea]]）。
-4. **和 AI 協作時，先寫規則再動手**：[[sdd|SDD]] 主張先寫可驗證的規格，避免 AI 自行腦補；[[tdd|TDD]] 再用測試當護欄（[[src-tdd-vs-sdd]]）。LLM Wiki 的 `CLAUDE.md` 和 lint 正好對應這兩者，兩個主題在這裡交會（推論）。[[lint]] 本身也遵循同一種分工：機械檢查形式，再由人（或 LLM）審查需要判斷的部分（[[src-what-is-lint]]）。
+4. **和 AI 協作時，先寫規則再動手**：[[sdd|SDD]] 主張先寫可驗證的規格，避免 AI 自行腦補；[[tdd|TDD]] 再用測試當護欄（[[src-tdd-vs-sdd]]）。LLM Wiki 的 `CLAUDE.md` 對應 SDD 的規格，兩個主題在這裡交會（推論）；lint 則不完全等於 TDD：lint 檢查**形式**，測試檢查**行為**，兩者互補（推論，見 [[lint]]）。[[lint]] 本身也遵循同一種分工：機械檢查形式，再由人（或 LLM）審查需要判斷的部分（[[src-what-is-lint]]）。
 5. **方法論可以寫成代理必須遵守的技能**：[[superpowers|Superpowers]] 把釐清需求、寫計畫、TDD、審查做成自動觸發的[[agent-skills|技能]]，代理在任何任務前都要先檢查並遵守（[[src-superpowers-readme]]）。這讓「先寫規則再動手」從人的習慣變成工具強制的流程（推論）。技能的寫法刻意運用說服原則，並用壓力情境測試（[[src-superpowers-announcement]]）。
 6. **「讀來源、萃取、寫成文件」是共通的核心動作**：Superpowers 作者把書交給代理萃取技能（[[src-superpowers-announcement]]），LLM Wiki 把來源 ingest 成知識頁（[[src-llm-wiki-idea]]）。差別只在產出是給代理執行，還是給人閱讀（推論）。
 

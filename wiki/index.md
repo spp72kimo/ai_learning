@@ -54,4 +54,4 @@ updated: 2026-12-14
 ## 分析
 
 - [[2026-12-12-superpowers-evaluation|Superpowers 評估：設計理念、實際規則與外界評價]]：核心是技能而非流程；規則嚴格處在驗證、彈性處在提問；效果尚無評測
-- [[2026-12-14-lint-in-this-wiki|本知識庫如何應用 lint]]：lint.py 機械檢查＋LLM 審查兩層；缺自動觸發與來源忠實度檢查
+- [[2026-12-14-lint-in-this-wiki|本知識庫如何應用 lint]]：lint.py 機械檢查＋LLM 審查兩層，已有 pre-commit hook 與引用檢查；來源忠實度仍靠 LLM 判斷
