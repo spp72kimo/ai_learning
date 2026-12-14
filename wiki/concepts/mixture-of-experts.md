@@ -2,7 +2,7 @@
 title: 混合專家模型（MoE）
 type: concept
 tags: [LLM, 模型架構, MoE]
-sources: ["[[src-what-is-moe]]"]
+sources: ["[[src-what-is-moe]]", "[[src-nemo-mixtral]]"]
 created: 2026-12-14
 updated: 2026-12-14
 ---
@@ -33,7 +33,7 @@ token → 門控網路 → 分數：專家1 0.6｜專家2 0.3｜專家3 0.05｜�
 
 - **稠密（Dense）模型**：每次推理激活 100% 參數，運算量隨總參數量線性增加（[[src-what-is-moe]]）。
 - **MoE**：運算量主要取決於「激活參數量」，可以大幅增加總參數量而不顯著增加單次推論算力（[[src-what-is-moe]]）。
-- 因此要區分兩個數字：**總參數量**（模型知道多少、佔多少記憶體）與**激活參數量**（每個 token 實際算多少）。例如 DeepSeek 據引用摘要為 6710 億／370 億（[[src-what-is-moe]]）。
+- 因此要區分兩個數字：**總參數量**（模型知道多少、佔多少記憶體）與**激活參數量**（每個 token 實際算多少）。例如 DeepSeek 據引用摘要為 6710 億／370 億（[[src-what-is-moe]]）；Mixtral-8x22B 為 141B／39B（[[src-nemo-mixtral]]）。
 
 ### 代價
 
@@ -42,6 +42,7 @@ token → 門控網路 → 分數：專家1 0.6｜專家2 0.3｜專家3 0.05｜�
 ### 實例
 
 - [[deepseek|DeepSeek]] 系列、[[mixtral|Mixtral]]；GPT-4 被外界普遍認為採用類似架構，但未證實（[[src-what-is-moe]]）。
+- Mixtral-8x7B 是具體的 Top-K 例子：路由網路讓每個 token 從 8 組專家中只選 2 組（K=2），以 Apache 2.0 開源（[[src-nemo-mixtral]]）。
 
 ## 與其他概念的關係
 
@@ -50,10 +51,11 @@ token → 門控網路 → 分數：專家1 0.6｜專家2 0.3｜專家3 0.05｜�
 
 ## 矛盾與未解問題
 
-- 目前唯一來源是 AI 彙整的二手資料，缺一手論文。
+- 原理部分目前只有 AI 彙整的二手資料；[[src-nemo-mixtral]] 補了 Mixtral 的實例數字，並指向一手論文〈Mixtral of Experts〉，但論文本身還沒有讀。
 - 原文沒解釋門控網路如何學會分派、專家分工如何形成，也沒提專家使用不平均的問題（見 [[src-what-is-moe]] 的「疑問與後續」）。
 - 「專家專精於特定領域」是否真的對應人類可理解的分類，原文沒有給證據。
 
 ## 來源
 
 - [[src-what-is-moe]]
+- [[src-nemo-mixtral]]
